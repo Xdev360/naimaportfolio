@@ -1,40 +1,51 @@
-# Naimat — Portfolio
+# Naimat Yunusa, Portfolio
 
-A single-page portfolio built with Next.js 15, React, TypeScript, Tailwind CSS, and Framer Motion, recreating the attached sticky-note reference design.
+A portfolio site for product designer Naimat Yunusa, designed and built by [Wintech Studio](https://wintechstudio.com).
 
-## Run locally
+**Live:** [naimaportfolio.vercel.app](https://naimaportfolio.vercel.app)
+
+The art direction is a designer's desk: sticky notes, marker highlights and hand-drawn doodles. It gives the site personality while the case studies stay clean and easy to read.
+
+## What's in it
+
+- **Home page.** It has the hero, services, featured projects, a work experience timeline and a contact form.
+- **Case study pages** (`/projects/[slug]`). Each project has an overview, process cards (sketch, wireframe and iteration, each with its rationale), annotated screens for mobile and desktop, and impact numbers. All of it is generated from one typed data file, `data/projects.ts`, so adding a project means adding one object.
+- **Contact form that reaches her phone.** The `/api/contact` route checks each enquiry and sends it to Telegram and WhatsApp, so no lead sits unread in an inbox.
+- **Light and dark themes.** A theme toggle switches between them.
+- **Motion.** A small `Reveal` component handles scroll reveals with `IntersectionObserver`, and the sticky notes float gently. All motion turns off under `prefers-reduced-motion`.
+
+## Stack
+
+| | |
+| --- | --- |
+| Design | Figma |
+| Framework | Next.js 15 (App Router), React 19, TypeScript |
+| Styling | Tailwind CSS with custom theme tokens (`ink`, `paper`, `pink`, `blue`, `yellow`) |
+| Type | DM Sans, plus Caveat for handwritten labels |
+| Hosting | Vercel |
+
+## Structure
+
+```
+app/
+  page.tsx              home
+  projects/[slug]/      case study pages
+  api/contact/          enquiry route (Telegram + WhatsApp)
+components/             sections, sticky notes, doodles, theme toggle
+components/case-study/  case study layout, process cards, screen showcase
+data/projects.ts        all case study content
+lib/notifications.ts    message formatting and delivery
+```
+
+## Run it locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open http://localhost:3000
+The contact form needs the Telegram and WhatsApp credentials set as environment variables. Everything else runs without them.
 
-## Build
+## Credits
 
-```bash
-npm run build
-npm start
-```
-
-## Structure
-
-- `app/layout.tsx` — root layout, loads DM Sans (headings/body) and Caveat (handwritten labels) via `next/font/google`
-- `app/page.tsx` — assembles all sections
-- `components/Header.tsx` — logo + nav (Portfolio / Hire Me), collapses to hamburger on mobile
-- `components/Hero.tsx` — astronaut doodle, arrow, "Naimat" sticky note, headline with pink marker highlight on "design", intro paragraph + CTA
-- `components/Services.tsx` — "What i do?" sticky note + three pastel sticky-note service cards (Pen/Paper, Figma, Framer)
-- `components/Projects.tsx` — "Featured Projects" 2x2 card grid with colored pill tags
-- `components/Experience.tsx` — "Work Experience" numbered timeline with colored squares
-- `components/Contact.tsx` — "Contact here" note + minimal underline form
-- `components/Footer.tsx` — logo, tagline, social icons
-- `components/Doodles.tsx` — hand-drawn SVG arrow doodles
-- `components/StickyNote.tsx` — reusable sticky-note label and pill/tag components
-
-## Notes
-
-- Colors and type scale are defined as Tailwind theme tokens in `tailwind.config.ts` (`ink`, `paper`, `pink`, `blue`, `yellow`).
-- Project thumbnails are CSS-gradient placeholders standing in for real screenshots — swap in real images by replacing the `thumb` JSX in `components/Projects.tsx` with `<Image src="..." />`.
-- Scroll-reveal and stagger animations use Framer Motion's `whileInView`; sticky notes have a subtle continuous float via Tailwind `animate-float` / `animate-float-slow`.
-- Reduced-motion is respected globally via a CSS media query in `app/globals.css`.
+Designed and built by [Ibraheem Oladele](https://github.com/Xdev360), Wintech Studio · [xbigbrainnx@gmail.com](mailto:xbigbrainnx@gmail.com)
