@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { ReactNode } from "react";
 import { testimonials, type Testimonial } from "@/data/home";
+import CardFire from "./CardFire";
 import Chapter from "./Chapter";
 
 const ROTATIONS = [2, -1.5, 1];
@@ -32,6 +33,7 @@ function VivreCard({ rotate, label, children }: { rotate: number; label: string;
         </div>
         {children}
       </div>
+      <CardFire rotate={rotate} />
     </div>
   );
 }

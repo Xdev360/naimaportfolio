@@ -5,7 +5,7 @@ import BottleMenu from "./BottleMenu";
 import ContactDialog from "./ContactDialog";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
-import ThemeTransition from "./ThemeTransition";
+import SoundToggle from "./SoundToggle";
 
 /**
  * Header + footer + global overlays around a page.
@@ -38,7 +38,7 @@ export default function SiteChrome({
       {!bare && <SiteFooter />}
       <BottleMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
       <ContactDialog />
-      <ThemeTransition />
+      <SoundToggle />
     </>
   );
 }

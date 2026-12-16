@@ -1,22 +1,15 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { playSfx } from "@/lib/sfx";
 
 export type Theme = "light" | "dark";
 
-/**
- * A theme switch is a short cinematic (see ThemeTransition):
- *   "leaving"  – the current island is still shown, the traveller appears
- *   "arriving" – the theme class has flipped, the new island fades in
- */
-export type TransitionState = { to: Theme; phase: "leaving" | "arriving" } | null;
-
 type ThemeContextValue = {
   theme: Theme;
-  transition: TransitionState;
-  /** Switch with the octopus / Brook transition (skipped for reduced motion). */
+  /** Switch theme straight away (with a short sound). Without `to`, toggles. */
   switchTheme: (to?: Theme) => void;
-  /** Switch instantly, no cinematic. */
+  /** Switch silently. */
   setThemeNow: (to: Theme) => void;
   contactOpen: boolean;
   setContactOpen: (open: boolean) => void;
@@ -25,9 +18,6 @@ type ThemeContextValue = {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export const THEME_STORAGE_KEY = "theme";
-/** Total cinematic length; the class flips at LEAVE_MS. */
-export const LEAVE_MS = 1400;
-export const ARRIVE_MS = 1400;
 
 function applyTheme(theme: Theme) {
   document.documentElement.classList.toggle("dark", theme === "dark");
@@ -38,14 +28,11 @@ function applyTheme(theme: Theme) {
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>("light");
-  const [transition, setTransition] = useState<TransitionState>(null);
-  const [contactOpen, setContactOpen] = useState(false);
-  const timers = useRef<number[]>([]);
+  const [contactOpen, setContactOpenState] = useState(false);
 
   // The inline script in layout.tsx already set the class before paint; sync state to it.
   useEffect(() => {
     setTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
-    return () => timers.current.forEach(clearTimeout);
   }, []);
 
   const setThemeNow = useCallback((to: Theme) => {
@@ -55,29 +42,21 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const switchTheme = useCallback(
     (to?: Theme) => {
-      const next: Theme = to ?? (theme === "light" ? "dark" : "light");
-      if (next === theme || transition) return;
-
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduced) {
-        setThemeNow(next);
-        return;
-      }
-
-      setTransition({ to: next, phase: "leaving" });
-      timers.current.push(
-        window.setTimeout(() => {
-          setThemeNow(next);
-          setTransition({ to: next, phase: "arriving" });
-        }, LEAVE_MS),
-        window.setTimeout(() => setTransition(null), LEAVE_MS + ARRIVE_MS),
-      );
+      const next: Theme = to ?? (document.documentElement.classList.contains("dark") ? "light" : "dark");
+      if (next === theme) return;
+      setThemeNow(next);
+      playSfx(next === "dark" ? "ghost" : "sun");
     },
-    [theme, transition, setThemeNow],
+    [theme, setThemeNow],
   );
 
+  const setContactOpen = useCallback((open: boolean) => {
+    if (open && !document.querySelector("dialog[open]")) playSfx("denDen");
+    setContactOpenState(open);
+  }, []);
+
   return (
-    <ThemeContext.Provider value={{ theme, transition, switchTheme, setThemeNow, contactOpen, setContactOpen }}>
+    <ThemeContext.Provider value={{ theme, switchTheme, setThemeNow, contactOpen, setContactOpen }}>
       {children}
     </ThemeContext.Provider>
   );

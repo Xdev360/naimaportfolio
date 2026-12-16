@@ -10,7 +10,7 @@ import { eternalMatchCopy as copy } from "./content";
  * "← Back to The Playdeck" · crest + "The Eternal Match" · "Game 002 · <island>" + theme toggle.
  */
 export function GameBar() {
-  const { theme, switchTheme, transition } = useTheme();
+  const { theme, switchTheme } = useTheme();
   const isDark = theme === "dark";
   return (
     <header className="relative z-20 bg-surface/[0.85]">
@@ -44,7 +44,6 @@ export function GameBar() {
           <button
             type="button"
             onClick={() => switchTheme()}
-            disabled={!!transition}
             className="relative size-[28px] shrink-0 transition-transform duration-300 hover:rotate-12 hover:scale-105 disabled:opacity-60 md:size-[30px]"
             aria-label={isDark ? "Sail to Skypiea (light theme)" : "Sail to Thriller Bark (dark theme)"}
             title={isDark ? "Sail to Skypiea" : "Sail to Thriller Bark"}
@@ -82,22 +81,22 @@ export function Backdrop() {
         <img
           src="/figma/colour-clash/moon.svg"
           alt=""
-          className="absolute right-[-30px] top-[-30px] size-[150px] max-w-none md:right-[40px] md:top-[-50px] md:size-[300px]"
+          className="fx-moon absolute right-[-30px] top-[-30px] size-[150px] max-w-none md:right-[40px] md:top-[-50px] md:size-[300px]"
         />
         <img
           src="/figma/colour-clash/ghost-1.svg"
           alt=""
-          className="absolute left-[6.25%] top-[22.2%] h-[51px] w-[39px] max-w-none animate-bob-slow md:h-[72.8px] md:w-[56px]"
+          className="absolute left-[6.25%] top-[22.2%] h-[51px] w-[39px] max-w-none fx-ghost-slow md:h-[72.8px] md:w-[56px]"
         />
         <img
           src="/figma/colour-clash/ghost-2.svg"
           alt=""
-          className="absolute left-[86.8%] top-[57.8%] h-[42px] w-[32px] max-w-none animate-bob md:h-[59.8px] md:w-[46px]"
+          className="absolute left-[86.8%] top-[57.8%] h-[42px] w-[32px] max-w-none fx-ghost md:h-[59.8px] md:w-[46px]"
         />
         <img
           src="/figma/colour-clash/ghost-3.svg"
           alt=""
-          className="absolute left-[13.9%] top-[71.1%] h-[36px] w-[28px] max-w-none animate-bob-slow md:h-[52px] md:w-[40px]"
+          className="absolute left-[13.9%] top-[71.1%] h-[36px] w-[28px] max-w-none fx-ghost-slow md:h-[52px] md:w-[40px]"
         />
       </div>
     </div>

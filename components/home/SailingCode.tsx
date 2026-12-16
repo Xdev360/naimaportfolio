@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { codeScrolls, type CodeScroll } from "@/data/home";
+import { playSfx } from "@/lib/sfx";
 import Chapter from "./Chapter";
 
 const A = "/figma/home";
@@ -36,18 +37,23 @@ function Scroll({ s, index }: { s: CodeScroll; index: number }) {
         if (entry.isIntersecting) {
           setOpen(true);
           io.disconnect();
+          window.setTimeout(() => playSfx("unroll", { volume: 0.9 }), index * 180);
         }
       },
       { threshold: 0.3 },
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [index]);
 
   const delay = { transitionDelay: `${index * 180}ms` };
 
   return (
     <article ref={ref} data-open={open} className="home-scroll relative h-[502px] w-[358px] shrink-0" aria-label={s.title}>
+      <div
+        className="home-scroll-sway absolute inset-0"
+        style={{ "--sway": `${4.6 + index * 0.9}s`, animationDelay: `${index * -1.3}s` } as React.CSSProperties}
+      >
       {/* Parchment sheet: height animates 0 → 430 */}
       <div
         className="home-scroll-sheet absolute left-[24px] top-[30px] w-[310px] overflow-hidden shadow-[0_14px_24px_#00000059]"
@@ -124,12 +130,79 @@ function Scroll({ s, index }: { s: CodeScroll; index: number }) {
           <img src={`${A}/seal-crest.svg`} alt="" className="absolute left-[11px] top-[11px] block size-[26px] max-w-none" />
         </div>
       </div>
+      </div>
     </article>
+  );
+}
+
+const GUSTS = [
+  { top: "8%", dur: 7, delay: 0, w: 420 },
+  { top: "31%", dur: 9, delay: -3.5, w: 360 },
+  { top: "55%", dur: 6.5, delay: -1.8, w: 480 },
+  { top: "78%", dur: 8.5, delay: -5.2, w: 340 },
+  { top: "92%", dur: 10, delay: -7, w: 400 },
+];
+const LEAVES = [
+  { top: "20%", dur: 12, delay: -2, size: 14, hue: "#b8791a" },
+  { top: "62%", dur: 15, delay: -9, size: 11, hue: "#8a5a1c" },
+  { top: "40%", dur: 13, delay: -6, size: 9, hue: "#d29a3a" },
+];
+
+/** Air moving through the chapter: wind streaks and a few drifting leaves. */
+function Wind() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 inset-y-[-40px] overflow-hidden">
+      {GUSTS.map((g, i) => (
+        <svg
+          key={i}
+          viewBox="0 0 400 40"
+          className="home-wind absolute left-0 h-[40px] text-ink/40"
+          style={{ top: g.top, width: g.w, "--dur": `${g.dur}s`, animationDelay: `${g.delay}s`, strokeDasharray: "140 380" } as React.CSSProperties}
+          fill="none"
+        >
+          <path d="M0 22 C60 6 110 36 170 20 S280 4 330 18 S380 30 400 22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <path d="M40 30 C90 22 140 36 200 28" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
+        </svg>
+      ))}
+      {LEAVES.map((l, i) => (
+        <svg
+          key={i}
+          viewBox="0 0 20 20"
+          className="home-leaf absolute left-0"
+          style={{ top: l.top, width: l.size, height: l.size, "--dur": `${l.dur}s`, animationDelay: `${l.delay}s` } as React.CSSProperties}
+        >
+          <path d="M2 18 C2 8 8 2 18 2 C18 12 12 18 2 18 Z" fill={l.hue} opacity="0.85" />
+          <path d="M3 17 L16 4" stroke="#5a3f26" strokeWidth="1" />
+        </svg>
+      ))}
+    </div>
   );
 }
 
 /** Chapter 04 · My sailing code (Figma 154:1460, scrolls 154:1469; mobile 341:33340). */
 export default function SailingCode() {
+  const windRef = useRef<HTMLDivElement>(null);
+
+  // A soft gust every so often while the scrolls are on screen.
+  useEffect(() => {
+    const el = windRef.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer: number | undefined;
+    const gust = () => {
+      playSfx("wind", { volume: 0.45 });
+      timer = window.setTimeout(gust, 8000 + Math.random() * 5000);
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      window.clearTimeout(timer);
+      if (entry.isIntersecting) timer = window.setTimeout(gust, 600);
+    }, { threshold: 0.25 });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, []);
+
   return (
     <Chapter
       id="code"
@@ -138,10 +211,13 @@ export default function SailingCode() {
       title="My sailing code"
       subtitle="Three rules I keep on every voyage, and the proof behind each."
     >
-      <div className="mx-auto flex max-w-[1160px] flex-wrap justify-center gap-[18px] px-5 md:gap-[23px]">
-        {codeScrolls.map((s, i) => (
-          <Scroll key={s.kicker} s={s} index={i} />
-        ))}
+      <div ref={windRef} className="relative">
+        <Wind />
+        <div className="relative mx-auto flex max-w-[1160px] flex-wrap justify-center gap-[18px] px-5 md:gap-[23px]">
+          {codeScrolls.map((s, i) => (
+            <Scroll key={s.kicker} s={s} index={i} />
+          ))}
+        </div>
       </div>
     </Chapter>
   );

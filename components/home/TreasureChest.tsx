@@ -2,26 +2,48 @@
 /* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { buttonClass } from "@/components/ui";
+import { playSfx } from "@/lib/sfx";
+import ChestLid from "./ChestLid";
 import { chestLabels, chestLoot, chestMockupBehind, chestMockups, type ChestMockup } from "@/data/home";
 import Chapter from "./Chapter";
 
 const A = "/figma/home";
 const STAGE_W = 1440;
 const STAGE_H = 989;
+/** Where the treasure comes out of, in stage pixels. */
+const MOUTH_X = 696;
+const MOUTH_Y = 440;
+const RATTLE_MS = 420;
 
-function Mockup({ m }: { m: ChestMockup }) {
+type ChestState = "closed" | "rattling" | "open";
+
+/** Start offset (from the chest's mouth) + stagger for a piece that pops out. */
+function popStyle(left: number, top: number, w: number, h: number, delayMs: number): CSSProperties {
+  return {
+    left,
+    top,
+    width: w,
+    height: h,
+    "--dx": `${MOUTH_X - (left + w / 2)}px`,
+    "--dy": `${MOUTH_Y - (top + h / 2)}px`,
+    animationDelay: `${delayMs}ms`,
+  } as CSSProperties;
+}
+
+function Mockup({ m, delay }: { m: ChestMockup; delay: number }) {
   return (
-    <Link
-      href={`/treasure/${m.slug}`}
-      tabIndex={-1}
-      aria-hidden
-      className="absolute block transition-transform duration-300 ease-out hover:-translate-y-3"
-      style={{ left: m.left, top: m.top, width: m.width, height: m.height }}
-    >
-      <img src={`${A}/mockup-${m.id}.webp`} alt="" className="block size-full max-w-none" draggable={false} />
-    </Link>
+    <div className="chest-pop absolute" style={popStyle(m.left, m.top, m.width, m.height, delay)}>
+      <Link
+        href={`/treasure/${m.slug}`}
+        tabIndex={-1}
+        aria-hidden
+        className="block size-full transition-transform duration-300 ease-out hover:-translate-y-3"
+      >
+        <img src={`${A}/mockup-${m.id}.webp`} alt="" className="block size-full max-w-none" draggable={false} />
+      </Link>
+    </div>
   );
 }
 
@@ -33,6 +55,27 @@ function Mockup({ m }: { m: ChestMockup }) {
 export default function TreasureChest() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState<number | null>(null);
+  const [state, setState] = useState<ChestState>("closed");
+  const openerRef = useRef<HTMLButtonElement>(null);
+  const firstLabelRef = useRef<HTMLAnchorElement>(null);
+  const timer = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const openChest = () => {
+    if (state !== "closed") return;
+    const keyboard = document.activeElement === openerRef.current && openerRef.current?.matches(":focus-visible");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finish = () => {
+      setState("open");
+      playSfx("chestOpen");
+      if (keyboard) window.setTimeout(() => firstLabelRef.current?.focus({ preventScroll: true }), 50);
+    };
+    if (reduced) return finish();
+    setState("rattling");
+    playSfx("rattle");
+    timer.current = window.setTimeout(finish, RATTLE_MS);
+  };
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -59,7 +102,8 @@ export default function TreasureChest() {
         style={{ aspectRatio: `${STAGE_W} / ${STAGE_H}` }}
       >
         <div
-          className={`absolute left-0 top-0 origin-top-left ${scale === null ? "invisible" : ""}`}
+          data-state={state}
+          className={`chest absolute left-0 top-0 origin-top-left ${scale === null ? "invisible" : ""}`}
           style={{ width: STAGE_W, height: STAGE_H, transform: `scale(${scale ?? 1})` }}
         >
           {/* Log-pose rings + marker */}
@@ -70,31 +114,43 @@ export default function TreasureChest() {
             <img src={`${A}/chest-marker.svg`} alt="" className="absolute left-[715px] top-[-32px] block size-[10px] max-w-none" />
           </div>
 
-          <Mockup m={chestMockupBehind} />
-
-          <div aria-hidden className="pointer-events-none absolute left-[221.4px] top-[483.2px] h-[432px] w-[892.8px]">
-            <div className="absolute inset-[-23.33%_-11.29%]">
-              <img src={`${A}/treasure-glow.svg`} alt="" className="block size-full max-w-none" />
-            </div>
-          </div>
-
-          {/* Chest back (lid + inside) */}
-          <img
-            src={`${A}/chest-art.svg`}
-            alt=""
+          {/* Light burst when the lid flies off */}
+          <div
             aria-hidden
-            className="pointer-events-none absolute left-[196px] top-[9px] block h-[828px] w-[944.4px] max-w-none"
+            className="chest-burst pointer-events-none absolute size-[1100px] rounded-full"
+            style={{ left: MOUTH_X, top: MOUTH_Y }}
           />
 
-          {chestMockups.map((m) => (
-            <Mockup key={m.id} m={m} />
-          ))}
+          <div className="chest-rig absolute inset-0">
+            <Mockup m={chestMockupBehind} delay={420} />
 
-          {/* Chest front, drawn over the mockups */}
-          <div aria-hidden className="pointer-events-none absolute left-[196px] top-[472px] h-[365px] w-[945px] overflow-hidden">
-            <div className="absolute inset-[-126.9%_0.06%_0.05%_0]">
-              <img src={`${A}/chest-art.svg`} alt="" className="block size-full max-w-none" />
+            <div aria-hidden className="chest-glow pointer-events-none absolute left-[221.4px] top-[483.2px] h-[432px] w-[892.8px]">
+              <div className="absolute inset-[-23.33%_-11.29%]">
+                <img src={`${A}/treasure-glow.svg`} alt="" className="fx-glow block size-full max-w-none" />
+              </div>
             </div>
+
+            {/* Chest back (open lid + inside) */}
+            <img
+              src={`${A}/chest-art.svg`}
+              alt=""
+              aria-hidden
+              className="chest-back pointer-events-none absolute left-[196px] top-[9px] block h-[828px] w-[944.4px] max-w-none"
+            />
+
+            {chestMockups.map((m, i) => (
+              <Mockup key={m.id} m={m} delay={260 + i * 70} />
+            ))}
+
+            {/* Chest front, drawn over the mockups */}
+            <div aria-hidden className="pointer-events-none absolute left-[196px] top-[472px] h-[365px] w-[945px] overflow-hidden">
+              <div className="absolute inset-[-126.9%_0.06%_0.05%_0]">
+                <img src={`${A}/chest-art.svg`} alt="" className="block size-full max-w-none" />
+              </div>
+            </div>
+
+            {/* Closed lid (flies off when opened) */}
+            <ChestLid className="chest-lid pointer-events-none absolute left-[196px] top-[9px] block h-[828px] w-[944.4px] max-w-none" />
           </div>
 
           {/* Coins, gems, sparks */}
@@ -102,8 +158,8 @@ export default function TreasureChest() {
             {chestLoot.map((l, i) => (
               <div
                 key={i}
-                className="absolute flex items-center justify-center"
-                style={{ left: l.left, top: l.top, width: l.w, height: l.h }}
+                className="chest-fly absolute flex items-center justify-center"
+                style={popStyle(l.left, l.top, l.w, l.h, 380 + (i % 9) * 60)}
               >
                 {l.kind === "spark" ? (
                   <img
@@ -117,8 +173,8 @@ export default function TreasureChest() {
                     <img
                       src={l.src}
                       alt=""
-                      className="home-shine block size-full max-w-none"
-                      style={{ animationDelay: `${(i % 7) * -0.65}s` }}
+                      className="fx-jiggle block size-full max-w-none"
+                      style={{ animationDelay: `${(i % 7) * -0.4}s` }}
                     />
                   </div>
                 )}
@@ -127,22 +183,46 @@ export default function TreasureChest() {
           </div>
 
           {/* Labels → case studies */}
-          {chestLabels.map((l) => (
-            <Link
-              key={l.slug}
-              href={`/treasure/${l.slug}`}
-              aria-label={`${l.name}, ${l.tag.toLowerCase()} case study`}
-              className="absolute flex h-[51.6px] items-center gap-[12px] rounded-[2.4px] border-[1.2px] border-[#b8791ab3] bg-[#f8fcfef0] px-[16.8px] py-[9.6px] shadow-[0_7.2px_19.2px_#17334a24] transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-1.5 hover:shadow-[0_14px_26px_#17334a33]"
-              style={{ left: l.left, top: l.top, width: l.width }}
-            >
-              <span className="whitespace-nowrap font-serif text-[22.8px] italic leading-none text-[#17324a]">{l.name}</span>
-              <span className="whitespace-nowrap font-mono text-[12px] leading-none tracking-[0.96px] text-[#b8791a]">{l.tag}</span>
-            </Link>
-          ))}
+          <div inert={state !== "open"}>
+            {chestLabels.map((l, i) => (
+              <div key={l.slug} className="chest-pop absolute" style={popStyle(l.left, l.top, l.width, 51.6, 900 + i * 90)}>
+                <Link
+                  ref={i === 0 ? firstLabelRef : undefined}
+                  href={`/treasure/${l.slug}`}
+                  aria-label={`${l.name}, ${l.tag.toLowerCase()} case study`}
+                  className="flex h-[51.6px] w-full items-center gap-[12px] rounded-[2.4px] border-[1.2px] border-[#b8791ab3] bg-[#f8fcfef0] px-[16.8px] py-[9.6px] shadow-[0_7.2px_19.2px_#17334a24] transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-1.5 hover:shadow-[0_14px_26px_#17334a33]"
+                >
+                  <span className="whitespace-nowrap font-serif text-[22.8px] italic leading-none text-[#17324a]">{l.name}</span>
+                  <span className="whitespace-nowrap font-mono text-[12px] leading-none tracking-[0.96px] text-[#b8791a]">{l.tag}</span>
+                </Link>
+              </div>
+            ))}
+          </div>
+
+          {/* Tap to open */}
+          {state !== "open" && (
+            <>
+              <button
+                ref={openerRef}
+                type="button"
+                onClick={openChest}
+                aria-label="Open the treasure chest"
+                className="absolute left-[196px] top-[240px] h-[600px] w-[945px] cursor-pointer rounded-[40px] focus-visible:outline-4 focus-visible:outline-offset-8 focus-visible:outline-gold"
+              />
+              <p
+                aria-hidden
+                className="chest-hint pointer-events-none absolute left-[732px] top-[150px] flex items-center gap-[10px] whitespace-nowrap rounded-full border-[1.5px] border-[#b8791a] bg-[#f8fcfef0] px-[28px] py-[14px] font-mono text-[24px] tracking-[2px] text-[#8a5a1c] shadow-[0_8px_20px_#17334a2e]"
+              >
+                TAP TO OPEN <span className="text-[22px]">↓</span>
+              </p>
+            </>
+          )}
 
           {/* Caption + CTA (in-stage from md; below the stage on phones) */}
           <div className="absolute left-0 top-[861px] hidden w-full flex-col items-center gap-[21px] md:flex">
-            <p className="font-mono text-[13px] leading-none tracking-[3px] text-[#b8791a]">SIX PIECES OF TREASURE INSIDE</p>
+            <p className="font-mono text-[13px] leading-none tracking-[3px] text-[#b8791a]">
+              {state === "open" ? "SIX PIECES OF TREASURE INSIDE" : "TAP THE CHEST TO OPEN IT"}
+            </p>
             <Link
               href="/treasure"
               className={buttonClass(
@@ -157,7 +237,9 @@ export default function TreasureChest() {
       </div>
 
       <div className="mt-6 flex flex-col items-center gap-4 px-5 md:hidden">
-        <p className="font-mono text-[11px] leading-none tracking-[2.5px] text-[#b8791a]">SIX PIECES OF TREASURE INSIDE</p>
+        <p className="font-mono text-[11px] leading-none tracking-[2.5px] text-[#b8791a]">
+          {state === "open" ? "SIX PIECES OF TREASURE INSIDE" : "TAP THE CHEST TO OPEN IT"}
+        </p>
         <Link
           href="/treasure"
           className={buttonClass("primary", "!bg-[#17324a] !text-[#f8fcfe] dark:!bg-[#f8fcfe] dark:!text-[#17324a]")}

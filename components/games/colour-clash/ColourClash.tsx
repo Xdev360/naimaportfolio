@@ -51,7 +51,7 @@ function writeStorage(key: string, value: string) {
 const colourName = (id: keyof typeof COLOURS) => COLOURS[id].word.toLowerCase();
 
 export default function ColourClash() {
-  const { theme, switchTheme, setThemeNow, transition } = useTheme();
+  const { theme, switchTheme, setThemeNow } = useTheme();
   const island: Island = theme;
   const promptInks = PROMPT_INKS[island];
 
@@ -213,7 +213,7 @@ export default function ColourClash() {
   /* ---------- misc handlers ---------- */
   const revealing = game.phase === "over" && !showOver;
   const onToggleTheme = () => {
-    // Mid-round, skip the cinematic so the overlay never costs a run.
+    // Mid-round, switch silently so the sound never distracts from a run.
     if (game.phase === "playing" || revealing) setThemeNow(island === "light" ? "dark" : "light");
     else switchTheme();
   };
@@ -256,7 +256,7 @@ export default function ColourClash() {
   return (
     <div className="relative isolate flex min-h-dvh flex-col overflow-x-clip bg-gradient-to-b from-[#b7ddf0] to-[#eaf4f8] dark:from-[#05040e] dark:to-[#1e1a4a]">
       <Backdrop />
-      <GameBar isDark={island === "dark"} onToggleTheme={onToggleTheme} toggleDisabled={!!transition} />
+      <GameBar isDark={island === "dark"} onToggleTheme={onToggleTheme} />
 
       <p className="sr-only" role="status" aria-live="polite">
         {announce}

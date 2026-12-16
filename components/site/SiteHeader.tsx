@@ -9,7 +9,7 @@ import { useTheme } from "./ThemeProvider";
  * 72px bar: place label · centred logo · theme toggle + treasure bottle (menu).
  */
 export default function SiteHeader({ onOpenMenu, menuOpen }: { onOpenMenu: () => void; menuOpen: boolean }) {
-  const { theme, switchTheme, transition } = useTheme();
+  const { theme, switchTheme } = useTheme();
   const isDark = theme === "dark";
 
   return (
@@ -35,7 +35,6 @@ export default function SiteHeader({ onOpenMenu, menuOpen }: { onOpenMenu: () =>
           <button
             type="button"
             onClick={() => switchTheme()}
-            disabled={!!transition}
             className="relative size-[32px] shrink-0 transition-transform duration-300 hover:rotate-12 hover:scale-105 md:size-[36px]"
             aria-label={isDark ? "Sail to Skypiea (light theme)" : "Sail to Thriller Bark (dark theme)"}
             title={isDark ? "Sail to Skypiea" : "Sail to Thriller Bark"}

@@ -136,3 +136,132 @@
 }
 .home-scroll[data-open="false"] .home-scroll-sheet { height: 0; }
 .home-scroll[data-open="false"] .home-scroll-bottom { transform: translateY(-434px); }
+
+/* ------------------------------------------------------------------ */
+/* Treasure chest · closed until tapped, then bursts open              */
+/* ------------------------------------------------------------------ */
+
+@keyframes chest-idle {
+  0%, 78%, 100% { transform: rotate(0) translateY(0); }
+  81% { transform: rotate(-1.4deg) translateY(-6px); }
+  84% { transform: rotate(1.2deg) translateY(0); }
+  87% { transform: rotate(-0.8deg) translateY(-3px); }
+  90% { transform: rotate(0.5deg) translateY(0); }
+}
+@keyframes chest-rattle {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  15% { transform: translate(-7px, -4px) rotate(-1.8deg); }
+  30% { transform: translate(6px, -8px) rotate(1.6deg); }
+  45% { transform: translate(-6px, -2px) rotate(-1.4deg); }
+  60% { transform: translate(5px, -9px) rotate(1.8deg); }
+  75% { transform: translate(-3px, -3px) rotate(-0.8deg); }
+}
+@keyframes chest-squash {
+  0% { transform: scale(1.06, 0.9); }
+  35% { transform: scale(0.95, 1.07); }
+  65% { transform: scale(1.02, 0.98); }
+  100% { transform: scale(1, 1); }
+}
+@keyframes chest-lid-fly {
+  0% { transform: translateY(0) scaleY(1); opacity: 1; }
+  25% { transform: translateY(-46px) scaleY(1.06) rotate(-2deg); opacity: 1; }
+  60% { transform: translateY(-190px) scaleY(0.4) rotate(3deg); opacity: 1; }
+  100% { transform: translateY(-260px) scaleY(0.08); opacity: 0; }
+}
+@keyframes chest-back-in {
+  0% { transform: scaleY(0.25); opacity: 0; }
+  55% { transform: scaleY(1.06); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
+@keyframes chest-pop {
+  0% { transform: translate(var(--dx), var(--dy)) scale(0.12); opacity: 0; }
+  12% { opacity: 1; }
+  62% { transform: translate(0, -26px) scale(1.07); }
+  82% { transform: translate(0, 6px) scale(0.98); }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes chest-fly {
+  0% { transform: translate(var(--dx), var(--dy)) scale(0.3) rotate(0); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translate(calc(var(--dx) * 0.45), calc(var(--dy) * 0.45 - 260px)) scale(1.15) rotate(200deg); }
+  85% { transform: translate(0, -10px) scale(1) rotate(350deg); }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes chest-burst {
+  0% { transform: translate(-50%, -50%) scale(0.1) rotate(0); opacity: 0; }
+  25% { opacity: 1; }
+  70% { opacity: 0.85; }
+  100% { transform: translate(-50%, -50%) scale(1.25) rotate(40deg); opacity: 0; }
+}
+@keyframes chest-glow-in {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.18); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes chest-hint {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -10px); }
+}
+
+.chest-rig { transform-origin: 668px 837px; }
+.chest[data-state="closed"] .chest-rig { animation: chest-idle 4.2s ease-in-out infinite; }
+.chest[data-state="rattling"] .chest-rig { animation: chest-rattle 0.42s linear 1; }
+.chest[data-state="open"] .chest-rig { animation: chest-squash 0.55s ease-out 1; }
+
+.chest-lid { transform-origin: 50% 55%; }
+.chest[data-state="open"] .chest-lid { animation: chest-lid-fly 0.6s cubic-bezier(0.3, 0.6, 0.4, 1) both; }
+
+.chest-back { transform-origin: 50% 56%; opacity: 0; }
+.chest[data-state="open"] .chest-back { animation: chest-back-in 0.5s 0.12s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+
+.chest-pop,
+.chest-fly { opacity: 0; visibility: hidden; }
+.chest[data-state="open"] .chest-pop { visibility: visible; animation: chest-pop 0.75s cubic-bezier(0.3, 1.2, 0.5, 1) both; }
+.chest[data-state="open"] .chest-fly { visibility: visible; animation: chest-fly 0.95s cubic-bezier(0.25, 0.8, 0.4, 1) both; }
+
+.chest-glow { opacity: 0; }
+.chest[data-state="open"] .chest-glow { animation: chest-glow-in 0.8s 0.15s ease-out both; }
+
+.chest-burst {
+  opacity: 0;
+  background: repeating-conic-gradient(from 0deg, rgb(255 226 140 / 0.7) 0deg 7deg, transparent 7deg 20deg);
+  -webkit-mask-image: radial-gradient(circle, black 18%, transparent 68%);
+  mask-image: radial-gradient(circle, black 18%, transparent 68%);
+}
+.chest[data-state="open"] .chest-burst { animation: chest-burst 1.5s 0.1s ease-out both; }
+
+.chest-hint { animation: chest-hint 1.6s ease-in-out infinite; }
+
+/* ------------------------------------------------------------------ */
+/* Sailing code · scrolls sway in the wind                              */
+/* ------------------------------------------------------------------ */
+
+@keyframes home-sway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  25% { transform: rotate(0.9deg) translateX(2px); }
+  50% { transform: rotate(1.7deg); }
+  70% { transform: rotate(-0.6deg) translateX(-2px); }
+}
+@keyframes home-flutter {
+  0%, 100% { transform: skewX(0deg) scaleY(1); }
+  30% { transform: skewX(1.1deg) scaleY(1.004); }
+  60% { transform: skewX(-0.9deg) scaleY(0.997); }
+}
+@keyframes home-wind {
+  0% { transform: translateX(-40vw); opacity: 0; stroke-dashoffset: 520; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(110vw); opacity: 0; stroke-dashoffset: 0; }
+}
+@keyframes home-leaf {
+  0% { transform: translate(-10vw, 0) rotate(0); opacity: 0; }
+  10% { opacity: 0.9; }
+  50% { transform: translate(50vw, -60px) rotate(260deg); }
+  90% { opacity: 0.9; }
+  100% { transform: translate(110vw, 30px) rotate(560deg); opacity: 0; }
+}
+
+.home-scroll-sway { transform-origin: 50% -24px; animation: home-sway var(--sway, 5.5s) ease-in-out infinite; }
+.home-scroll[data-open="true"] .home-scroll-sheet > div { transform-origin: 50% 0; animation: home-flutter 3.2s ease-in-out infinite; }
+.home-wind { animation: home-wind var(--dur, 7s) linear infinite; }
+.home-leaf { animation: home-leaf var(--dur, 11s) linear infinite; }

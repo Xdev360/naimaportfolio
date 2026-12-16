@@ -33,7 +33,7 @@ export default function Contact() {
           <img
             src={`${A}/ghost-contact.svg`}
             alt=""
-            className="home-float absolute left-[200px] top-[150px] hidden h-[65px] w-[50px] max-w-none md:block"
+            className="fx-ghost absolute left-[200px] top-[150px] hidden h-[65px] w-[50px] max-w-none md:block"
           />
         </div>
       </div>

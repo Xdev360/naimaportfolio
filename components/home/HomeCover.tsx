@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTheme } from "@/components/site/ThemeProvider";
+import { setSfxEnabled, startOcean } from "@/lib/sfx";
 import "./home.css";
 
 const A = "/figma/home";
@@ -14,71 +15,7 @@ const STAGE_H = 1024;
 const LEAVE_MS = 1300;
 
 type Phase = "checking" | "shown" | "leaving" | "done";
-type Sound = "off" | "on" | "muted";
-
-/* ------------------------------------------------------------------ */
-/* Ocean ambience · filtered noise with a slow swell (no audio files)  */
-/* ------------------------------------------------------------------ */
-
-type Ambience = { setMuted: (muted: boolean) => void; close: () => void };
-
-const LEVEL = 0.07;
-
-function createAmbience(): Ambience | null {
-  const Ctx =
-    window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (!Ctx) return null;
-  const ctx = new Ctx();
-
-  // 4 seconds of white noise, looped (white noise loops without an audible seam).
-  const buffer = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-  const noise = ctx.createBufferSource();
-  noise.buffer = buffer;
-  noise.loop = true;
-
-  // Low-pass → distant surf. Its cutoff drifts slowly so waves "break".
-  const filter = ctx.createBiquadFilter();
-  filter.type = "lowpass";
-  filter.frequency.value = 480;
-  filter.Q.value = 0.6;
-  const drift = ctx.createOscillator();
-  drift.frequency.value = 0.06;
-  const driftDepth = ctx.createGain();
-  driftDepth.gain.value = 220;
-  drift.connect(driftDepth).connect(filter.frequency);
-
-  // Swell: amplitude rises and falls every ~11 s.
-  const swell = ctx.createGain();
-  swell.gain.value = 0.6;
-  const swellLfo = ctx.createOscillator();
-  swellLfo.frequency.value = 0.09;
-  const swellDepth = ctx.createGain();
-  swellDepth.gain.value = 0.4;
-  swellLfo.connect(swellDepth).connect(swell.gain);
-
-  const master = ctx.createGain();
-  master.gain.value = 0;
-  noise.connect(filter).connect(swell).connect(master).connect(ctx.destination);
-  noise.start();
-  drift.start();
-  swellLfo.start();
-  master.gain.linearRampToValueAtTime(LEVEL, ctx.currentTime + 3);
-
-  return {
-    setMuted(muted) {
-      const t = ctx.currentTime;
-      master.gain.cancelScheduledValues(t);
-      master.gain.setValueAtTime(master.gain.value, t);
-      master.gain.linearRampToValueAtTime(muted ? 0 : LEVEL, t + 0.6);
-      if (!muted && ctx.state === "suspended") void ctx.resume();
-    },
-    close() {
-      void ctx.close();
-    },
-  };
-}
+type Choice = "sound" | "silent" | "skip";
 
 /* ------------------------------------------------------------------ */
 
@@ -91,10 +28,9 @@ export default function HomeCover() {
   const { theme, switchTheme } = useTheme();
   const [phase, setPhase] = useState<Phase>("checking");
   const [scale, setScale] = useState(1);
-  const [sound, setSound] = useState<Sound>("off");
   const rootRef = useRef<HTMLDivElement>(null);
   const primaryRef = useRef<HTMLButtonElement>(null);
-  const ambience = useRef<Ambience | null>(null);
+  const stopOcean = useRef<(() => void) | null>(null);
   const timer = useRef<number | undefined>(undefined);
 
   // First visit this session? (A deep link to a chapter skips the cover.)
@@ -138,15 +74,17 @@ export default function HomeCover() {
 
   useEffect(() => () => {
     window.clearTimeout(timer.current);
-    ambience.current?.close();
+    stopOcean.current?.();
   }, []);
 
   const leave = useCallback(
-    (withSound: boolean) => {
+    (choice: Choice) => {
       if (phase !== "shown") return;
-      if (withSound && !ambience.current) {
-        ambience.current = createAmbience();
-        if (ambience.current) setSound("on");
+      if (choice === "sound") {
+        setSfxEnabled(true);
+        stopOcean.current ??= startOcean();
+      } else if (choice === "silent") {
+        setSfxEnabled(false);
       }
       try {
         sessionStorage.setItem(SEEN_KEY, "1");
@@ -171,45 +109,18 @@ export default function HomeCover() {
   useEffect(() => {
     if (phase !== "shown") return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") leave(false);
+      if (e.key === "Escape") leave("skip");
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [phase, leave]);
 
-  const toggleMute = () => {
-    const next = sound === "on" ? "muted" : "on";
-    ambience.current?.setMuted(next === "muted");
-    setSound(next);
-  };
-
-  const muteToggle =
-    sound !== "off" && phase !== "checking" ? (
-      <button
-        type="button"
-        onClick={toggleMute}
-        aria-pressed={sound === "muted"}
-        aria-label={sound === "muted" ? "Unmute the ocean sound" : "Mute the ocean sound"}
-        className="fixed bottom-5 left-5 z-[70] flex size-11 items-center justify-center rounded-full border border-ink/30 bg-surface/90 text-ink shadow-[0_6px_16px_rgb(var(--ink)/0.18)] backdrop-blur transition-transform hover:-translate-y-0.5"
-      >
-        <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
-          <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" strokeLinejoin="round" />
-          {sound === "muted" ? (
-            <path d="M16 9.5l5 5M21 9.5l-5 5" strokeLinecap="round" />
-          ) : (
-            <path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" strokeLinecap="round" />
-          )}
-        </svg>
-      </button>
-    ) : null;
-
-  if (phase === "checking" || phase === "done") return muteToggle;
+  if (phase === "checking" || phase === "done") return null;
 
   const nextIsland = theme === "light" ? "Thriller Bark (night)" : "Skypiea (day)";
 
   return (
     <>
-      {muteToggle}
       {createPortal(
         <div
           ref={rootRef}
@@ -281,7 +192,7 @@ export default function HomeCover() {
             <button
               ref={primaryRef}
               type="button"
-              onClick={() => leave(true)}
+              onClick={() => leave("sound")}
               className="home-cover-fade pointer-events-auto absolute left-1/2 top-[849.5px] -translate-x-1/2 whitespace-nowrap rounded-[100px] border-[1.5px] border-white bg-[#ffffff8c] px-[26px] py-[12px] text-[21px] italic leading-none text-[#17334a] shadow-[0_2px_8px_#0d336673] transition-colors hover:bg-white/90 focus-visible:outline-offset-4 md:left-[808.69px] md:top-[782.68px] md:translate-x-0"
             >
               Set sail with sound
@@ -306,14 +217,14 @@ export default function HomeCover() {
           {/* Corner controls */}
           <button
             type="button"
-            onClick={() => leave(false)}
+            onClick={() => leave("skip")}
             className="home-cover-shadow home-cover-fade absolute right-5 top-[34px] font-mono text-[12px] text-white hover:underline md:right-10 md:top-10 md:text-[14px]"
           >
             Skip intro »
           </button>
           <button
             type="button"
-            onClick={() => leave(false)}
+            onClick={() => leave("silent")}
             className="home-cover-shadow home-cover-fade absolute bottom-[34px] left-5 font-mono text-[11px] text-white hover:underline md:bottom-[30px] md:left-10 md:text-[13px]"
           >
             Set sail without sound

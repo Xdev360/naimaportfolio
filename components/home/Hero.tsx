@@ -27,22 +27,22 @@ const flares = [
 function SunFx({ className = "", style }: { className?: string; style?: React.CSSProperties }) {
   return (
     <div className={`absolute h-[467px] w-[862.15px] ${className}`} style={style}>
-      <img src={`${A}/sun-glow.svg`} alt="" className="absolute left-[341.27px] top-[-260.44px] block size-[742.41px] max-w-none" />
+      <img src={`${A}/sun-glow.svg`} alt="" className="fx-glow absolute left-[341.27px] top-[-260.44px] block size-[742.41px] max-w-none" />
       <div className="absolute inset-0 mix-blend-screen">
-        <div className="absolute inset-[-122.21%_-62.07%_-69.69%_0]">
+        <div className="fx-glow absolute inset-[-122.21%_-62.07%_-69.69%_0] [animation-delay:-1.7s]">
           <img src={`${A}/sun-rays.svg`} alt="" className="block size-full max-w-none" />
         </div>
       </div>
-      <img src={`${A}/halo-ring-1.svg`} alt="" className="absolute left-[583.75px] top-[-17.96px] block size-[257.449px] max-w-none" />
-      <img src={`${A}/halo-ring-2.png`} alt="" className="absolute left-[541.84px] top-[-59.87px] block size-[341.269px] max-w-none" />
-      <img src={`${A}/halo-ring-3.png`} alt="" className="absolute left-[490.95px] top-[-110.76px] block size-[443.051px] max-w-none" />
+      <img src={`${A}/halo-ring-1.svg`} alt="" className="fx-pulse absolute left-[583.75px] top-[-17.96px] block size-[257.449px] max-w-none" />
+      <img src={`${A}/halo-ring-2.png`} alt="" className="fx-pulse absolute [animation-delay:-1.3s] left-[541.84px] top-[-59.87px] block size-[341.269px] max-w-none" />
+      <img src={`${A}/halo-ring-3.png`} alt="" className="fx-pulse absolute [animation-delay:-2.6s] left-[490.95px] top-[-110.76px] block size-[443.051px] max-w-none" />
       {flares.map((f) => (
         <img
           key={f.n}
           src={`${A}/lens-flare-${f.n}.svg`}
           alt=""
-          className="absolute block max-w-none"
-          style={{ left: f.left, top: f.top, width: f.size, height: f.size }}
+          className="home-twinkle absolute block max-w-none"
+          style={{ left: f.left, top: f.top, width: f.size, height: f.size, animationDelay: `${f.n * -0.6}s` }}
         />
       ))}
     </div>
@@ -52,7 +52,7 @@ function SunFx({ className = "", style }: { className?: string; style?: React.CS
 function LuffySun({ size, className = "", style }: { size: number; className?: string; style?: React.CSSProperties }) {
   return (
     <div className={`absolute ${className}`} style={{ width: size, height: size, ...style }}>
-      <div className="absolute inset-[-30.95%]">
+      <div className="fx-sun-god absolute inset-[-30.95%]">
         <img src={`${A}/luffy-sun.svg`} alt="" className="block size-full max-w-none" />
       </div>
     </div>
@@ -62,11 +62,11 @@ function LuffySun({ size, className = "", style }: { size: number; className?: s
 /** Moon + lilac halo, centred on (cx, cy). Desktop moon is 380 (halo 820). */
 function Moon({ scale, style, className = "" }: { scale: number; style?: React.CSSProperties; className?: string }) {
   return (
-    <div className={`absolute ${className}`} style={style}>
+    <div className={`fx-moon absolute ${className}`} style={style}>
       <img
         src={`${A}/moon-halo.svg`}
         alt=""
-        className="absolute block max-w-none"
+        className="fx-pulse absolute block max-w-none"
         style={{ width: 820 * scale, height: 820 * scale, left: -410 * scale, top: -410 * scale }}
       />
       <img
@@ -109,8 +109,8 @@ export default function Hero() {
           </div>
           <div className="hidden dark:block">
             <Moon scale={0.42} style={{ left: "calc(50% + 105px)", top: 120 }} />
-            <img src={`${A}/ghost-1.svg`} alt="" className="home-float absolute left-[6%] top-[150px] block h-[59.8px] w-[46px] max-w-none opacity-90" />
-            <img src={`${A}/ghost-3.svg`} alt="" className="home-float-slow absolute left-[14%] top-[610px] block h-[52px] w-[40px] max-w-none opacity-90" />
+            <img src={`${A}/ghost-1.svg`} alt="" className="fx-ghost absolute left-[6%] top-[150px] block h-[59.8px] w-[46px] max-w-none opacity-90" />
+            <img src={`${A}/ghost-3.svg`} alt="" className="fx-ghost-slow absolute left-[14%] top-[610px] block h-[52px] w-[40px] max-w-none opacity-90" />
           </div>
         </div>
 
@@ -122,9 +122,9 @@ export default function Hero() {
           </div>
           <div className="hidden xl:dark:block">
             <Moon scale={1} style={{ left: 1240, top: 130 }} />
-            <img src={`${A}/ghost-1.svg`} alt="" className="home-float absolute left-[280px] top-[130px] block h-[59.8px] w-[46px] max-w-none" />
-            <img src={`${A}/ghost-2.svg`} alt="" className="home-float-slow absolute left-[40px] top-[200px] block h-[67.6px] w-[52px] max-w-none" />
-            <img src={`${A}/ghost-3.svg`} alt="" className="home-float absolute left-[1230px] top-[636px] block h-[52px] w-[40px] max-w-none [animation-delay:-3s]" />
+            <img src={`${A}/ghost-1.svg`} alt="" className="fx-ghost absolute left-[280px] top-[130px] block h-[59.8px] w-[46px] max-w-none" />
+            <img src={`${A}/ghost-2.svg`} alt="" className="fx-ghost-slow absolute left-[40px] top-[200px] block h-[67.6px] w-[52px] max-w-none" />
+            <img src={`${A}/ghost-3.svg`} alt="" className="fx-ghost absolute left-[1230px] top-[636px] block h-[52px] w-[40px] max-w-none [animation-delay:-3s]" />
           </div>
           <div className="dark:hidden">
             {clouds.map((c) => (
@@ -132,8 +132,17 @@ export default function Hero() {
                 key={c.n}
                 src={`${A}/cloud-${c.n}.svg`}
                 alt=""
-                className="absolute top-0 block max-w-none"
-                style={{ left: c.left, width: c.w, height: c.h }}
+                className="fx-cloud absolute top-0 block max-w-none"
+                style={
+                  {
+                    left: c.left,
+                    width: c.w,
+                    height: c.h,
+                    "--drift": `${(c.n % 2 ? -1 : 1) * (18 + c.n * 7)}px`,
+                    "--dur": `${14 + c.n * 3}s`,
+                    animationDelay: `${c.n * -2.3}s`,
+                  } as React.CSSProperties
+                }
               />
             ))}
           </div>

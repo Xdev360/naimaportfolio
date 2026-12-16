@@ -32,22 +32,22 @@ export default function Backdrop() {
         <img
           src="/figma/colour-clash/moon.svg"
           alt=""
-          className="absolute right-[-48px] top-[56px] size-[120px] max-w-none md:right-[40px] md:top-[-50px] md:size-[300px]"
+          className="fx-moon absolute right-[-48px] top-[56px] size-[120px] max-w-none md:right-[40px] md:top-[-50px] md:size-[300px]"
         />
         <img
           src="/figma/colour-clash/ghost-1.svg"
           alt=""
-          className="absolute left-[6.25%] top-[22.2%] h-[51px] w-[39px] max-w-none animate-bob-slow md:h-[72.8px] md:w-[56px]"
+          className="absolute left-[6.25%] top-[22.2%] h-[51px] w-[39px] max-w-none fx-ghost-slow md:h-[72.8px] md:w-[56px]"
         />
         <img
           src="/figma/colour-clash/ghost-2.svg"
           alt=""
-          className="absolute left-[86.8%] top-[57.8%] h-[42px] w-[32px] max-w-none animate-bob md:h-[59.8px] md:w-[46px]"
+          className="absolute left-[86.8%] top-[57.8%] h-[42px] w-[32px] max-w-none fx-ghost md:h-[59.8px] md:w-[46px]"
         />
         <img
           src="/figma/colour-clash/ghost-3.svg"
           alt=""
-          className="absolute left-[13.9%] top-[71.1%] h-[36px] w-[28px] max-w-none animate-bob-slow md:h-[52px] md:w-[40px]"
+          className="absolute left-[13.9%] top-[71.1%] h-[36px] w-[28px] max-w-none fx-ghost-slow md:h-[52px] md:w-[40px]"
         />
       </div>
     </div>

@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { playSfx } from "@/lib/sfx";
 import { navItems, type NavItem } from "@/lib/site";
 import { useTheme, type Theme } from "./ThemeProvider";
 import WantedPoster from "./menu/WantedPoster";
@@ -64,10 +65,18 @@ export default function BottleMenu({ open, onClose }: { open: boolean; onClose: 
       restoreFocus.current = true;
       setNeedle(0);
       setPhase("open");
-    } else {
-      setPhase((p) => (p === "closed" ? p : "closing"));
+      playSfx("cork");
+      const t = window.setTimeout(() => playSfx("unroll"), 260);
+      return () => window.clearTimeout(t);
     }
+    if (wasOpen.current) playSfx("unroll", { volume: 0.6 });
+    setPhase((p) => (p === "closed" ? p : "closing"));
   }, [open]);
+
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    wasOpen.current = phase === "open";
+  }, [phase]);
 
   useEffect(() => {
     if (phase === "open") {

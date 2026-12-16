@@ -13,7 +13,7 @@ export default function GameBar({
 }: {
   isDark: boolean;
   onToggleTheme: () => void;
-  toggleDisabled: boolean;
+  toggleDisabled?: boolean;
 }) {
   return (
     <header className="relative z-20 bg-surface/[0.85]">
