@@ -194,10 +194,8 @@ export default function About() {
       {/* Desk caption (Figma 189:2882) */}
       <div className="relative z-[1] mx-auto mt-[18px] flex w-fit flex-col items-center gap-[7px] bg-white px-[18.5px] text-center dark:bg-transparent md:mt-[56px]">
         <p className="font-serif text-[26px] italic leading-[35px] text-ink md:text-[30px]">Always on my desk</p>
-        <p className="font-mono text-[10px] leading-none text-link md:text-[12px]">
-          <span className="home-drag-hint">Drag things around. </span>
-          {"Tap one for details."}
-        </p>
+        {/* Only where the polaroids can be dragged (desktop with a mouse) */}
+        <p className="home-drag-hint text-center font-mono text-[10px] leading-none text-link md:text-[12px]">Drag things around.</p>
       </div>
     </section>
   );

@@ -101,7 +101,7 @@
 
 .home-drag-hint { display: none; }
 @media (min-width: 1280px) and (hover: hover) and (pointer: fine) {
-  .home-drag-hint { display: inline; }
+  .home-drag-hint { display: block; }
   .home-pol-face { cursor: grab; }
   .home-pol[data-dragging="true"] .home-pol-face { cursor: grabbing; }
 }
