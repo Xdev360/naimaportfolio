@@ -1,0 +1,322 @@
+/* ------------------------------------------------------------------ */
+/* The Log Pose menu (components/site/BottleMenu.tsx)                 */
+/* Figma 07.1 bottle tapped → 07.2 scroll unrolling → 07.3 scroll open */
+/* Open ≈ 850ms, close ≈ 620ms (MENU_OPEN_MS / MENU_CLOSE_MS).          */
+/* Reduced motion: globals.css collapses every animation to its end.  */
+/* ------------------------------------------------------------------ */
+
+.lp-root {
+  /* Scroll box: 960×832 in the 1440×900 frame. */
+  --lp-w: min(960px, calc(100vw - 8px));
+  --lp-h: min(832px, calc(100vh - 132px));
+  /* Rods meet in the middle while rolled. */
+  --lp-mid: calc((var(--lp-h) - 44px) / 2);
+  --lp-shut: calc(44px - var(--lp-h));
+  /* 07.1: the bottle pops out big, right of centre (offset from its resting spot). */
+  --b-dx: calc(26px - 28vw);
+  --b-dy: calc(34vh - 44px);
+  --b-s: 3.5;
+}
+
+@supports (height: 100dvh) {
+  .lp-root {
+    --lp-h: min(832px, calc(100dvh - 132px));
+  }
+}
+
+@media (min-width: 768px) {
+  .lp-root {
+    --lp-w: min(960px, calc(100vw - 32px));
+  }
+}
+
+@media (min-width: 1280px) {
+  .lp-root {
+    --lp-h: min(832px, calc(100vh - 68px));
+    --b-dx: calc(89px - 23.8vw);
+    --b-dy: calc(39.8vh - 128px);
+    --b-s: 2.47;
+  }
+  @supports (height: 100dvh) {
+    .lp-root {
+      --lp-h: min(832px, calc(100dvh - 68px));
+    }
+  }
+}
+
+.lp-scroll {
+  width: var(--lp-w);
+  height: var(--lp-h);
+}
+
+/* ---------- Backdrop ---------- */
+.lp-root[data-phase="open"] .lp-backdrop {
+  animation: lp-fade-in 260ms ease-out both;
+}
+.lp-root[data-phase="closing"] .lp-backdrop {
+  animation: lp-backdrop-out 620ms ease-in both;
+}
+.lp-root[data-phase="open"] .lp-hint {
+  animation: lp-fade-in 400ms 450ms ease-out both;
+}
+.lp-root[data-phase="closing"] .lp-hint {
+  animation: lp-fade-out 200ms ease-in both;
+}
+
+/* ---------- Bottle (pops + tilts, then settles top-right as the close button) ---------- */
+.lp-bottle {
+  transform-origin: 50% 50%;
+}
+.lp-root[data-phase="open"] .lp-bottle {
+  animation: lp-bottle-in 850ms both;
+}
+.lp-root[data-phase="closing"] .lp-bottle {
+  animation: lp-bottle-out 620ms ease-in both;
+}
+
+/* ---------- Rolled scroll (07.1) ---------- */
+.lp-rolled {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--lp-mid) - 2px);
+  margin: 0 auto;
+  width: min(460px, 82%);
+  height: 62px;
+  opacity: 0;
+  pointer-events: none;
+}
+.lp-root[data-phase="open"] .lp-rolled {
+  animation: lp-rolled-in 850ms both;
+}
+
+/* ---------- Scroll body: rods + parchment (07.2 → 07.3) ---------- */
+.lp-body {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 22px;
+}
+.lp-root[data-phase="open"] .lp-body {
+  animation: lp-body-in 850ms both;
+}
+.lp-root[data-phase="closing"] .lp-body {
+  animation: lp-body-out 620ms both;
+}
+.lp-root[data-phase="open"] .lp-bottom {
+  animation: lp-bottom-in 850ms both;
+}
+.lp-root[data-phase="closing"] .lp-bottom {
+  animation: lp-bottom-out 620ms both;
+}
+.lp-root[data-phase="open"] .lp-parchment {
+  animation: lp-parch-in 850ms both;
+}
+.lp-root[data-phase="closing"] .lp-parchment {
+  animation: lp-parch-out 620ms both;
+}
+
+/* Wooden rod: 9-slice the Figma rod so the end caps keep their shape at any width. */
+.lp-rod {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -4px;
+  height: 62px;
+  border-style: solid;
+  border-width: 0 28px;
+  border-image: url("/figma/menu/scroll-rod.svg") 0 28 fill / 0 28px / 0 stretch;
+}
+
+.lp-parchment {
+  background-image: linear-gradient(90deg, #e3cb98 0%, #f4e5be 12%, #f4e5be 88%, #ddc38c 100%);
+}
+html.dark .lp-parchment {
+  background-image: linear-gradient(90deg, #cdb27a 0%, #e3cd9a 12%, #e3cd9a 88%, #c4a768 100%);
+}
+
+.lp-seal {
+  background-image: radial-gradient(
+    circle 35.56px at 50% 50%,
+    rgb(212 81 60) 0%,
+    rgb(169 56 40) 50%,
+    rgb(126 31 20) 100%
+  );
+}
+
+/* Compass needle swings toward the hovered / focused row. */
+.lp-needle {
+  transition: transform 650ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lp-content {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(107 68 35 / 0.45) transparent;
+  overscroll-behavior: contain;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes lp-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes lp-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes lp-backdrop-out {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes lp-bottle-in {
+  0% {
+    opacity: 0;
+    transform: translate(var(--b-dx), var(--b-dy)) scale(calc(var(--b-s) * 0.6)) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1.3);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(var(--b-dx), var(--b-dy)) scale(var(--b-s)) rotate(-12deg);
+  }
+  26% {
+    transform: translate(var(--b-dx), var(--b-dy)) scale(var(--b-s)) rotate(9deg);
+  }
+  36% {
+    transform: translate(var(--b-dx), var(--b-dy)) scale(var(--b-s)) rotate(-3deg);
+  }
+  46% {
+    transform: translate(var(--b-dx), var(--b-dy)) scale(var(--b-s)) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  88%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes lp-bottle-out {
+  0%,
+  55% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.9);
+  }
+}
+
+@keyframes lp-rolled-in {
+  0%,
+  14% {
+    opacity: 0;
+    transform: translate(18vw, -4vh) rotate(4deg) scale(0.35);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  30%,
+  40% {
+    opacity: 1;
+    transform: rotate(4deg);
+  }
+  46%,
+  100% {
+    opacity: 0;
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes lp-body-in {
+  0%,
+  38% {
+    opacity: 0;
+    transform: translateY(var(--lp-mid)) rotate(4deg) scaleX(0.48);
+  }
+  44% {
+    opacity: 1;
+    transform: translateY(var(--lp-mid)) rotate(4deg) scaleX(0.48);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  56% {
+    opacity: 1;
+    transform: translateY(var(--lp-mid)) rotate(0deg) scaleX(1);
+    animation-timing-function: cubic-bezier(0.22, 0.8, 0.3, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes lp-bottom-in {
+  0%,
+  56% {
+    transform: translateY(var(--lp-shut));
+    animation-timing-function: cubic-bezier(0.22, 0.8, 0.3, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes lp-parch-in {
+  0%,
+  56% {
+    clip-path: inset(0 0 calc(var(--lp-h) - 60px) 0);
+    animation-timing-function: cubic-bezier(0.22, 0.8, 0.3, 1);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes lp-body-out {
+  0% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+  62% {
+    opacity: 1;
+    transform: translateY(var(--lp-mid)) rotate(0deg) scaleX(1);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.7, 1);
+  }
+  82% {
+    opacity: 1;
+    transform: translateY(var(--lp-mid)) rotate(4deg) scaleX(0.48);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(calc(var(--lp-mid) - 12px)) rotate(4deg) scaleX(0.4);
+  }
+}
+@keyframes lp-bottom-out {
+  0% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+  62%,
+  100% {
+    transform: translateY(var(--lp-shut));
+  }
+}
+@keyframes lp-parch-out {
+  0% {
+    clip-path: inset(0 0 0 0);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+  62%,
+  100% {
+    clip-path: inset(0 0 calc(var(--lp-h) - 60px) 0);
+  }
+}

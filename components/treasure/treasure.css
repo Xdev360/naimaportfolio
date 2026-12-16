@@ -1,0 +1,16 @@
+/* Treasure pages (All treasure + case studies).
+   The 1440 frames use a deeper five-stop sky than the shared .page-sky. */
+.treasure-sky {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fcff 28%, #e0f0fd 55%, #b9ddf8 78%, #8cc6f2 90.14%);
+}
+
+html.dark .treasure-sky {
+  background: linear-gradient(180deg, #05040e 0%, #0a0919 25%, #120f33 55%, #1b1547 80%, #241b52 90.14%);
+}
+
+/* Section anchors land below the sticky header. */
+.treasure-anchor {
+  scroll-margin-top: 88px;
+}

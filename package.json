@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "chess.js": "1.4.0",
     "next": "^15.5.9",
     "react": "^19.2.1",
     "react-dom": "^19.2.1"

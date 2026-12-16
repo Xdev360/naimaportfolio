@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="25.5957" height="25.9346" viewBox="0 0 25.5957 25.9346" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="moon glyph">
+<g id="crescent" filter="url(#filter0_d_0_4)">
+<path d="M12.0537 6C10.912 7.09232 10.2002 8.63011 10.2002 10.335C10.2002 13.6487 12.8865 16.335 16.2002 16.335C17.461 16.3349 18.63 15.9447 19.5957 15.2803C18.6312 17.9925 16.0432 19.9346 13 19.9346C9.13401 19.9346 6 16.8006 6 12.9346C6.00019 9.38976 8.6355 6.46204 12.0537 6Z" fill="#F4EFDE"/>
+</g>
+<circle id="Ellipse" cx="19.2" cy="8.13496" r="1" fill="#F2B84B"/>
+</g>
+<defs>
+<filter id="filter0_d_0_4" x="0" y="0" width="25.5957" height="25.9346" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="3"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.96 0 0 0 0 0.94 0 0 0 0 0.87 0 0 0 0.6 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_4"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_4" result="shape"/>
+</filter>
+</defs>
+</svg>

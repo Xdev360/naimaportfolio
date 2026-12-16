@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="300" height="300" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="moon" clip-path="url(#clip0_0_24)">
+<path id="Vector" d="M150 300C232.843 300 300 232.843 300 150C300 67.1573 232.843 0 150 0C67.1573 0 0 67.1573 0 150C0 232.843 67.1573 300 150 300Z" fill="url(#paint0_radial_0_24)"/>
+<path id="Vector_2" d="M150 225C191.421 225 225 191.421 225 150C225 108.579 191.421 75 150 75C108.579 75 75 108.579 75 150C75 191.421 108.579 225 150 225Z" fill="#F7F2DA"/>
+<path id="Vector_3" d="M126 145.5C133.456 145.5 139.5 139.456 139.5 132C139.5 124.544 133.456 118.5 126 118.5C118.544 118.5 112.5 124.544 112.5 132C112.5 139.456 118.544 145.5 126 145.5Z" fill="black" fill-opacity="0.12"/>
+<path id="Vector_4" d="M174 186C183.941 186 192 177.941 192 168C192 158.059 183.941 150 174 150C164.059 150 156 158.059 156 168C156 177.941 164.059 186 174 186Z" fill="black" fill-opacity="0.1"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_24" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(150 150) scale(150)">
+<stop offset="0.45" stop-color="#A99BFF" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#A99BFF" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="clip0_0_24">
+<rect width="300" height="300" fill="white"/>
+</clipPath>
+</defs>
+</svg>

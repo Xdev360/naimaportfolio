@@ -1,6 +1,7 @@
-# Naimat — Portfolio
+# Naimat — A product designer's voyage
 
-A single-page portfolio built with Next.js 15, React, TypeScript, Tailwind CSS, and Framer Motion, recreating the attached sticky-note reference design.
+Portfolio built with Next.js 15, React 19, TypeScript and Tailwind CSS from the Figma file **My Portfolio → Vintage Portfolio (centered)**.
+Two themes that are two places: **Skypiea** (light, calm skies) and **Thriller Bark** (dark, after dark).
 
 ## Run locally
 
@@ -9,32 +10,34 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:3000
+Open http://localhost:3000. Production: `npm run build && npm start`.
 
-## Build
+## Pages
 
-```bash
-npm run build
-npm start
-```
+| Route | What it is |
+|---|---|
+| `/` | Cover intro (first visit per session) + Home chapters: hero, about, treasure chest, crew, sailing code, playdeck, voyages, contact |
+| `/treasure` | All treasure — client and side voyages |
+| `/treasure/[slug]` | Case studies: `chatgrow`, `smartsmb`, `haven-estates`, `ideasha`, `event`, `eco-garden` |
+| `/playdeck` | Games and experiments |
+| `/playdeck/colour-clash` | Colour Clash — a Stroop test with a pirate's attitude |
+| `/playdeck/eternal-match` | The Eternal Match — chess against the ghost |
+| `/cv` | CV (Download prints a clean A4 version until a PDF is added) |
+
+## Where to edit content
+
+- `lib/site.ts` — name, tagline, social links (add the LinkedIn URL here), menu/footer links
+- `data/home.ts` — Home copy, **testimonials** (empty until you add real quotes), sailing code, voyages
+- `data/treasure.ts` — every case study
+- `data/playdeck.ts`, `data/cv.ts` — Playdeck shelf, CV roles/education/skills, `CV_PDF_URL`
 
 ## Structure
 
-- `app/layout.tsx` — root layout, loads DM Sans (headings/body) and Caveat (handwritten labels) via `next/font/google`
-- `app/page.tsx` — assembles all sections
-- `components/Header.tsx` — logo + nav (Portfolio / Hire Me), collapses to hamburger on mobile
-- `components/Hero.tsx` — astronaut doodle, arrow, "Naimat" sticky note, headline with pink marker highlight on "design", intro paragraph + CTA
-- `components/Services.tsx` — "What i do?" sticky note + three pastel sticky-note service cards (Pen/Paper, Figma, Framer)
-- `components/Projects.tsx` — "Featured Projects" 2x2 card grid with colored pill tags
-- `components/Experience.tsx` — "Work Experience" numbered timeline with colored squares
-- `components/Contact.tsx` — "Contact here" note + minimal underline form
-- `components/Footer.tsx` — logo, tagline, social icons
-- `components/Doodles.tsx` — hand-drawn SVG arrow doodles
-- `components/StickyNote.tsx` — reusable sticky-note label and pill/tag components
+- `app/` — routes; `app/api/contact` sends contact-form messages to Telegram/WhatsApp (see `.env.example`)
+- `components/site/` — header, footer, Log Pose bottle menu, theme switch cinematics, contact dialog, `ThemeProvider`
+- `components/ui/` — buttons, chapter headers, dividers
+- `components/home|treasure|playdeck|cv|games/` — page sections
+- `public/figma/` — assets exported from Figma, grouped by area
+- Theme colours are CSS variables in `app/globals.css`, exposed as Tailwind colours (`ink`, `muted`, `gold`, `surface`, …) in `tailwind.config.ts`
 
-## Notes
-
-- Colors and type scale are defined as Tailwind theme tokens in `tailwind.config.ts` (`ink`, `paper`, `pink`, `blue`, `yellow`).
-- Project thumbnails are CSS-gradient placeholders standing in for real screenshots — swap in real images by replacing the `thumb` JSX in `components/Projects.tsx` with `<Image src="..." />`.
-- Scroll-reveal and stagger animations use Framer Motion's `whileInView`; sticky notes have a subtle continuous float via Tailwind `animate-float` / `animate-float-slow`.
-- Reduced-motion is respected globally via a CSS media query in `app/globals.css`.
+Reduced motion is respected everywhere: the theme cinematic, menu unroll and animations are skipped.

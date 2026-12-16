@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1492.5" height="865.2" viewBox="0 0 1492.5 865.2" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Cloud" filter="url(#filter0_f_0_64)">
+<ellipse id="Ellipse" cx="1160" cy="814.1" rx="157.5" ry="44.1" fill="white" fill-opacity="0.92"/>
+<ellipse id="Ellipse_2" cx="1154.75" cy="786.8" rx="89.25" ry="52.5" fill="white" fill-opacity="0.92"/>
+<ellipse id="Ellipse_3" cx="1270.25" cy="774.2" rx="99.75" ry="58.8" fill="white" fill-opacity="0.92"/>
+<ellipse id="Ellipse_4" cx="1354.25" cy="794.15" rx="89.25" ry="45.15" fill="white" fill-opacity="0.92"/>
+<ellipse id="Ellipse_5" cx="1023.5" cy="812" rx="73.5" ry="31.5" fill="white" fill-opacity="0.92"/>
+<ellipse id="Ellipse_6" cx="1412" cy="807.8" rx="73.5" ry="31.5" fill="white" fill-opacity="0.92"/>
+</g>
+<defs>
+<filter id="filter0_f_0_64" x="-7" y="-7" width="1499.5" height="872.2" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="3.5" result="effect1_foregroundBlur_0_64"/>
+</filter>
+</defs>
+</svg>

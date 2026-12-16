@@ -1,0 +1,138 @@
+/* Home page only. Every class is prefixed `home-`.
+   globals.css already shortens animations/transitions for prefers-reduced-motion. */
+
+/* ------------------------------------------------------------------ */
+/* Shared ambient motion                                               */
+/* ------------------------------------------------------------------ */
+
+@keyframes home-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes home-ship-bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-12px) rotate(1.2deg); }
+}
+@keyframes home-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes home-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.7); }
+}
+@keyframes home-shine {
+  0%, 70%, 100% { filter: brightness(1); }
+  80% { filter: brightness(1.35); }
+}
+@keyframes home-timer {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+.home-float { animation: home-float 6s ease-in-out infinite; }
+.home-float-slow { animation: home-float 8s ease-in-out infinite; }
+.home-ship-bob { animation: home-ship-bob 5.5s ease-in-out infinite; transform-origin: 50% 80%; }
+.home-spin-240 { animation: home-spin 240s linear infinite; }
+.home-spin-300r { animation: home-spin 300s linear infinite reverse; }
+.home-spin-360 { animation: home-spin 360s linear infinite; }
+.home-twinkle { animation: home-twinkle 2.6s ease-in-out infinite; }
+.home-shine { animation: home-shine 4.5s ease-in-out infinite; }
+.home-timer { animation: home-timer 5s linear infinite; transform-origin: left center; }
+
+/* ------------------------------------------------------------------ */
+/* Cover intro                                                          */
+/* ------------------------------------------------------------------ */
+
+.home-cover {
+  transition: opacity 0.9s ease 0.35s;
+}
+.home-cover-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+.home-cover-sail {
+  transition: transform 1.2s cubic-bezier(0.55, 0, 0.6, 1), opacity 1s ease 0.2s;
+}
+.home-cover-leaving .home-cover-sail {
+  transform: translate(46vw, -14vh) scale(0.7) rotate(4deg);
+  opacity: 0;
+}
+.home-cover-fade {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.home-cover-leaving .home-cover-fade {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+.home-cover-shadow {
+  text-shadow: 0 2px 8px rgb(13 51 102 / 0.45);
+}
+
+/* ------------------------------------------------------------------ */
+/* About · polaroids                                                    */
+/* Grid below 1280px; scattered "desk" with drag from 1280px.          */
+/* ------------------------------------------------------------------ */
+
+.home-pol {
+  --pz: 0.78;
+  position: relative;
+  transform: rotate(var(--r));
+  transition: transform 0.35s ease;
+}
+.home-pol[data-dragging="true"] {
+  transition: none;
+}
+@media (min-width: 768px) {
+  .home-pol { --pz: 0.9; }
+}
+@media (min-width: 1280px) {
+  .home-pol {
+    --pz: calc(0.85 * var(--pz-desk, 1));
+    position: absolute;
+    top: calc(var(--cy) * 1px);
+    left: var(--x, auto);
+    right: var(--xr, auto);
+    transform: translate(var(--tx), -50%) translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--r));
+  }
+}
+@media (min-width: 1440px) {
+  .home-pol { --pz: var(--pz-desk, 1); }
+}
+
+.home-drag-hint { display: none; }
+@media (min-width: 1280px) and (hover: hover) and (pointer: fine) {
+  .home-drag-hint { display: inline; }
+  .home-pol-face { cursor: grab; }
+  .home-pol[data-dragging="true"] .home-pol-face { cursor: grabbing; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Crew + code · shrink fixed-size art on narrow phones                */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 449px) {
+  .home-vivre { zoom: 0.86; }
+  .home-scroll { zoom: 0.978; }
+}
+@media (max-width: 379px) {
+  .home-vivre { zoom: 0.8; }
+  .home-scroll { zoom: 0.9; }
+}
+@media (max-width: 349px) {
+  .home-vivre { zoom: 0.72; }
+  .home-scroll { zoom: 0.8; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Sailing code · scrolls unroll when they come into view              */
+/* ------------------------------------------------------------------ */
+
+.home-scroll-sheet {
+  height: 430px;
+  transition: height 1.4s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.home-scroll-bottom {
+  transition: transform 1.4s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.home-scroll[data-open="false"] .home-scroll-sheet { height: 0; }
+.home-scroll[data-open="false"] .home-scroll-bottom { transform: translateY(-434px); }

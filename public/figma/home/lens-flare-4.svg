@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="23.9487" height="23.9487" viewBox="0 0 23.9487 23.9487" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle id="Lens flare 4" cx="11.9744" cy="11.9744" r="11.9744" fill="url(#paint0_radial_0_119)"/>
+<defs>
+<radialGradient id="paint0_radial_0_119" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(11.9744 11.9744) scale(11.9744)">
+<stop stop-color="white" stop-opacity="0.4"/>
+<stop offset="0.55" stop-color="white" stop-opacity="0.2"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

@@ -1,0 +1,84 @@
+/*
+ * CV page · print styles.
+ * "Download CV ↓" calls window.print() while there is no PDF (see CV_PDF_URL in data/cv.ts).
+ * Printing gives a clean single-column A4 CV: site chrome, buttons, portrait and the
+ * "On this page" index drop out; both islands print in the light (Skypiea) inks on white.
+ * Everything is scoped to pages that render .cv-page.
+ */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 16mm 18mm;
+  }
+
+  /* Light inks on white paper, even from Thriller Bark. */
+  html:has(.cv-page),
+  html.dark:has(.cv-page) {
+    --ink: 23 50 74;
+    --muted: 70 101 123;
+    --gold: 184 121 26;
+    --surface: 255 255 255;
+    --deep: 255 255 255;
+    --link: 63 143 176;
+    --btn-bg: 23 50 74;
+    --btn-fg: 255 255 255;
+    color-scheme: light;
+  }
+
+  html:has(.cv-page),
+  body:has(.cv-page),
+  body:has(.cv-page) main {
+    background: #fff !important;
+  }
+
+  /* Site chrome and anything interactive. */
+  body:has(.cv-page) header,
+  body:has(.cv-page) footer,
+  body:has(.cv-page) [role="dialog"],
+  body:has(.cv-page) #log-pose-menu,
+  .cv-page [data-print-hide] {
+    display: none !important;
+  }
+
+  .cv-page {
+    font-size: 11pt;
+  }
+
+  /* Reveal-on-scroll content must be visible on paper. */
+  .cv-page .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* One column, full width. */
+  .cv-page .cv-columns {
+    display: block !important;
+    margin-top: 0 !important;
+  }
+  .cv-page .cv-hero {
+    padding-top: 0 !important;
+  }
+  .cv-page .cv-name {
+    font-size: 40pt !important;
+    margin-top: 0 !important;
+  }
+  .cv-page .cv-subtitle {
+    font-size: 15pt !important;
+  }
+
+  .cv-page section,
+  .cv-page .cv-card {
+    break-inside: avoid;
+  }
+  .cv-page .cv-card {
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+  .cv-page .cv-section-title {
+    font-size: 22pt !important;
+  }
+  .cv-page .cv-role-title {
+    font-size: 15pt !important;
+  }
+}

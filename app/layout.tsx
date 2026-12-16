@@ -1,48 +1,60 @@
-import type { Metadata } from "next";
-import { DM_Sans, Caveat } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { EB_Garamond, Special_Elite } from "next/font/google";
+import { ThemeProvider } from "@/components/site/ThemeProvider";
 import "./globals.css";
 
-const dmSans = DM_Sans({
+const garamond = EB_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500", "700", "800"],
-  variable: "--font-dm-sans",
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  variable: "--font-garamond",
   display: "swap",
 });
 
-const caveat = Caveat({
+const specialElite = Special_Elite({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-caveat",
+  weight: "400",
+  variable: "--font-special-elite",
   display: "swap",
 });
+
+// Vercel sets VERCEL_PROJECT_PRODUCTION_URL; NEXT_PUBLIC_SITE_URL overrides it for a custom domain.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
 
 export const metadata: Metadata = {
-  title: "Naimat — Product Designer",
+  metadataBase: new URL(siteUrl),
+  title: "Naimat — A product designer's voyage",
   description:
-    "Naimat is a product designer helping startups turn ideas into impactful digital products through strategy, UI/UX design, and brand identity.",
+    "Naimat is a product designer in Abuja helping startups and businesses turn ideas into products people actually use, through product strategy, UI/UX design and brand identity.",
 };
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8fcfe" },
+    { media: "(prefers-color-scheme: dark)", color: "#17162f" },
+  ],
+};
+
+// Runs before paint so there is no flash of the wrong island. Skypiea (light) is the default.
 const themeScript = `
 (function () {
   try {
     var stored = localStorage.getItem("theme");
-    var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    var isDark = stored === "dark" || (stored !== "light" && prefersDark);
-    document.documentElement.classList.toggle("dark", isDark);
+    document.documentElement.classList.toggle("dark", stored === "dark");
   } catch (e) {}
 })();
 `;
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${caveat.variable}`} suppressHydrationWarning>
-      <body className="font-body antialiased bg-paper text-ink dark:bg-[#0c0c0c] dark:text-zinc-100 transition-colors duration-300">
+    <html lang="en" className={`${garamond.variable} ${specialElite.variable}`} suppressHydrationWarning>
+      <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        {children}
+      </head>
+      <body>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

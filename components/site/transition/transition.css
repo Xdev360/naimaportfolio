@@ -1,0 +1,586 @@
+/* ------------------------------------------------------------------ */
+/* Theme-switch cinematics (components/site/ThemeTransition.tsx)       */
+/* Every animation runs over --tt-leave or --tt-arrive (LEAVE_MS /     */
+/* ARRIVE_MS from ThemeProvider), so keyframe % map to the timeline.  */
+/* "arriving" keyframes start exactly where "leaving" ones end.       */
+/* ------------------------------------------------------------------ */
+
+.tt-root {
+  --oct-h: min(52vh, 62vw);
+  --brook-h: min(112.9vh, 160vw);
+  --bs: 0.55; /* speech bubble scale */
+}
+@media (min-width: 768px) {
+  .tt-root {
+    --bs: 0.8;
+  }
+}
+@media (min-width: 1024px) {
+  .tt-root {
+    --bs: 1;
+  }
+}
+
+.tt-root[data-phase="leaving"] {
+  animation: tt-root-in var(--tt-leave) linear both;
+}
+.tt-root[data-phase="arriving"] {
+  animation: tt-root-out var(--tt-arrive) linear both;
+}
+
+/* Elements only seen in one beat start hidden. */
+.tt-beat {
+  opacity: 0;
+}
+
+/* ---------- shared pieces ---------- */
+.tt-streak {
+  position: absolute;
+  border-radius: 99px;
+  will-change: transform, opacity;
+}
+.tt-streak-white {
+  background: linear-gradient(90deg, #ffffff00 0%, #ffffffb3 50%, #ffffff00 100%);
+  animation: tt-streak-rtl 560ms linear infinite;
+}
+.tt-streak-warm {
+  background: linear-gradient(90deg, #fff3c400 0%, #fff3c4b3 50%, #fff3c400 100%);
+  animation: tt-streak-ltr 620ms linear infinite;
+}
+.tt-bob {
+  animation: tt-bob 1.8s ease-in-out infinite;
+}
+.tt-fog-drift {
+  animation: tt-fog-drift 3.2s ease-in-out infinite alternate;
+}
+
+.tt-bubble {
+  transform-origin: calc(42px * var(--bs)) calc(140px * var(--bs));
+}
+.tt-bubble-inner {
+  transform: scale(var(--bs));
+  transform-origin: 0 0;
+}
+
+/* ================= To dark: the octopus balloon ================= */
+.tt-octopus {
+  left: 9.72vw;
+  top: 27.78vh;
+  height: var(--oct-h);
+  width: calc(var(--oct-h) * 0.6016);
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.tt-root[data-phase="leaving"] .tt-octopus {
+  animation: tt-oct-leave var(--tt-leave) both;
+}
+.tt-root[data-phase="arriving"] .tt-octopus {
+  animation: tt-oct-arrive var(--tt-arrive) both;
+}
+.tt-root[data-phase="leaving"] .tt-d-forest {
+  animation: tt-d-forest-leave var(--tt-leave) both;
+}
+.tt-root[data-phase="arriving"] .tt-d-forest {
+  animation: tt-d-forest-arrive var(--tt-arrive) both;
+}
+.tt-root[data-phase="leaving"] .tt-d-wash {
+  animation: tt-d-wash-leave var(--tt-leave) both;
+}
+.tt-root[data-phase="arriving"] .tt-d-wash,
+.tt-root[data-phase="arriving"] .tt-d-streaks {
+  animation: tt-out-early var(--tt-arrive) both;
+}
+.tt-root[data-phase="leaving"] .tt-d-streaks {
+  animation: tt-d-streaks-leave var(--tt-leave) both;
+}
+.tt-root[data-phase="leaving"] .tt-d-liftoff {
+  animation: tt-d-liftoff var(--tt-leave) both;
+}
+.tt-root[data-phase="leaving"] .tt-d-whoosh {
+  animation: tt-d-whoosh-leave var(--tt-leave) both;
+}
+.tt-root[data-phase="arriving"] .tt-d-whoosh {
+  animation: tt-d-whoosh-arrive var(--tt-arrive) both;
+}
+.tt-root[data-phase="arriving"] .tt-d-welcome {
+  animation: tt-rise-in var(--tt-arrive) both;
+}
+.tt-root[data-phase="arriving"] .tt-d-ghost {
+  animation: tt-d-ghost var(--tt-arrive) both;
+}
+.tt-root[data-phase="arriving"] .tt-d-fog {
+  animation: tt-d-fog var(--tt-arrive) both;
+}
+
+/* ================= To light: Brook ================= */
+.tt-brook {
+  left: 37.22vw;
+  top: 27vh;
+  height: var(--brook-h);
+  width: calc(var(--brook-h) * 0.3652);
+  transform-origin: 50% 25%;
+  will-change: transform;
+}
+.tt-root[data-phase="leaving"] .tt-brook {
+  animation: tt-brook-leave var(--tt-leave) both;
+}
+.tt-root[data-phase="arriving"] .tt-brook {
+  animation: tt-brook-arrive var(--tt-arrive) both;
+}
+.tt-root[data-phase="leaving"] .tt-l-forest {
+  animation: tt-l-forest-leave var(--tt-leave) both;
+}
+.tt-root[data-phase="arriving"] .tt-l-forest {
+  animation: tt-l-sweep var(--tt-arrive) both;
+}
+.tt-root[data-phase="leaving"] .tt-l-fog {
+  animation: tt-l-fog-leave var(--tt-leave) both;
+}
+.tt-root[data-phase="leaving"] .tt-l-burst {
+  animation: tt-l-burst-leave var(--tt-leave) both;
+}
+.tt-root[data-phase="arriving"] .tt-l-burst {
+  animation: tt-l-burst-arrive var(--tt-arrive) both;
+}
+.tt-root[data-phase="leaving"] .tt-l-streaks {
+  animation: tt-l-streaks-leave var(--tt-leave) both;
+}
+.tt-root[data-phase="arriving"] .tt-l-streaks {
+  animation: tt-out-early var(--tt-arrive) both;
+}
+.tt-root[data-phase="leaving"] .tt-l-bubble-1 {
+  animation: tt-l-bubble-1 var(--tt-leave) both;
+}
+.tt-root[data-phase="leaving"] .tt-l-bubble-2 {
+  animation: tt-l-bubble-2-leave var(--tt-leave) both;
+}
+.tt-root[data-phase="arriving"] .tt-l-bubble-2 {
+  animation: tt-out-early var(--tt-arrive) both;
+}
+.tt-root[data-phase="arriving"] .tt-l-bubble-3 {
+  animation: tt-l-bubble-3 var(--tt-arrive) both;
+}
+.tt-root[data-phase="arriving"] .tt-l-welcome {
+  animation: tt-rise-in var(--tt-arrive) both;
+}
+
+/* ---------- Pill indicator: old world → new style → new world ---------- */
+.tt-root[data-phase="leaving"] .tt-pill-a {
+  animation: tt-pill-a var(--tt-leave) both;
+}
+.tt-root[data-phase="arriving"] .tt-pill-a {
+  opacity: 0;
+}
+.tt-root[data-phase="leaving"] .tt-pill-b {
+  animation: tt-pill-b var(--tt-leave) both;
+}
+.tt-root[data-phase="arriving"] .tt-pill-b {
+  animation: tt-out-early var(--tt-arrive) both;
+}
+.tt-root[data-phase="arriving"] .tt-pill-c {
+  animation: tt-pill-c var(--tt-arrive) both;
+}
+
+/* ================= Keyframes ================= */
+@keyframes tt-root-in {
+  0% {
+    opacity: 0;
+  }
+  12%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes tt-root-out {
+  0%,
+  72% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes tt-out-early {
+  0% {
+    opacity: 1;
+  }
+  22%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes tt-rise-in {
+  0%,
+  24% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  44%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes tt-streak-rtl {
+  0% {
+    opacity: 0;
+    transform: translateX(28vw);
+  }
+  25%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-52vw);
+  }
+}
+@keyframes tt-streak-ltr {
+  0% {
+    opacity: 0;
+    transform: translateX(-28vw);
+  }
+  25%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(52vw);
+  }
+}
+@keyframes tt-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.2vh);
+  }
+}
+@keyframes tt-fog-drift {
+  from {
+    transform: translateX(-2vw);
+  }
+  to {
+    transform: translateX(2vw);
+  }
+}
+
+/* --- octopus --- */
+@keyframes tt-oct-leave {
+  0% {
+    transform: translate(0, 78vh) rotate(-5deg);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  36% {
+    transform: translate(0, 0) rotate(-2deg);
+    animation-timing-function: ease-in-out;
+  }
+  52% {
+    transform: translate(0, -2vh) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1);
+  }
+  100% {
+    transform: translate(29.2vw, -6.7vh) rotate(7deg);
+  }
+}
+@keyframes tt-oct-arrive {
+  0% {
+    transform: translate(29.2vw, -6.7vh) rotate(7deg);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  46% {
+    transform: translate(56.25vw, 8.9vh) scale(0.78) rotate(-3deg);
+    animation-timing-function: ease-in-out;
+  }
+  62% {
+    transform: translate(56.25vw, 8.9vh) scale(0.78) rotate(1deg);
+  }
+  100% {
+    transform: translate(56.25vw, 9.6vh) scale(0.78) rotate(0deg);
+  }
+}
+@keyframes tt-d-forest-leave {
+  0%,
+  52% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+@keyframes tt-d-forest-arrive {
+  0% {
+    opacity: 0.5;
+  }
+  26%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes tt-d-wash-leave {
+  0%,
+  46% {
+    opacity: 0;
+  }
+  72%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes tt-d-streaks-leave {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  62%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes tt-d-liftoff {
+  0%,
+  12% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  24%,
+  46% {
+    opacity: 1;
+    transform: none;
+  }
+  56%,
+  100% {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+@keyframes tt-d-whoosh-leave {
+  0%,
+  56% {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  68%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes tt-d-whoosh-arrive {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  22%,
+  100% {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+}
+@keyframes tt-d-ghost {
+  0%,
+  28% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  46% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-8px);
+  }
+}
+@keyframes tt-d-fog {
+  0% {
+    opacity: 0;
+  }
+  34%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* --- Brook --- */
+@keyframes tt-brook-leave {
+  0% {
+    transform: translate(0, 72vh);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  42% {
+    transform: translate(0, 0);
+    animation-timing-function: ease-in-out;
+  }
+  62% {
+    transform: translate(0, -1vh);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+  100% {
+    transform: translate(-3.1vw, -1vh) rotate(6deg);
+  }
+}
+@keyframes tt-brook-arrive {
+  0% {
+    transform: translate(-3.1vw, -1vh) rotate(6deg);
+    animation-timing-function: cubic-bezier(0.3, 0.6, 0.3, 1);
+  }
+  46% {
+    transform: translate(-32.9vw, 6.9vh) rotate(-1deg);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: translate(-32.9vw, 6.4vh) rotate(0deg);
+  }
+}
+@keyframes tt-l-forest-leave {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+@keyframes tt-l-sweep {
+  0% {
+    opacity: 0.5;
+    clip-path: inset(0 0 0 0);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  42%,
+  100% {
+    opacity: 0.5;
+    clip-path: inset(0 0 0 100%);
+  }
+}
+@keyframes tt-l-fog-leave {
+  0% {
+    opacity: 0;
+  }
+  10%,
+  58% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes tt-l-burst-leave {
+  0%,
+  58% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes tt-l-burst-arrive {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  48%,
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+@keyframes tt-l-streaks-leave {
+  0%,
+  62% {
+    opacity: 0;
+  }
+  76%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes tt-l-bubble-1 {
+  0%,
+  34% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  42% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  47%,
+  62% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  68%,
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+@keyframes tt-l-bubble-2-leave {
+  0%,
+  68% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  78% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  84%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes tt-l-bubble-3 {
+  0%,
+  38% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  48% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  54%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* --- pill --- */
+@keyframes tt-pill-a {
+  0%,
+  56% {
+    opacity: 1;
+  }
+  66%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes tt-pill-b {
+  0%,
+  56% {
+    opacity: 0;
+  }
+  66%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes tt-pill-c {
+  0% {
+    opacity: 0;
+  }
+  22%,
+  100% {
+    opacity: 1;
+  }
+}

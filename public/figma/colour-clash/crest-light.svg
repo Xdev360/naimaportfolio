@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="crest" clip-path="url(#clip0_0_9)">
+<path id="Vector" d="M24.7812 13C24.7812 19.5066 19.5066 24.7812 13 24.7812C6.4934 24.7812 1.21875 19.5066 1.21875 13C1.21875 6.4934 6.4934 1.21875 13 1.21875C19.5066 1.21875 24.7812 6.4934 24.7812 13Z" stroke-width="0.8125" stroke="#17324A"/>
+<path id="Vector_2" d="M13 3.25L15.4375 13L13 22.75L10.5625 13L13 3.25Z" fill="#17324A"/>
+<path id="Vector_3" d="M13 3.25L15.4375 13H10.5625L13 3.25Z" fill="#B8791A"/>
+<path id="Vector_4" d="M13 14.2188C13.6731 14.2188 14.2188 13.6731 14.2188 13C14.2188 12.3269 13.6731 11.7812 13 11.7812C12.3269 11.7812 11.7812 12.3269 11.7812 13C11.7812 13.6731 12.3269 14.2188 13 14.2188Z" fill="#B8791A"/>
+</g>
+<defs>
+<clipPath id="clip0_0_9">
+<rect width="26" height="26" fill="white"/>
+</clipPath>
+</defs>
+</svg>

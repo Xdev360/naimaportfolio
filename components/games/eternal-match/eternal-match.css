@@ -1,0 +1,52 @@
+/* The Eternal Match · small motion helpers (globals.css shortens these for reduced motion). */
+
+/* A piece settling onto its new square. */
+@keyframes em-arrive {
+  from {
+    transform: translateY(-8%) scale(0.9);
+    opacity: 0.35;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.em-arrive {
+  animation: em-arrive 280ms ease-out both;
+}
+
+/* Cards in the side panel sliding in. */
+@keyframes em-card-in {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.em-card-in {
+  animation: em-card-in 240ms ease-out both;
+}
+
+/* "Thinking…" dots for the ghost. */
+@keyframes em-think {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+.em-think > span {
+  animation: em-think 1.2s ease-in-out infinite;
+}
+.em-think > span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.em-think > span:nth-child(3) {
+  animation-delay: 0.4s;
+}

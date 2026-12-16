@@ -1,0 +1,33 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1440" height="717" viewBox="0 0 1440 717" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Forest fog" clip-path="url(#clip0_0_23)">
+<g id="Fog band" filter="url(#filter0_f_0_23)">
+<ellipse cx="500" cy="70" rx="750" ry="100" fill="#D6D1FF" fill-opacity="0.16"/>
+</g>
+<g id="Fog band_2" filter="url(#filter1_f_0_23)">
+<ellipse cx="1050" cy="245" rx="700" ry="95" fill="#C7C1FF" fill-opacity="0.12"/>
+</g>
+<g id="Fog band_3" filter="url(#filter2_f_0_23)">
+<ellipse cx="600" cy="530" rx="800" ry="100" fill="#B9B3FF" fill-opacity="0.1"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_23" x="-330" y="-110" width="1660" height="360" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="40" result="effect1_foregroundBlur_0_23"/>
+</filter>
+<filter id="filter1_f_0_23" x="270" y="70" width="1560" height="350" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="40" result="effect1_foregroundBlur_0_23"/>
+</filter>
+<filter id="filter2_f_0_23" x="-280" y="350" width="1760" height="360" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="40" result="effect1_foregroundBlur_0_23"/>
+</filter>
+<clipPath id="clip0_0_23">
+<rect width="1440" height="717" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -2,19 +2,85 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ------------------------------------------------------------------ */
+/* Theme tokens (space-separated RGB so Tailwind alpha modifiers work) */
+/* ------------------------------------------------------------------ */
+:root {
+  /* Skypiea · calm skies */
+  --ink: 23 50 74; /* #17324a */
+  --muted: 70 101 123; /* #46657b */
+  --gold: 184 121 26; /* #b8791a */
+  --surface: 248 252 254; /* #f8fcfe */
+  --deep: 234 244 248; /* #eaf4f8 */
+  --link: 63 143 176; /* #3f8fb0 */
+  --btn-bg: 23 50 74; /* #17324a */
+  --btn-fg: 248 252 254; /* #f8fcfe */
+  --page-top: #ffffff;
+  --page-bottom: #8cc4f0;
+  color-scheme: light;
+}
+
+html.dark {
+  /* Thriller Bark · after dark */
+  --ink: 244 239 222; /* #f4efde */
+  --muted: 182 177 212; /* #b6b1d4 */
+  --gold: 242 184 75; /* #f2b84b */
+  --surface: 23 22 47; /* #17162f */
+  --deep: 12 11 30; /* #0c0b1e */
+  --link: 169 155 255; /* #a99bff */
+  --btn-bg: 242 184 75; /* #f2b84b */
+  --btn-fg: 26 21 48; /* #1a1530 */
+  --page-top: #17162f;
+  --page-bottom: #2a2160;
+  color-scheme: dark;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: #ffffff;
-  color: #111111;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  font-family: var(--font-garamond), Georgia, serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-html.dark body {
-  background-color: #0c0c0c;
-  color: #f5f5f5;
+/* Long pages fade from the top colour to the theme's horizon colour. */
+.page-sky {
+  background: linear-gradient(180deg, var(--page-top) 0%, var(--page-bottom) 100%);
+}
+
+::selection {
+  background: rgb(var(--gold) / 0.3);
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--gold));
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Scroll reveal (driven by components/Reveal.tsx)                   */
+/* ------------------------------------------------------------------ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hide scrollbars on horizontal rails without disabling scroll. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -26,99 +92,4 @@ html.dark body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-.mark-highlight {
-  position: relative;
-  z-index: 0;
-  padding: 0 6px;
-  color: #111111;
-}
-
-.mark-highlight::before {
-  content: "";
-  position: absolute;
-  left: -2px;
-  right: -2px;
-  bottom: 2px;
-  top: 18%;
-  background: #ffc9f0;
-  z-index: -1;
-  transform: rotate(-1deg);
-  border-radius: 4px 8px 4px 8px;
-}
-
-html.dark .mark-highlight::before {
-  background: #ffc9f0;
-}
-
-/* Pastel surfaces always use dark text for contrast */
-.on-pastel {
-  color: #111111;
-}
-
-.sticky-note {
-  box-shadow: 4px 6px 0 rgba(17, 17, 17, 0.08);
-}
-
-html.dark .sticky-note {
-  box-shadow: 4px 6px 0 rgba(255, 255, 255, 0.06);
-}
-
-.tag-chip {
-  box-shadow: 2px 3px 0 rgba(17, 17, 17, 0.08);
-}
-
-html.dark .tag-chip {
-  box-shadow: 2px 3px 0 rgba(255, 255, 255, 0.06);
-}
-
-.animate-fadeUp {
-  animation-fill-mode: both;
-}
-
-/* Scroll-reveal (driven by the Reveal component) */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.65s ease-out, transform 0.65s ease-out;
-  will-change: opacity, transform;
-}
-
-.reveal-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Staggered children inside a revealed block */
-.reveal .stagger > * {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.55s ease-out, transform 0.55s ease-out;
-}
-
-.reveal-visible .stagger > * {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-visible .stagger > *:nth-child(1) { transition-delay: 0.05s; }
-.reveal-visible .stagger > *:nth-child(2) { transition-delay: 0.15s; }
-.reveal-visible .stagger > *:nth-child(3) { transition-delay: 0.25s; }
-.reveal-visible .stagger > *:nth-child(4) { transition-delay: 0.35s; }
-
-/* Sticky-card wrapper keeps rotation separate so reveal transforms don't clash */
-.tilt-card {
-  transform: rotate(var(--rot, 0deg)) translateY(var(--off, 0px));
-  transition: transform 0.25s ease;
-}
-
-@media (max-width: 639px) {
-  .tilt-card {
-    --off: 0px;
-  }
-}
-
-.tilt-card:hover {
-  transform: rotate(0deg) translateY(calc(var(--off, 0px) - 4px));
 }
