@@ -58,13 +58,13 @@ export default function ChestLid({ className = "" }: { className?: string }) {
         strokeLinejoin="round"
       />
 
-      {/* Centre strap */}
-      <path d="M496 446 L496 249 L576 249 L576 446 Z" fill="url(#chest-gold-v)" stroke={outline} strokeWidth="4" />
-      <rect x="501" y="254" width="6" height="188" fill="#FEF09D" opacity="0.7" />
+      {/* Centre strap, on the same line as the keyhole plate on the chest body (x ≈ 471) */}
+      <path d="M431 446 L431 249 L511 249 L511 446 Z" fill="url(#chest-gold-v)" stroke={outline} strokeWidth="4" />
+      <rect x="436" y="254" width="6" height="188" fill="#FEF09D" opacity="0.7" />
 
       {/* Rivets */}
       {[
-        [40, 340], [40, 414], [914, 344], [914, 414], [536, 290], [536, 372],
+        [40, 340], [40, 414], [914, 344], [914, 414], [471, 290], [471, 372],
         [150, 471], [330, 471], [740, 471], [860, 471],
       ].map(([cx, cy]) => (
         <g key={`${cx}-${cy}`}>
@@ -73,16 +73,16 @@ export default function ChestLid({ className = "" }: { className?: string }) {
         </g>
       ))}
 
-      {/* Hasp, closed over the lock */}
+      {/* Hasp, closed over the top of the lock plate; the keyhole stays visible below it */}
       <path
-        d="M504 440 L568 440 L568 520 Q536 552 504 520 Z"
+        d="M439 440 L503 440 L503 504 Q471 528 439 504 Z"
         fill="url(#chest-gold)"
         stroke={outline}
         strokeWidth="4"
         strokeLinejoin="round"
       />
-      <rect x="527" y="484" width="18" height="34" rx="6" fill={outline} />
-      <circle cx="536" cy="462" r="8" fill="#FCD653" stroke={outline} strokeWidth="3" />
+      <rect x="462" y="474" width="18" height="30" rx="6" fill={outline} />
+      <circle cx="471" cy="458" r="8" fill="#FCD653" stroke={outline} strokeWidth="3" />
 
       {/* Outline */}
       <path d={lid} fill="none" stroke={outline} strokeWidth="5" strokeLinejoin="round" />

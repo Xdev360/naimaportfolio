@@ -113,6 +113,23 @@ function Streaks({ items, variant, className }: { items: Streak[]; variant: "whi
   );
 }
 
+/** Figma "Theme switch" pill (top-right of every 08/09 frame). */
+function Pill({ look, active, className }: { look: "light" | "dark"; active: "light" | "dark"; className: string }) {
+  const seg = "rounded-[99px] px-[16px] py-[9px]";
+  const on = look === "light" ? "bg-[#17324a] text-white" : "bg-[#f2b84b] text-[#1a1530]";
+  const off = look === "light" ? "text-[#17324a]" : "text-[#b6b1d4]";
+  return (
+    <div
+      className={`absolute right-[12px] top-[12px] flex origin-top-right scale-[0.85] overflow-clip rounded-[99px] border-[1.5px] font-mono text-[13px] leading-[normal] md:right-[36px] md:top-[32px] md:scale-100 ${
+        look === "light" ? "border-[#17324a66] bg-[#ffffffe6]" : "border-[#ffffff66] bg-[#17162fe6]"
+      } ${className}`}
+    >
+      <span className={`${seg} ${active === "light" ? on : off}`}>{transitionCopy.pill.light}</span>
+      <span className={`${seg} ${active === "dark" ? on : off}`}>{transitionCopy.pill.dark}</span>
+    </div>
+  );
+}
+
 function Fogs({ className }: { className: string }) {
   return (
     <div className={`pointer-events-none absolute inset-0 ${className}`}>
@@ -199,6 +216,9 @@ function OctopusScene() {
 
       <Fogs className="tt-beat tt-d-fog" />
 
+      <Pill look="light" active="light" className="tt-pill-a" />
+      <Pill look="dark" active="light" className="tt-beat tt-pill-b" />
+      <Pill look="dark" active="dark" className="tt-beat tt-pill-c" />
     </>
   );
 }
@@ -267,6 +287,9 @@ function BrookScene() {
         </p>
       </div>
 
+      <Pill look="dark" active="dark" className="tt-pill-a" />
+      <Pill look="light" active="dark" className="tt-beat tt-pill-b" />
+      <Pill look="light" active="light" className="tt-beat tt-pill-c" />
     </>
   );
 }

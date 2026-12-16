@@ -189,7 +189,7 @@ export default function SailingCode() {
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let timer: number | undefined;
     const gust = () => {
-      playSfx("wind", { volume: 0.45 });
+      playSfx("wind", { volume: 0.22 });
       timer = window.setTimeout(gust, 8000 + Math.random() * 5000);
     };
     const io = new IntersectionObserver(([entry]) => {

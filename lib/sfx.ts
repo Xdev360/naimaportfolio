@@ -560,7 +560,7 @@ let fireHolds = 0;
 let fireStop: (() => void) | null = null;
 let fireLevel: GainNode | null = null;
 let waitingForGesture = false;
-const FIRE_LEVEL = 0.5;
+const FIRE_LEVEL = 0.16;
 
 function startFireLoop(c: AudioContext, out: AudioNode): () => void {
   const level = c.createGain();
@@ -670,7 +670,7 @@ export function flareFire() {
   const g = fireLevel.gain;
   g.cancelScheduledValues(t);
   g.setValueAtTime(g.value, t);
-  g.linearRampToValueAtTime(0.95, t + 0.08);
+  g.linearRampToValueAtTime(0.4, t + 0.08);
   g.linearRampToValueAtTime(FIRE_LEVEL, t + 0.9);
 }
 
@@ -701,7 +701,7 @@ export function startOcean(): () => void {
   swellLfo.connect(swellDepth).connect(swell.gain);
   const level = c.createGain();
   level.gain.setValueAtTime(0, c.currentTime);
-  level.gain.linearRampToValueAtTime(0.22, c.currentTime + 3);
+  level.gain.linearRampToValueAtTime(0.06, c.currentTime + 3);
   src.connect(filter).connect(swell).connect(level).connect(bus);
   src.start();
   drift.start();

@@ -85,7 +85,7 @@ export default function HomeCover() {
   const sayYo = useCallback(() => {
     setYoKey((k) => k + 1);
     playSfx("pop");
-    say("よっ！", { lang: "ja-JP", pitch: 1.5, rate: 1.1, delayMs: 60, fallback: "Yo!" });
+    say("よし、行くぞ！", { lang: "ja-JP", pitch: 1.5, rate: 1.15, delayMs: 60, fallback: "Yosh, ikuzo!" });
   }, []);
   const ringSnail = useCallback(() => {
     if (ringing) return;
@@ -204,7 +204,7 @@ export default function HomeCover() {
             <button
               type="button"
               onClick={sayYo}
-              aria-label="Say yo"
+              aria-label="Yosh, ikuzo! Let’s go"
               className="home-float home-cover-fade home-bubble pointer-events-auto absolute left-[509.7px] top-[679.6px] md:left-[317px] md:top-[739px]"
             >
               <span
@@ -215,7 +215,7 @@ export default function HomeCover() {
               </span>
               {yoKey > 0 && (
                 <span key={`b${yoKey}`} aria-hidden className="home-yo-burst">
-                  よっ!
+                  行くぞ!
                 </span>
               )}
             </button>
