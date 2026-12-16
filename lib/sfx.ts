@@ -428,17 +428,17 @@ const SOUNDS: Record<SfxName, (c: AudioContext, out: AudioNode, t: number) => nu
     whoosh(c, out, t, 1.3, 200, 1800, 250, 0.8);
     whoosh(c, out, t + 0.5, 1.2, 300, 2600, 400, 0.4);
     // Haunted organ, A minor with a creepy flat note on top.
-    const o = t + 1.2;
+    const o = t + 1.0;
     for (const fr of [110, 164.81, 220, 261.63, 311.13])
-      note(c, out, o, fr, 1.2, 0.13, { type: "square", cutoff: 1400, attack: 0.25, release: 0.9, vibrato: 2 });
+      note(c, out, o, fr, 0.9, 0.13, { type: "square", cutoff: 1400, attack: 0.2, release: 0.5, vibrato: 2 });
     // Ghost wail "ooOOooo"
     for (const detune of [0, 9]) {
       const w = c.createOscillator();
       w.type = "sine";
       w.detune.value = detune * 10;
       w.frequency.setValueAtTime(330, o);
-      w.frequency.linearRampToValueAtTime(660, o + 0.6);
-      w.frequency.linearRampToValueAtTime(290, o + 1.7);
+      w.frequency.linearRampToValueAtTime(660, o + 0.5);
+      w.frequency.linearRampToValueAtTime(290, o + 1.4);
       const vib = c.createOscillator();
       vib.frequency.value = 6.5;
       const vd = c.createGain();
@@ -446,46 +446,69 @@ const SOUNDS: Record<SfxName, (c: AudioContext, out: AudioNode, t: number) => nu
       vib.connect(vd).connect(w.frequency);
       const g = c.createGain();
       g.gain.setValueAtTime(0.0001, o);
-      g.gain.linearRampToValueAtTime(0.3, o + 0.4);
-      g.gain.linearRampToValueAtTime(0.0001, o + 1.8);
+      g.gain.linearRampToValueAtTime(0.3, o + 0.35);
+      g.gain.linearRampToValueAtTime(0.0001, o + 1.45);
       w.connect(g).connect(out);
       w.start(o);
       vib.start(o);
-      w.stop(o + 1.85);
-      vib.stop(o + 1.85);
+      w.stop(o + 1.5);
+      vib.stop(o + 1.5);
     }
-    return 3.2;
+    return 2.6;
   },
 
   toLight(c, out, t) {
     // Brook sweeps the dark away: whoosh, then the sunrise fanfare.
-    whoosh(c, out, t, 1.1, 300, 3000, 600, 0.7);
-    const f = t + 1.25;
+    whoosh(c, out, t, 1.0, 300, 3000, 600, 0.7);
+    const f = t + 0.85;
     // Rising run
     [523.25, 587.33, 659.25, 783.99, 880, 1046.5].forEach((fr, i) =>
       note(c, out, f + i * 0.07, fr, 0.08, 0.16, { cutoff: 3400, attack: 0.01, release: 0.12 }),
     );
     // Big major chord with bells
-    const h = f + 0.45;
+    const h = f + 0.42;
     for (const fr of [261.63, 392, 523.25, 659.25, 783.99])
-      note(c, out, h, fr, 0.9, 0.15, { cutoff: 3000, attack: 0.04, release: 0.8, vibrato: 3 });
+      note(c, out, h, fr, 0.7, 0.15, { cutoff: 3000, attack: 0.04, release: 0.5, vibrato: 3 });
     [1046.5, 1318.5, 1568, 2093].forEach((fr, i) => {
-      tone(c, out, h + i * 0.09, fr, 0.3, 1.4, "sine");
-      tone(c, out, h + i * 0.09, fr * 2.76, 0.06, 0.6, "sine");
+      tone(c, out, h + i * 0.08, fr, 0.3, 0.9, "sine");
+      tone(c, out, h + i * 0.08, fr * 2.76, 0.06, 0.5, "sine");
     });
-    return 3.2;
+    return 2.6;
   },
 };
 
 const lastPlayed: Partial<Record<SfxName, number>> = {};
 
-/** Play a sound. `minGapMs` drops repeats that come too close together. */
-export function playSfx(name: SfxName, { volume = 1, minGapMs = 0 }: { volume?: number; minGapMs?: number } = {}) {
-  if (!sfxEnabled()) return;
+const noop = () => {};
+
+/**
+ * Play a sound. `minGapMs` drops repeats that come too close together.
+ * Returns a function that fades the sound out at once (for sounds tied to an animation).
+ */
+export function playSfx(
+  name: SfxName,
+  { volume = 1, minGapMs = 0 }: { volume?: number; minGapMs?: number } = {},
+): () => void {
+  if (!sfxEnabled()) return noop;
   const now = performance.now();
-  if (minGapMs && now - (lastPlayed[name] ?? -Infinity) < minGapMs) return;
+  if (minGapMs && now - (lastPlayed[name] ?? -Infinity) < minGapMs) return noop;
   lastPlayed[name] = now;
-  withCtx((c) => fire(c, name, volume));
+  let out: GainNode | null = null;
+  let stopped = false;
+  withCtx((c) => {
+    if (!stopped) out = fire(c, name, volume);
+  });
+  return () => {
+    stopped = true;
+    if (!out || !ctx) return;
+    const t = ctx.currentTime;
+    out.gain.cancelScheduledValues(t);
+    out.gain.setValueAtTime(out.gain.value, t);
+    out.gain.linearRampToValueAtTime(0, t + 0.2);
+    const o = out;
+    out = null;
+    window.setTimeout(() => o.disconnect(), 300);
+  };
 }
 
 function withCtx(run: (c: AudioContext) => void) {
@@ -496,14 +519,15 @@ function withCtx(run: (c: AudioContext) => void) {
   else void c.resume().then(() => c.state === "running" && run(c));
 }
 
-function fire(c: AudioContext, name: SfxName, volume: number) {
-  if (!bus || !verb) return;
+function fire(c: AudioContext, name: SfxName, volume: number): GainNode | null {
+  if (!bus || !verb) return null;
   const out = c.createGain();
   out.gain.value = volume;
   out.connect(bus);
   out.connect(verb);
   const len = SOUNDS[name](c, out, c.currentTime + 0.01) ?? 2;
   window.setTimeout(() => out.disconnect(), (len + 2) * 1000);
+  return out;
 }
 
 /* ------------------------------------------------------------------ */
@@ -529,7 +553,8 @@ export function say(
     rate = 1,
     delayMs = 0,
     fallback,
-  }: { lang?: string; pitch?: number; rate?: number; delayMs?: number; fallback?: string } = {},
+    maxStartMs,
+  }: { lang?: string; pitch?: number; rate?: number; delayMs?: number; fallback?: string; maxStartMs?: number } = {},
 ) {
   if (!sfxEnabled() || typeof window === "undefined" || !("speechSynthesis" in window)) return;
   const speak = () => {
@@ -546,6 +571,14 @@ export function say(
     u.rate = rate;
     u.volume = 1;
     synth.cancel();
+    // Some devices take seconds to warm the voice up; a line that would land late is dropped.
+    if (maxStartMs) {
+      let started = false;
+      u.onstart = () => (started = true);
+      window.setTimeout(() => {
+        if (!started) synth.cancel();
+      }, maxStartMs);
+    }
     synth.speak(u);
   };
   if (delayMs) window.setTimeout(speak, delayMs);
@@ -713,4 +746,9 @@ export function startOcean(): () => void {
     level.gain.linearRampToValueAtTime(0, t + 0.8);
     for (const n of [src, drift, swellLfo]) n.stop(t + 0.9);
   };
+}
+
+/** Stop any line being spoken (or waiting to be spoken). */
+export function hush() {
+  if (typeof window !== "undefined") window.speechSynthesis?.cancel();
 }

@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { buttonClass } from "@/components/ui";
+import AbujaClock from "./AbujaClock";
 
 const A = "/figma/home";
 
@@ -152,8 +153,13 @@ export default function Hero() {
       {/* ---------- Copy (Figma 154:1297 / 341:29263) ---------- */}
       <div className="relative z-10 mx-auto flex w-[350px] max-w-[calc(100%-40px)] flex-col items-center gap-[18px] pt-[205px] text-center md:w-[640px] md:gap-[24px] lg:w-[835px] lg:gap-[29.47px] xl:pt-[141px]">
         <p className="flex items-center gap-[9.8px] font-mono text-[11px] uppercase leading-[1.45] tracking-[2.456px] text-[#2c4a63] dark:text-muted lg:text-[15.96px]">
-          <img src={`${A}/status-dot.svg`} alt="" aria-hidden className="hidden size-[12.28px] max-w-none lg:block" />
-          <span>Sailing for new crews · Abuja · GMT+1</span>
+          {/* Green "available" dot, nudged up to the capitals' centre (mono caps sit high in the line) */}
+          <span aria-hidden className="relative block size-[9px] shrink-0 -translate-y-[0.16em] rounded-full bg-[#3CCB7F] lg:size-[12.28px]">
+            <span className="absolute inset-0 animate-ping rounded-full bg-[#3CCB7F] opacity-60" />
+          </span>
+          <span>
+            Sailing for new crews · Abuja · <AbujaClock />
+          </span>
         </p>
         <h1
           id="home-hero-title"

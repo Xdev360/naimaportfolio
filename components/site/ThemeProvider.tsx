@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { playSfx, say } from "@/lib/sfx";
+import { hush, playSfx, say } from "@/lib/sfx";
 
 export type Theme = "light" | "dark";
 
@@ -62,11 +62,19 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       const next: Theme = to ?? (document.documentElement.classList.contains("dark") ? "light" : "dark");
       if (next === theme) return;
 
-      playSfx(next === "dark" ? "toDark" : "toLight");
-      // Brook's laugh as he rises out of the fog.
-      if (next === "light") say("ヨホホホホ！", { lang: "ja-JP", pitch: 0.7, rate: 1.05, delayMs: 350, fallback: "Yo ho ho ho ho!" });
+      // The sound is cut off the moment the switch finishes, so nothing plays late.
+      hush();
+      const stopSound = playSfx(next === "dark" ? "toDark" : "toLight");
+      // Brook's laugh as he rises out of the fog (dropped if the voice can't start in time).
+      if (next === "light")
+        say("ヨホホホホ！", { lang: "ja-JP", pitch: 0.7, rate: 1.05, delayMs: 300, maxStartMs: 1000, fallback: "Yo ho ho ho ho!" });
+      const finishSound = () => {
+        stopSound();
+        hush();
+      };
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         setThemeNow(next);
+        timers.current.push(window.setTimeout(finishSound, 1500));
         return;
       }
 
@@ -80,6 +88,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         window.setTimeout(() => {
           setTransition(null);
           busy.current = false;
+          finishSound();
         }, LEAVE_MS + ARRIVE_MS),
       );
     },
