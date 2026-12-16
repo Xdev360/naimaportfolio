@@ -265,3 +265,91 @@
 .home-scroll[data-open="true"] .home-scroll-sheet > div { transform-origin: 50% 0; animation: home-flutter 3.2s ease-in-out infinite; }
 .home-wind { animation: home-wind var(--dur, 7s) linear infinite; }
 .home-leaf { animation: home-leaf var(--dur, 11s) linear infinite; }
+
+/* ------------------------------------------------------------------ */
+/* Cover · tappable speech bubbles                                      */
+/* "Yo!" does a cartoon squash-and-stretch hop; "Moshi Moshi" rings     */
+/* like a snail phone (purupuru shake, sound waves).                    */
+/* ------------------------------------------------------------------ */
+.home-bubble {
+  cursor: pointer;
+  border-radius: 999px;
+}
+.home-bubble > span:first-child {
+  transition: transform 0.15s ease;
+}
+.home-bubble:hover > span:first-child {
+  transform: scale(1.06) rotate(-2deg);
+}
+.home-yo {
+  animation: home-yo 0.75s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  transform-origin: 50% 100%;
+}
+@keyframes home-yo {
+  0% { transform: scale(1, 1); }
+  14% { transform: scale(1.28, 0.74); }
+  36% { transform: translateY(-26px) scale(0.84, 1.22) rotate(-4deg); }
+  56% { transform: translateY(0) scale(1.14, 0.9); }
+  72% { transform: scale(0.95, 1.06) rotate(2deg); }
+  100% { transform: scale(1, 1); }
+}
+.home-yo-burst {
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  font: italic 700 34px/1 var(--font-serif, serif);
+  color: #fff;
+  -webkit-text-stroke: 1.5px #0b2a55;
+  text-shadow: 0 3px 0 #0b2a55;
+  pointer-events: none;
+  animation: home-yo-burst 1s ease-out forwards;
+}
+@keyframes home-yo-burst {
+  0% { opacity: 0; transform: translate(-50%, 10px) scale(0.3) rotate(-12deg); }
+  25% { opacity: 1; transform: translate(-50%, -30px) scale(1.25) rotate(6deg); }
+  70% { opacity: 1; transform: translate(-50%, -44px) scale(1) rotate(-2deg); }
+  100% { opacity: 0; transform: translate(-50%, -60px) scale(0.9); }
+}
+
+.home-denden[data-ringing] .home-denden-body {
+  animation: home-purupuru 0.075s linear infinite;
+}
+@keyframes home-purupuru {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1.04); }
+  25% { transform: translate(-3px, 1px) rotate(-4deg) scale(1.08); }
+  50% { transform: translate(2px, -2px) rotate(3deg) scale(1.04); }
+  75% { transform: translate(3px, 1px) rotate(-2deg) scale(1.08); }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1.04); }
+}
+.home-denden-wave {
+  position: absolute;
+  inset: -6px;
+  border: 3px solid #fff;
+  border-radius: 999px;
+  pointer-events: none;
+  animation: home-denden-wave 0.7s ease-out infinite;
+}
+@keyframes home-denden-wave {
+  0% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.6, 2.2); }
+}
+.home-denden-puru {
+  position: absolute;
+  left: 50%;
+  top: -34px;
+  white-space: nowrap;
+  font: 700 22px/1 var(--font-mono, monospace);
+  color: #fff;
+  -webkit-text-stroke: 1px #0b2a55;
+  text-shadow: 0 2px 0 #0b2a55;
+  pointer-events: none;
+  animation: home-denden-puru 0.15s steps(2) infinite, home-yo-fade 2.3s ease-out forwards;
+}
+@keyframes home-denden-puru {
+  0% { transform: translate(-50%, 0) rotate(-6deg); }
+  100% { transform: translate(calc(-50% + 3px), -2px) rotate(4deg); }
+}
+@keyframes home-yo-fade {
+  0%, 80% { opacity: 1; }
+  100% { opacity: 0; }
+}

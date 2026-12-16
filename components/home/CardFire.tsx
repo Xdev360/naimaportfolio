@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { playSfx } from "@/lib/sfx";
+import { flareFire, holdFire, playSfx } from "@/lib/sfx";
 
 /** The vivre card's burnt bottom edge, in card pixels (410 × 337). Flames lick along it. */
 const EDGE: [number, number][] = [
@@ -177,18 +177,28 @@ export default function CardFire({ rotate }: { rotate: number }) {
         scorches.push({ x: x + PAD, y: y + PAD, r: 14 + Math.random() * 10, life: 0, max: 95 });
       }
       playSfx("crackle", { minGapMs: 140, volume: 0.8 });
+      flareFire();
       start();
     };
 
+    // The card crackles like a campfire while it is on screen.
+    let releaseFire: (() => void) | null = null;
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      if (visible) start();
+      if (visible) {
+        start();
+        releaseFire ??= holdFire();
+      } else {
+        releaseFire?.();
+        releaseFire = null;
+      }
     });
     io.observe(card);
     card.addEventListener("pointermove", onMove);
 
     return () => {
       io.disconnect();
+      releaseFire?.();
       card.removeEventListener("pointermove", onMove);
       cancelAnimationFrame(raf);
     };

@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTheme } from "@/components/site/ThemeProvider";
-import { setSfxEnabled, startOcean } from "@/lib/sfx";
+import { playSfx, say, setSfxEnabled, startOcean } from "@/lib/sfx";
 import "./home.css";
 
 const A = "/figma/home";
@@ -74,8 +74,26 @@ export default function HomeCover() {
 
   useEffect(() => () => {
     window.clearTimeout(timer.current);
+    window.clearTimeout(ringTimer.current);
     stopOcean.current?.();
   }, []);
+
+  // Easter eggs on the speech bubbles.
+  const [yoKey, setYoKey] = useState(0);
+  const [ringing, setRinging] = useState(false);
+  const ringTimer = useRef<number | undefined>(undefined);
+  const sayYo = useCallback(() => {
+    setYoKey((k) => k + 1);
+    playSfx("pop");
+    say("よっ！", { lang: "ja-JP", pitch: 1.5, rate: 1.1, delayMs: 60, fallback: "Yo!" });
+  }, []);
+  const ringSnail = useCallback(() => {
+    if (ringing) return;
+    setRinging(true);
+    playSfx("denDen");
+    say("もしもし？", { lang: "ja-JP", pitch: 1.1, rate: 1, delayMs: 2500, fallback: "Moshi moshi?" });
+    ringTimer.current = window.setTimeout(() => setRinging(false), 2300);
+  }, [ringing]);
 
   const leave = useCallback(
     (choice: Choice) => {
@@ -175,13 +193,6 @@ export default function HomeCover() {
               <img src={`${A}/cover-ship.webp`} alt="" className="home-ship-bob block size-full max-w-none" />
             </div>
 
-            {/* Speech bubbles */}
-            <p className="home-float home-cover-fade absolute left-[509.7px] top-[679.6px] rounded-[86.757px] bg-[#fffffff2] px-[19.279px] py-[10.516px] text-[22px] italic leading-none text-[#0b2a55] shadow-[0px_7.011px_17.527px_0px_#001a4d40] md:left-[317px] md:top-[739px]">
-              Yo! Ready to sail?
-            </p>
-            <p className="home-float-slow home-cover-fade absolute left-[731.8px] top-[509.7px] rounded-[86.757px] bg-[#fffffff2] px-[19.279px] py-[10.516px] text-[22px] italic leading-none text-[#0b2a55] shadow-[0px_7.011px_17.527px_0px_#001a4d40] [animation-delay:-3s] md:left-[737px] md:top-[512px]">
-              Moshi Moshi
-            </p>
           </div>
 
           {/* Main action: in the scene's coordinates so it sits by the ship */}
@@ -189,6 +200,43 @@ export default function HomeCover() {
             className="pointer-events-none absolute left-1/2 top-1/2"
             style={{ width: STAGE_W, height: STAGE_H, transform: `translate(-50%, -50%) scale(${scale})` }}
           >
+            {/* Speech bubbles: tap "Yo!" for Luffy's hello, tap "Moshi Moshi" and the snail phone rings */}
+            <button
+              type="button"
+              onClick={sayYo}
+              aria-label="Say yo"
+              className="home-float home-cover-fade home-bubble pointer-events-auto absolute left-[509.7px] top-[679.6px] md:left-[317px] md:top-[739px]"
+            >
+              <span
+                key={yoKey}
+                className={`block rounded-[86.757px] bg-[#fffffff2] px-[19.279px] py-[10.516px] text-[22px] italic leading-none text-[#0b2a55] shadow-[0px_7.011px_17.527px_0px_#001a4d40] ${yoKey ? "home-yo" : ""}`}
+              >
+                Yo! Ready to sail?
+              </span>
+              {yoKey > 0 && (
+                <span key={`b${yoKey}`} aria-hidden className="home-yo-burst">
+                  よっ!
+                </span>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={ringSnail}
+              aria-label="Ring the snail phone"
+              data-ringing={ringing || undefined}
+              className="home-float-slow home-cover-fade home-bubble home-denden pointer-events-auto absolute left-[731.8px] top-[509.7px] [animation-delay:-3s] md:left-[737px] md:top-[512px]"
+            >
+              <span className="home-denden-body block rounded-[86.757px] bg-[#fffffff2] px-[19.279px] py-[10.516px] text-[22px] italic leading-none text-[#0b2a55] shadow-[0px_7.011px_17.527px_0px_#001a4d40]">
+                Moshi Moshi
+              </span>
+              {ringing && (
+                <>
+                  <span aria-hidden className="home-denden-wave" />
+                  <span aria-hidden className="home-denden-wave [animation-delay:0.35s]" />
+                  <span aria-hidden className="home-denden-puru">ぷるぷるぷる…</span>
+                </>
+              )}
+            </button>
             <button
               ref={primaryRef}
               type="button"
