@@ -8,6 +8,8 @@ const A = "/figma/home";
 /* ------------------------------------------------------------------ */
 /* About · "Always on my desk" polaroids                               */
 /* cx / cy = centre of the polaroid in the 1440 × 980 About section.   */
+/* Vintage and Rubix sit further out than the frame so they clear the  */
+/* paragraph column down to 1280px.                                     */
 /* Right-hand ones are anchored from the right edge (fromRight).       */
 /* ------------------------------------------------------------------ */
 
@@ -26,8 +28,8 @@ export type Polaroid = {
 
 export const polaroids: Polaroid[] = [
   { id: "crochet", caption: "Crochet", alt: "A crochet project in progress", src: `${A}/polaroid-crochet.webp`, rotate: 7, cx: 140.26, cy: 261.72 },
-  { id: "vintage", caption: "Vintage", alt: "Racks of vintage clothes in a thrift shop", src: `${A}/polaroid-vintage.webp`, rotate: -4, cx: 326.66, cy: 552.85 },
-  { id: "rubix", caption: "Rubix Cube", alt: "A hand holding a Rubik's cube", src: `${A}/polaroid-rubix.webp`, rotate: -4, cx: 1440 - 1111.66, cy: 517.1, fromRight: true },
+  { id: "vintage", caption: "Vintage", alt: "Racks of vintage clothes in a thrift shop", src: `${A}/polaroid-vintage.webp`, rotate: -4, cx: 280, cy: 552.85 },
+  { id: "rubix", caption: "Rubix Cube", alt: "A hand holding a Rubik's cube", src: `${A}/polaroid-rubix.webp`, rotate: -4, cx: 1440 - 1160, cy: 517.1, fromRight: true },
   { id: "tea", caption: "Tea", alt: "An iced fruit tea with a blue straw", src: `${A}/polaroid-tea.webp`, rotate: 3, cx: 154.64, cy: 795.47 },
   { id: "me", caption: "The designer", alt: "Illustrated portrait of Naimat in a white hijab", src: `${A}/polaroid-me.webp`, rotate: -6, cx: 1440 - 1267.67, cy: 242.24, fromRight: true, large: true },
   { id: "croissant", caption: "Croissant", alt: "A batch of home-baked croissants", src: `${A}/polaroid-croissant.webp`, rotate: 5, cx: 1440 - 1263.96, cy: 799.69, fromRight: true },
