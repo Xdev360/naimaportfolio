@@ -1,8 +1,11 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
+import Sym from "@/components/ui/Sym";
 import Link from "next/link";
+import JollyRoger from "@/components/art/JollyRoger";
 import { navItems, site, socials } from "@/lib/site";
+import { PONEGLYPH_EVENT, StoneCarving } from "./Poneglyph";
 import { useTheme } from "./ThemeProvider";
 
 /** Figma "Footer" · 201:2999 (Skypiea) / 201:3227 (Thriller Bark). */
@@ -16,10 +19,7 @@ export default function SiteFooter() {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:flex lg:items-start lg:justify-between">
           <div className="flex flex-col gap-4 lg:w-[360px]">
             <div className="flex items-center gap-3">
-              <span className="relative size-[38px] shrink-0">
-                <img src="/figma/shell/crest-light.svg" alt="" className="absolute inset-0 size-full dark:hidden" />
-                <img src="/figma/shell/crest-dark.svg" alt="" className="absolute inset-0 hidden size-full dark:block" />
-              </span>
+              <JollyRoger className="size-[52px] shrink-0" />
               <p className="font-serif text-[42px] italic leading-none text-ink">{site.name}</p>
             </div>
             <p className="max-w-[340px] font-serif text-[19px] leading-[27px] text-muted">{site.tagline}</p>
@@ -84,8 +84,8 @@ export default function SiteFooter() {
               aria-label="Back to top"
             >
               <span className="relative size-[26px]">
-                <img src="/figma/shell/icon-up-light.svg" alt="" className="absolute inset-0 size-full dark:hidden" />
-                <img src="/figma/shell/icon-up-dark.svg" alt="" className="absolute inset-0 hidden size-full dark:block" />
+                <img loading="lazy" src="/figma/shell/icon-up-light.svg" alt="" className="absolute inset-0 size-full dark:hidden" />
+                <img loading="lazy" src="/figma/shell/icon-up-dark.svg" alt="" className="absolute inset-0 hidden size-full dark:block" />
               </span>
             </button>
             <p className="font-mono text-[12px] text-muted">Back to top</p>
@@ -98,7 +98,21 @@ export default function SiteFooter() {
           <p>
             Abuja, Nigeria · {site.name} · {site.year}
           </p>
-          <p>Product designer · UI/UX · Brand identity</p>
+          <Link href="/#champion" className="w-fit text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink">
+            <Sym>Check the champion ♛</Sym>
+          </Link>
+          <div className="flex items-center gap-[14px]">
+            <p>Product designer · UI/UX · Brand identity</p>
+            {/* Shh */}
+            <button
+              type="button"
+              aria-label="An old carved stone"
+              onClick={() => window.dispatchEvent(new Event(PONEGLYPH_EVENT))}
+              className="flex size-[28px] shrink-0 items-center justify-center rounded-[3px] bg-[#34455f] text-[#8fa6c8] opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100"
+            >
+              <StoneCarving rows={2} cols={2} className="size-[18px]" />
+            </button>
+          </div>
         </div>
       </div>
     </footer>

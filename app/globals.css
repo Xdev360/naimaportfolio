@@ -8,15 +8,17 @@
 :root {
   /* Skypiea · calm skies */
   --ink: 23 50 74; /* #17324a */
-  --muted: 70 101 123; /* #46657b */
-  --gold: 184 121 26; /* #b8791a */
+  --muted: 61 91 112; /* #3d5b70 */
+  --gold: 184 121 26; /* #b8791a · lines, fills, art */
+  --gold-text: 129 79 12; /* #814f0c · the same gold, dark enough to read (AA) on every sky */
   --surface: 248 252 254; /* #f8fcfe */
   --deep: 234 244 248; /* #eaf4f8 */
   --link: 63 143 176; /* #3f8fb0 */
+  --link-text: 31 95 122; /* #1f5f7a */
   --btn-bg: 23 50 74; /* #17324a */
   --btn-fg: 248 252 254; /* #f8fcfe */
   --page-top: #ffffff;
-  --page-bottom: #8cc4f0;
+  --page-bottom: #bfe0f8;
   color-scheme: light;
 }
 
@@ -25,9 +27,11 @@ html.dark {
   --ink: 244 239 222; /* #f4efde */
   --muted: 182 177 212; /* #b6b1d4 */
   --gold: 242 184 75; /* #f2b84b */
+  --gold-text: 242 184 75;
   --surface: 23 22 47; /* #17162f */
   --deep: 12 11 30; /* #0c0b1e */
   --link: 169 155 255; /* #a99bff */
+  --link-text: 185 174 255; /* #b9aeff */
   --btn-bg: 242 184 75; /* #f2b84b */
   --btn-fg: 26 21 48; /* #1a1530 */
   --page-top: #17162f;

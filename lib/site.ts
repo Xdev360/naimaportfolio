@@ -1,5 +1,7 @@
 /** Site-wide copy and links. Edit here, not in components. */
 
+export const EMAIL = "naimatmikhail@gmail.com";
+
 export const site = {
   name: "Naimat",
   role: "Product designer",

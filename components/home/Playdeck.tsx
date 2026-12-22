@@ -1,7 +1,10 @@
+import Sym from "@/components/ui/Sym";
 import Link from "next/link";
 import { buttonClass } from "@/components/ui";
 import { clashTiles, experiments, featuredGame } from "@/data/home";
+import ChampionLog from "./ChampionLog";
 import Chapter from "./Chapter";
+import OpenLogPose from "./OpenLogPose";
 
 /** Static Colour Clash preview (Figma "Game preview"). Decorative; the card's button opens the real game. */
 function ClashPreview() {
@@ -33,6 +36,9 @@ function ClashPreview() {
   );
 }
 
+const cardClass =
+  "group flex flex-col items-start gap-[6px] rounded-[2px] border border-ink/25 bg-surface px-[21px] py-[20px] text-left transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_10px_24px_rgb(var(--ink)/0.12)] dark:border-white/20 lg:flex-1 lg:gap-[10px] lg:px-[32px] lg:py-[30px]";
+
 /** Chapter 05 · The Playdeck (Figma 154:1509; featured 154:1518, row 154:1544; mobile 341:33481). */
 export default function Playdeck() {
   return (
@@ -63,7 +69,7 @@ export default function Playdeck() {
                 href={featuredGame.href}
                 className={buttonClass("primary", "!px-[18.85px] !py-[10px] !text-[13px] lg:!px-[28px] lg:!py-[14px] lg:!text-[16px]")}
               >
-                {featuredGame.cta}
+                <Sym>{featuredGame.cta}</Sym>
                 <span className="sr-only"> Colour Clash</span>
               </Link>
             </div>
@@ -73,19 +79,28 @@ export default function Playdeck() {
 
         {/* Experiment cards */}
         <div className="flex flex-col gap-[18px] md:mx-auto md:w-full md:max-w-[560px] lg:mx-0 lg:max-w-none lg:flex-row lg:gap-[32px]">
-          {experiments.map((x) => (
-            <Link
-              key={x.title}
-              href={x.href}
-              className="group flex flex-col gap-[6px] rounded-[2px] border border-ink/25 bg-surface px-[21px] py-[20px] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_10px_24px_rgb(var(--ink)/0.12)] dark:border-white/20 lg:flex-1 lg:gap-[10px] lg:px-[32px] lg:py-[30px]"
-            >
-              <span className="font-mono text-[11px] leading-none tracking-[1.35px] text-gold lg:text-[12px] lg:tracking-[2px]">{x.eyebrow}</span>
-              <span className="font-serif text-[24px] italic leading-tight text-ink lg:text-[34px]">{x.title}</span>
-              <span className="font-serif text-[15px] leading-[1.4] text-muted lg:max-w-[480px] lg:text-[18px] lg:leading-[26px]">{x.body}</span>
-              <span className="font-mono text-[13px] text-link group-hover:underline lg:text-[14px]">Take a look ▸</span>
-            </Link>
-          ))}
+          {experiments.map((x) => {
+            const inner = (
+              <>
+                <span className="font-mono text-[11px] leading-none tracking-[1.35px] text-gold lg:text-[12px] lg:tracking-[2px]">{x.eyebrow}</span>
+                <span className="font-serif text-[24px] italic leading-tight text-ink lg:text-[34px]">{x.title}</span>
+                <span className="font-serif text-[15px] leading-[1.4] text-muted lg:max-w-[480px] lg:text-[18px] lg:leading-[26px]">{x.body}</span>
+                <span className="font-mono text-[13px] text-link group-hover:underline lg:text-[14px]"><Sym>{x.href ? "Play the ghost ▸" : "Unroll the menu ▸"}</Sym></span>
+              </>
+            );
+            return x.href ? (
+              <Link key={x.title} href={x.href} className={cardClass}>
+                {inner}
+              </Link>
+            ) : (
+              <OpenLogPose key={x.title} className={cardClass}>
+                {inner}
+              </OpenLogPose>
+            );
+          })}
         </div>
+
+        <ChampionLog />
       </div>
     </Chapter>
   );

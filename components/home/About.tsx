@@ -243,7 +243,6 @@ function PolaroidCard({
       <button
         type="button"
         aria-pressed={lifted}
-        aria-label={`${p.caption}: ${p.alt}. ${lifted ? "Put it back down" : "Pick it up"}`}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -274,7 +273,8 @@ function PolaroidCard({
         />
         <img
           src={p.src}
-          alt=""
+          alt={p.alt}
+          loading="lazy"
           draggable={false}
           className="pointer-events-none block max-w-none object-cover"
           style={{ width: "calc(180.32px * var(--pz))", height: "calc(231.84px * var(--pz))" }}
@@ -285,6 +285,7 @@ function PolaroidCard({
         >
           {p.caption}
         </span>
+        <span className="sr-only">{lifted ? "Put it back down" : "Pick it up"}</span>
       </button>
     </div>
   );

@@ -230,6 +230,36 @@
 }
 .chest[data-state="open"] .chest-burst { animation: chest-burst 1.5s 0.1s ease-out both; }
 
+/* Closing: everything drops back in and the lid slams. Same axis as opening, so the chest stays centred. */
+@keyframes chest-pop-out {
+  from { transform: none; opacity: 1; }
+  to { transform: translate(var(--dx), var(--dy)) scale(0.12); opacity: 0; }
+}
+@keyframes chest-lid-drop {
+  0%, 35% { transform: translateY(-230px) scaleY(0.2); opacity: 0; }
+  60% { transform: translateY(-120px) scaleY(0.7); opacity: 1; }
+  84% { transform: translateY(6px) scaleY(0.97); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+.chest[data-state="closing"] .chest-pop,
+.chest[data-state="closing"] .chest-fly { visibility: visible; animation: chest-pop-out 0.34s ease-in both; animation-delay: 0ms !important; }
+.chest[data-state="closing"] .chest-back { opacity: 1; }
+.chest[data-state="closing"] .chest-lid { animation: chest-lid-drop 0.6s ease-in both; }
+
+.hoard-card { animation: hoard-rise 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards; }
+@keyframes hoard-rise {
+  from { transform: translateY(-46px) scale(0.92); opacity: 0; }
+}
+
+/* Grand Line map */
+.gl-sea { background: linear-gradient(180deg, #bfe4f4, #8fcbe6 55%, #79bcdd); }
+html.dark .gl-sea { background: linear-gradient(180deg, #211f4a, #1a2a5c 55%, #14204a); }
+.gl-island-art { transition: transform 0.25s ease; }
+.gl-island:hover .gl-island-art,
+.gl-island:focus-visible .gl-island-art { transform: translateY(-6px) scale(1.05); }
+.gl-needle { transform-origin: 50px 50px; transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.gl-needle-free { animation: home-spin 6s linear infinite; }
+
 .chest-hint { animation: chest-hint 1.6s ease-in-out infinite; }
 
 /* ------------------------------------------------------------------ */
@@ -353,3 +383,23 @@
   0%, 80% { opacity: 1; }
   100% { opacity: 0; }
 }
+
+/* Thriller Bark fog bands down the whole page (Figma 175:1191), as gradients: far cheaper than one page-tall blurred SVG */
+.page-fog {
+  background:
+    radial-gradient(58.0% 2.34% at 31.2% 8.34%, rgb(185 179 255 / 0.07), rgb(185 179 255 / 0.0574) 40%, rgb(185 179 255 / 0.021) 72%, transparent),
+    radial-gradient(51.5% 2.72% at 71.5% 13.86%, rgb(199 193 255 / 0.08), rgb(199 193 255 / 0.0656) 40%, rgb(199 193 255 / 0.024) 72%, transparent),
+    radial-gradient(62.2% 2.91% at 44.4% 22.27%, rgb(185 179 255 / 0.07), rgb(185 179 255 / 0.0574) 40%, rgb(185 179 255 / 0.021) 72%, transparent),
+    radial-gradient(51.4% 2.62% at 74.3% 31.03%, rgb(199 193 255 / 0.08), rgb(199 193 255 / 0.0656) 40%, rgb(199 193 255 / 0.024) 72%, transparent),
+    radial-gradient(58.9% 3.00% at 34.0% 40.27%, rgb(185 179 255 / 0.08), rgb(185 179 255 / 0.0656) 40%, rgb(185 179 255 / 0.024) 72%, transparent),
+    radial-gradient(55.1% 2.81% at 69.4% 49.10%, rgb(199 193 255 / 0.09), rgb(199 193 255 / 0.0738) 40%, rgb(199 193 255 / 0.027) 72%, transparent),
+    radial-gradient(62.5% 3.10% at 31.9% 58.27%, rgb(185 179 255 / 0.09), rgb(185 179 255 / 0.0738) 40%, rgb(185 179 255 / 0.027) 72%, transparent),
+    radial-gradient(51.8% 2.91% at 71.5% 67.09%, rgb(207 201 255 / 0.1), rgb(207 201 255 / 0.082) 40%, rgb(207 201 255 / 0.03) 72%, transparent),
+    radial-gradient(59.1% 3.19% at 36.8% 75.58%, rgb(199 193 255 / 0.11), rgb(199 193 255 / 0.0902) 40%, rgb(199 193 255 / 0.033) 72%, transparent),
+    radial-gradient(55.9% 3.38% at 66.7% 83.30%, rgb(207 201 255 / 0.13), rgb(207 201 255 / 0.107) 40%, rgb(207 201 255 / 0.039) 72%, transparent),
+    radial-gradient(66.6% 3.57% at 38.2% 89.64%, rgb(214 209 255 / 0.15), rgb(214 209 255 / 0.123) 40%, rgb(214 209 255 / 0.045) 72%, transparent);
+}
+
+/* Nobody can see the page behind the cover, so its art waits instead of animating */
+html[data-cover="up"] main * { animation-play-state: paused; }
+html[data-cover="up"] .home-below { content-visibility: hidden; contain-intrinsic-size: auto 8000px; }

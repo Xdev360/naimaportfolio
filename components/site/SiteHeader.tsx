@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
+import JollyRoger from "@/components/art/JollyRoger";
 import { useTheme } from "./ThemeProvider";
 
 /**
@@ -24,10 +25,7 @@ export default function SiteHeader({ onOpenMenu, menuOpen }: { onOpenMenu: () =>
           className="flex items-center gap-[10px] transition-opacity hover:opacity-80 md:absolute md:left-1/2 md:-translate-x-1/2"
           aria-label="Naimat, home"
         >
-          <span className="relative size-[24px] shrink-0 md:size-[28px]">
-            <img src="/figma/shell/logo-light.svg" alt="" className="absolute inset-0 size-full dark:hidden" />
-            <img src="/figma/shell/logo-dark.svg" alt="" className="absolute inset-0 hidden size-full dark:block" />
-          </span>
+          <JollyRoger className="size-[32px] shrink-0 md:size-[38px]" />
           <span className="font-serif text-[26px] italic leading-none text-ink md:text-[30px]">Naimat</span>
         </Link>
 
@@ -40,8 +38,8 @@ export default function SiteHeader({ onOpenMenu, menuOpen }: { onOpenMenu: () =>
             title={isDark ? "Sail to Skypiea" : "Sail to Thriller Bark"}
           >
             <span className="absolute inset-[-5.56%_-8.33%_-11.11%_-8.33%]">
-              <img src="/figma/shell/toggle-sun.svg" alt="" className="block size-full dark:hidden" />
-              <img src="/figma/shell/toggle-moon.svg" alt="" className="hidden size-full dark:block" />
+              <img loading="lazy" src="/figma/shell/toggle-sun.svg" alt="" className="block size-full dark:hidden" />
+              <img loading="lazy" src="/figma/shell/toggle-moon.svg" alt="" className="hidden size-full dark:block" />
             </span>
           </button>
 
@@ -54,9 +52,9 @@ export default function SiteHeader({ onOpenMenu, menuOpen }: { onOpenMenu: () =>
             className="group flex h-[56px] w-[32px] items-center justify-center md:h-[63.6px] md:w-[35.2px]"
           >
             <span className="relative block h-[54px] w-[19px] rotate-[14deg] transition-transform duration-300 group-hover:animate-sway md:h-[60.262px] md:w-[21.228px]">
-              <img src="/figma/shell/bottle-light.svg" alt="" className="absolute inset-0 size-full dark:hidden" />
+              <img loading="lazy" src="/figma/shell/bottle-light.svg" alt="" className="absolute inset-0 size-full dark:hidden" />
               <span className="absolute inset-[-8.66%_-23.77%_-8.76%_-23.77%] hidden dark:block">
-                <img src="/figma/shell/bottle-dark.svg" alt="" className="block size-full" />
+                <img loading="lazy" src="/figma/shell/bottle-dark.svg" alt="" className="block size-full" />
               </span>
             </span>
           </button>

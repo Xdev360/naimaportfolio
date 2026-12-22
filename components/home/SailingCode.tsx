@@ -1,9 +1,11 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
+import Sym from "@/components/ui/Sym";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { codeScrolls, type CodeScroll } from "@/data/home";
+import CrewIcon from "@/components/art/CrewIcon";
+import { codeScrolls, crewRoles, type CodeScroll } from "@/data/home";
 import { playSfx } from "@/lib/sfx";
 import Chapter from "./Chapter";
 
@@ -14,7 +16,7 @@ function Rod() {
   return (
     <div aria-hidden className="relative h-[38px] w-[358px]">
       <div className="absolute inset-[-10.53%_0_-52.63%_0]">
-        <img src={`${A}/scroll-rod.svg`} alt="" className="block size-full max-w-none" />
+        <img loading="lazy" src={`${A}/scroll-rod.svg`} alt="" className="block size-full max-w-none" />
       </div>
     </div>
   );
@@ -77,13 +79,13 @@ function Scroll({ s, index }: { s: CodeScroll; index: number }) {
               style={{ left: st.left, top: st.top, width: st.w, height: st.h }}
             >
               <div className="absolute" style={{ inset: `-${st.insetV}% -${st.insetH}%` }}>
-                <img src={`${A}/stain-${st.n}.svg`} alt="" className="block size-full max-w-none" />
+                <img loading="lazy" src={`${A}/stain-${st.n}.svg`} alt="" className="block size-full max-w-none" />
               </div>
             </div>
           ))}
 
           <div className="relative flex flex-col items-start gap-[14px] px-[34px] pb-[56px] pt-[46px]">
-            <p className="font-mono text-[13px] leading-none tracking-[2px] text-[#8a5a1c]">{s.kicker}</p>
+            <p className="font-mono text-[13px] leading-none tracking-[2px] text-[#8a5a1c]"><Sym>{s.kicker}</Sym></p>
             <h3 className="w-[242px] font-serif text-[34px] italic leading-[38px] text-[#3a2412]">{s.title}</h3>
             <p className="font-serif text-[18px] leading-[26px] text-[#5a3f26]">{s.body}</p>
             <ul className="flex flex-wrap gap-[8px] pt-[4px]" aria-label="Related work">
@@ -108,7 +110,8 @@ function Scroll({ s, index }: { s: CodeScroll; index: number }) {
               href={s.logHref}
               className="font-mono text-[14px] text-[#3a2412] underline-offset-4 transition-colors hover:text-[#8e2a1b] hover:underline"
             >
-              Read the log →<span className="sr-only">: {s.title}</span>
+              <Sym>Read the log →</Sym>
+              <span className="sr-only">: {s.title}</span>
             </Link>
           </div>
         </div>
@@ -127,7 +130,7 @@ function Scroll({ s, index }: { s: CodeScroll; index: number }) {
           className="absolute left-[155px] top-[-18px] size-[48px] rounded-[24px] [filter:drop-shadow(0_3px_3px_#00000066)]"
           style={{ background: "radial-gradient(circle at 50% 50%, #d4513c 0%, #a93828 55%, #7e1f14 100%)" }}
         >
-          <img src={`${A}/seal-crest.svg`} alt="" className="absolute left-[11px] top-[11px] block size-[26px] max-w-none" />
+          <img loading="lazy" src={`${A}/seal-crest.svg`} alt="" className="absolute left-[11px] top-[11px] block size-[26px] max-w-none" />
         </div>
       </div>
       </div>
@@ -218,6 +221,20 @@ export default function SailingCode() {
             <Scroll key={s.kicker} s={s} index={i} />
           ))}
         </div>
+      </div>
+
+      {/* Crew roles */}
+      <div className="relative mx-auto mt-[34px] max-w-[1160px] px-5 md:mt-[64px]">
+        <h3 className="text-center font-serif text-[28px] italic leading-tight text-ink md:text-[36px]">Every post I hold on the ship</h3>
+        <ul className="mt-[18px] grid gap-[14px] sm:grid-cols-2 md:mt-[28px] md:gap-[20px] lg:grid-cols-4">
+          {crewRoles.map((r) => (
+            <li key={r.role} className="flex flex-col gap-[10px] border-[1.5px] border-ink/25 bg-surface px-[20px] py-[20px]">
+              <CrewIcon name={r.icon} className="size-[46px] text-gold" />
+              <h4 className="font-serif text-[26px] italic leading-none text-ink">{r.role}</h4>
+              <p className="font-serif text-[17px] leading-[1.4] text-muted">{r.line}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </Chapter>
   );

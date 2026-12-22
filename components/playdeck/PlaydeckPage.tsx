@@ -52,7 +52,7 @@ export default function PlaydeckPage() {
             className={`${playdeckCard} flex flex-col gap-[10px] px-[22px] pb-[20px] pt-[20px] lg:min-h-[400px] lg:flex-row lg:items-start lg:justify-between lg:gap-10 lg:pb-[32px] lg:pl-[40px] lg:pr-[40px] xl:pl-[47px] xl:pr-[60px] lg:pt-[43px]`}
           >
             <GoldTop />
-            <p className="inline-flex items-center gap-[8px] self-start rounded-[16px] bg-gold px-[12px] py-[6px] font-mono text-[11px] leading-none tracking-[1.5px] text-btn-fg lg:absolute lg:right-[20px] lg:top-[15px]">
+            <p className="inline-flex items-center gap-[8px] self-start rounded-[16px] bg-[rgb(var(--gold-text))] px-[12px] py-[6px] font-mono text-[11px] leading-none tracking-[1.5px] text-btn-fg lg:absolute lg:right-[20px] lg:top-[15px]">
               <span aria-hidden className="size-[8px] rounded-full bg-btn-fg" />
               {featuredGame.badge}
             </p>

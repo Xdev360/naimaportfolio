@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { playSfx } from "@/lib/sfx";
+import { playSfx, setThemeCueEnabled, themeCueEnabled } from "@/lib/sfx";
 import { navItems, type NavItem } from "@/lib/site";
 import { useTheme, type Theme } from "./ThemeProvider";
 import WantedPoster from "./menu/WantedPoster";
@@ -32,6 +32,7 @@ export default function BottleMenu({ open, onClose }: { open: boolean; onClose: 
   const pathname = usePathname();
   const [phase, setPhase] = useState<Phase>("closed");
   const [needle, setNeedle] = useState(0);
+  const [cueOn, setCueOn] = useState(false);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const sealRef = useRef<HTMLDivElement>(null);
@@ -64,6 +65,7 @@ export default function BottleMenu({ open, onClose }: { open: boolean; onClose: 
       opener.current = document.activeElement as HTMLElement | null;
       restoreFocus.current = true;
       setNeedle(0);
+      setCueOn(themeCueEnabled());
       setPhase("open");
       playSfx("cork");
       const t = window.setTimeout(() => playSfx("unroll"), 260);
@@ -191,7 +193,7 @@ export default function BottleMenu({ open, onClose }: { open: boolean; onClose: 
 
   const rowInner = (item: NavItem) => (
     <>
-      <span className="w-[30px] shrink-0 font-mono text-[13px] text-[#8a5a1c] md:w-[44px] md:text-[15px]">
+      <span className="w-[30px] shrink-0 font-mono text-[13px] text-[#7a4a08] md:w-[44px] md:text-[15px]">
         {item.numeral}
       </span>
       <span className="flex min-w-0 flex-col items-start leading-[normal] md:shrink-0">
@@ -243,7 +245,7 @@ export default function BottleMenu({ open, onClose }: { open: boolean; onClose: 
           <img src="/figma/menu/scroll-rod-rolled.svg" alt="" aria-hidden className="lp-rolled" />
 
           <div className="lp-body">
-            <div className="lp-parchment pointer-events-auto absolute bottom-[42px] left-[24px] right-[24px] top-[30px] overflow-hidden shadow-[0px_18px_30px_0px_#00000066]">
+            <div className="lp-parchment pointer-events-auto absolute bottom-[42px] left-[24px] right-[24px] top-[30px] overflow-clip shadow-[0px_18px_30px_0px_#00000066]">
               {/* paper texture */}
               <div aria-hidden className="pointer-events-none absolute inset-0">
                 {stains.map((s) => (
@@ -267,9 +269,9 @@ export default function BottleMenu({ open, onClose }: { open: boolean; onClose: 
                 <WantedPoster />
               </div>
 
-              <div className="lp-content absolute inset-0 overflow-y-auto">
-                <div className="flex flex-col items-center gap-[8px] px-[14px] pb-[44px] pt-[28px] md:px-[48px] md:pt-[36px] lg:pl-[56px] lg:pr-[340px]">
-                  <p className="font-mono text-[12px] tracking-[3px] text-[#8a5a1c] md:text-[13px]">{menuCopy.eyebrow}</p>
+              <div className="lp-content absolute inset-0 scroll-pb-[44px] overflow-y-auto">
+                <div className="flex flex-col items-center gap-[8px] px-[14px] pb-[44px] pt-[28px] md:px-[48px] md:pt-[36px] lg:pb-[20px] lg:pt-[24px] lg:pl-[56px] lg:pr-[340px]">
+                  <p className="font-mono text-[12px] tracking-[3px] text-[#7a4a08] md:text-[13px]">{menuCopy.eyebrow}</p>
                   <h2
                     id="log-pose-title"
                     className="whitespace-nowrap font-serif text-[42px] italic leading-[normal] tracking-[-1px] text-[#3a2412] md:text-[56px]"
@@ -313,7 +315,10 @@ export default function BottleMenu({ open, onClose }: { open: boolean; onClose: 
                     </ol>
                   </nav>
 
-                  <div role="group" aria-label={menuCopy.themeGroupLabel} className="flex flex-wrap justify-center gap-[10px] pt-[10px]">
+                  {/* Day / night: under the poster on wide screens, after the map on phones */}
+                  <div className="flex flex-col items-center gap-[8px] pt-[14px] lg:absolute lg:right-[8px] lg:top-[522px] lg:w-[312px] lg:pt-0">
+                  <p className="font-mono text-[12px] tracking-[2px] text-[#7a4a08]">DAY OR NIGHT</p>
+                  <div role="group" aria-label={menuCopy.themeGroupLabel} className="flex flex-wrap justify-center gap-[10px]">
                     {(
                       [
                         ["light", menuCopy.skypiea],
@@ -327,7 +332,7 @@ export default function BottleMenu({ open, onClose }: { open: boolean; onClose: 
                           type="button"
                           aria-pressed={active}
                           onClick={() => handleTheme(to)}
-                          className={`whitespace-pre rounded-[2px] border-[1.5px] border-[#3a2412b3] px-[20px] py-[10px] font-mono text-[14px] leading-[normal] transition-colors focus-visible:outline-[#8e2a1b] ${
+                          className={`whitespace-pre rounded-[2px] border-[1.5px] border-[#3a2412b3] px-[16px] py-[10px] font-mono text-[14px] leading-[normal] transition-colors focus-visible:outline-[#8e2a1b] ${
                             active ? "bg-[#3a2412] text-[#f3e4be]" : "text-[#3a2412] hover:bg-[#3a2412]/10"
                           }`}
                         >
@@ -335,6 +340,29 @@ export default function BottleMenu({ open, onClose }: { open: boolean; onClose: 
                         </button>
                       );
                     })}
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={cueOn}
+                    onClick={() => {
+                      const on = !cueOn;
+                      setThemeCueEnabled(on);
+                      setCueOn(on);
+                      if (on) playSfx("toLight", { volume: 0.8 });
+                    }}
+                    className="flex items-center gap-[10px] px-[6px] py-[8px] font-mono text-[13px] text-[#3a2412] focus-visible:outline-[#8e2a1b]"
+                  >
+                    <span
+                      aria-hidden
+                      className={`relative h-[20px] w-[36px] rounded-full border-[1.5px] border-[#3a2412] transition-colors ${cueOn ? "bg-[#3a2412]" : "bg-transparent"}`}
+                    >
+                      <span
+                        className={`absolute top-[2.5px] size-[12px] rounded-full transition-[left,background-color] ${cueOn ? "left-[19px] bg-[#f3e4be]" : "left-[3px] bg-[#3a2412]"}`}
+                      />
+                    </span>
+                    Sunset and sunrise sound
+                  </button>
                   </div>
                 </div>
               </div>
@@ -374,9 +402,9 @@ export default function BottleMenu({ open, onClose }: { open: boolean; onClose: 
         aria-label="Roll the Log Pose back up (close menu)"
         className="lp-bottle absolute right-[14px] top-[10px] h-[68px] w-[24px] xl:right-[57.78px] xl:top-[40px] xl:h-[176.63px] xl:w-[62.22px]"
       >
-        <img src="/figma/shell/bottle-light.svg" alt="" className="absolute inset-0 size-full dark:hidden" />
+        <img loading="lazy" src="/figma/shell/bottle-light.svg" alt="" className="absolute inset-0 size-full dark:hidden" />
         <span className="absolute inset-[-8.66%_-23.77%_-8.76%_-23.77%] hidden dark:block">
-          <img src="/figma/shell/bottle-dark.svg" alt="" className="block size-full" />
+          <img loading="lazy" src="/figma/shell/bottle-dark.svg" alt="" className="block size-full" />
         </span>
       </button>
 

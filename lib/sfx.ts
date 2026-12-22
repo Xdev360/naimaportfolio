@@ -21,11 +21,34 @@ export type SfxName =
   | "crackle" // fire flaring under the pointer
   | "wind"
   | "pop" // a bubble / speech bubble tap
-  | "toLight" // whoosh + sunrise fanfare (Brook)
-  | "toDark"; // whoosh + spooky organ and ghost wail (octopus to Thriller Bark)
+  | "train" // Sea Train: steam chuffs and a two-note whistle
+  | "stone" // the Poneglyph waking up
+  | "toLight" // soft sunrise cue: a wave and a rising chord
+  | "toDark"; // soft sunset cue: a wave and a falling chord
 
 const STORAGE_KEY = "sfx";
 const VOLUME = 0.95;
+
+/**
+ * The theme switch has its own soft cue. It is muted until the visitor turns it on in the Log Pose menu,
+ * and turning it on also lifts the site-wide mute.
+ */
+const THEME_CUE_KEY = "theme-sfx";
+
+export function themeCueEnabled(): boolean {
+  try {
+    return localStorage.getItem(THEME_CUE_KEY) === "on" && sfxEnabled();
+  } catch {
+    return false;
+  }
+}
+
+export function setThemeCueEnabled(on: boolean) {
+  try {
+    localStorage.setItem(THEME_CUE_KEY, on ? "on" : "off");
+  } catch {}
+  if (on && !sfxEnabled()) setSfxEnabled(true);
+}
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
@@ -423,57 +446,38 @@ const SOUNDS: Record<SfxName, (c: AudioContext, out: AudioNode, t: number) => nu
     burst(c, out, t, 3000, 1, 0.3, 0.02);
   },
 
-  toDark(c, out, t) {
-    // The octopus balloon lifts off: big whoosh.
-    whoosh(c, out, t, 1.3, 200, 1800, 250, 0.8);
-    whoosh(c, out, t + 0.5, 1.2, 300, 2600, 400, 0.4);
-    // Haunted organ, A minor with a creepy flat note on top.
-    const o = t + 1.0;
-    for (const fr of [110, 164.81, 220, 261.63, 311.13])
-      note(c, out, o, fr, 0.9, 0.13, { type: "square", cutoff: 1400, attack: 0.2, release: 0.5, vibrato: 2 });
-    // Ghost wail "ooOOooo"
-    for (const detune of [0, 9]) {
-      const w = c.createOscillator();
-      w.type = "sine";
-      w.detune.value = detune * 10;
-      w.frequency.setValueAtTime(330, o);
-      w.frequency.linearRampToValueAtTime(660, o + 0.5);
-      w.frequency.linearRampToValueAtTime(290, o + 1.4);
-      const vib = c.createOscillator();
-      vib.frequency.value = 6.5;
-      const vd = c.createGain();
-      vd.gain.value = 22;
-      vib.connect(vd).connect(w.frequency);
-      const g = c.createGain();
-      g.gain.setValueAtTime(0.0001, o);
-      g.gain.linearRampToValueAtTime(0.3, o + 0.35);
-      g.gain.linearRampToValueAtTime(0.0001, o + 1.45);
-      w.connect(g).connect(out);
-      w.start(o);
-      vib.start(o);
-      w.stop(o + 1.5);
-      vib.stop(o + 1.5);
+  train(c, out, t) {
+    // Chuffs that speed up as it comes past
+    let ti = t;
+    for (let i = 0; i < 9; i++) {
+      burst(c, out, ti, 900, 0.8, 0.45, 0.09);
+      burst(c, out, ti, 240, 1, 0.35, 0.07, "lowpass");
+      ti += 0.19 - i * 0.009;
     }
-    return 2.6;
+    whoosh(c, out, t, 1.4, 260, 900, 240, 0.25);
+    for (const fr of [587.33, 698.46]) note(c, out, t + 0.25, fr, 0.5, 0.07, { type: "triangle", cutoff: 2200, attack: 0.05, release: 0.3, vibrato: 3 });
+    return 1.6;
+  },
+
+  stone(c, out, t) {
+    burst(c, out, t, 140, 1, 0.9, 0.6, "lowpass");
+    for (const [i, fr] of [146.83, 220, 293.66, 440].entries()) tone(c, out, t + 0.15 + i * 0.14, fr, 0.22, 1.4, "sine");
+    return 2;
+  },
+
+  toDark(c, out, t) {
+    whoosh(c, out, t, 1.7, 220, 620, 160, 0.22);
+    [659.25, 523.25, 440, 329.63].forEach((fr, i) => tone(c, out, t + 0.15 + i * 0.26, fr, 0.13, 0.9, "sine"));
+    // Lanterns catch
+    tone(c, out, t + 1.25, 1318.5, 0.07, 0.6, "triangle");
+    tone(c, out, t + 1.4, 1760, 0.05, 0.5, "triangle");
+    return 1.9;
   },
 
   toLight(c, out, t) {
-    // Brook sweeps the dark away: whoosh, then the sunrise fanfare.
-    whoosh(c, out, t, 1.0, 300, 3000, 600, 0.7);
-    const f = t + 0.85;
-    // Rising run
-    [523.25, 587.33, 659.25, 783.99, 880, 1046.5].forEach((fr, i) =>
-      note(c, out, f + i * 0.07, fr, 0.08, 0.16, { cutoff: 3400, attack: 0.01, release: 0.12 }),
-    );
-    // Big major chord with bells
-    const h = f + 0.42;
-    for (const fr of [261.63, 392, 523.25, 659.25, 783.99])
-      note(c, out, h, fr, 0.7, 0.15, { cutoff: 3000, attack: 0.04, release: 0.5, vibrato: 3 });
-    [1046.5, 1318.5, 1568, 2093].forEach((fr, i) => {
-      tone(c, out, h + i * 0.08, fr, 0.3, 0.9, "sine");
-      tone(c, out, h + i * 0.08, fr * 2.76, 0.06, 0.5, "sine");
-    });
-    return 2.6;
+    whoosh(c, out, t, 1.7, 180, 900, 320, 0.22);
+    [329.63, 440, 523.25, 659.25, 880].forEach((fr, i) => tone(c, out, t + 0.15 + i * 0.22, fr, 0.13, 0.9, "sine"));
+    return 1.9;
   },
 };
 

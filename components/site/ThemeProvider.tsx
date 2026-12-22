@@ -1,21 +1,17 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { hush, playSfx, say } from "@/lib/sfx";
+import { playSfx, themeCueEnabled } from "@/lib/sfx";
 
 export type Theme = "light" | "dark";
 
-/**
- * A theme switch is a short cinematic (see ThemeTransition):
- *   "leaving"  – the current island is still shown, the traveller appears
- *   "arriving" – the theme class has flipped, the new island fades in
- */
-export type TransitionState = { to: Theme; phase: "leaving" | "arriving" } | null;
+/** While set, ThemeTransition plays the sunset (to dark) or sunrise (to light) over the page. */
+export type TransitionState = { to: Theme } | null;
 
 type ThemeContextValue = {
   theme: Theme;
   transition: TransitionState;
-  /** Switch with the octopus / Brook cinematic (instant under reduced motion). Without `to`, toggles. */
+  /** Switch with the sunset / sunrise (a quick crossfade under reduced motion). Without `to`, toggles. */
   switchTheme: (to?: Theme) => void;
   /** Switch instantly and silently, no cinematic. */
   setThemeNow: (to: Theme) => void;
@@ -26,15 +22,17 @@ type ThemeContextValue = {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export const THEME_STORAGE_KEY = "theme";
-/** Total cinematic length; the class flips at LEAVE_MS. */
-export const LEAVE_MS = 1400;
-export const ARRIVE_MS = 1400;
+/** Length of the sunset / sunrise. The theme class flips at FLIP_MS, while the sky covers the page. */
+export const TRANSITION_MS = 1900;
+const FLIP_MS = 900;
+const THEME_COLOR: Record<Theme, string> = { light: "#f8fcfe", dark: "#17162f" };
 
 function applyTheme(theme: Theme) {
   document.documentElement.classList.toggle("dark", theme === "dark");
   try {
     localStorage.setItem(THEME_STORAGE_KEY, theme);
   } catch {}
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", THEME_COLOR[theme]));
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
@@ -44,7 +42,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const busy = useRef(false);
   const timers = useRef<number[]>([]);
 
-  // The inline script in layout.tsx already set the class before paint; sync state to it.
+  // The inline script in layout.tsx (stored choice, else the system preference) already set the class before paint; sync state to it.
   useEffect(() => {
     setTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
     const t = timers.current;
@@ -62,40 +60,40 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       const next: Theme = to ?? (document.documentElement.classList.contains("dark") ? "light" : "dark");
       if (next === theme) return;
 
-      // The sound is cut off the moment the switch finishes, so nothing plays late.
-      hush();
-      const stopSound = playSfx(next === "dark" ? "toDark" : "toLight");
-      // Brook's laugh as he rises out of the fog (dropped if the voice can't start in time).
-      if (next === "light")
-        say("ヨホホホホ！", { lang: "ja-JP", pitch: 0.7, rate: 1.05, delayMs: 300, maxStartMs: 1000, fallback: "Yo ho ho ho ho!" });
-      const finishSound = () => {
-        stopSound();
-        hush();
-      };
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        setThemeNow(next);
-        timers.current.push(window.setTimeout(finishSound, 1500));
+        // A plain, fast crossfade where the browser can do one; otherwise the colours simply change.
+        const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+        if (doc.startViewTransition) doc.startViewTransition(() => setThemeNow(next));
+        else setThemeNow(next);
         return;
       }
 
+      const stopCue = themeCueEnabled() ? playSfx(next === "dark" ? "toDark" : "toLight") : null;
       busy.current = true;
-      setTransition({ to: next, phase: "leaving" });
+      setTransition({ to: next });
       timers.current.push(
-        window.setTimeout(() => {
-          setThemeNow(next);
-          setTransition({ to: next, phase: "arriving" });
-        }, LEAVE_MS),
+        window.setTimeout(() => setThemeNow(next), FLIP_MS),
         window.setTimeout(() => {
           setTransition(null);
           busy.current = false;
-          finishSound();
-        }, LEAVE_MS + ARRIVE_MS),
+          stopCue?.();
+        }, TRANSITION_MS),
       );
     },
     [theme, setThemeNow],
   );
 
   const setContactOpen = useCallback((open: boolean) => {
+    // Home has the form on the page: sail down to it. Everywhere else it opens as a dialog.
+    const section = document.getElementById("contact");
+    if (open && section) {
+      window.setTimeout(() => {
+        const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        section.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+        section.focus({ preventScroll: true });
+      }, 60); // after the menu has let go of the page scroll
+      return;
+    }
     if (open && !document.querySelector("dialog[open]")) playSfx("denDen");
     setContactOpenState(open);
   }, []);

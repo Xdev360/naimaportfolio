@@ -3,7 +3,7 @@
 .treasure-sky {
   position: relative;
   isolation: isolate;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fcff 28%, #e0f0fd 55%, #b9ddf8 78%, #8cc6f2 90.14%);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fcff 28%, #e0f0fd 55%, #cbe6fa 78%, #bfe0f8 90.14%);
 }
 
 html.dark .treasure-sky {

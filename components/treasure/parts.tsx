@@ -21,7 +21,7 @@ export function WaxSeal({ number, size = "lg", className = "" }: { number: strin
       : "size-[44px] text-[15px]";
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-[#fbf7efb3] bg-gold font-mono leading-none text-btn-fg ${s} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-[#fbf7efb3] bg-[rgb(var(--gold-text))] font-mono leading-none text-btn-fg ${s} ${className}`}
       aria-hidden
     >
       {number}
@@ -49,7 +49,7 @@ export function Chip({
       aria-current={ariaCurrent}
       className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-[20px] border px-[14px] py-[7px] leading-none transition-colors duration-200 ${
         active
-          ? "border-gold bg-gold text-btn-fg"
+          ? "border-gold bg-[rgb(var(--gold-text))] text-btn-fg"
           : "border-gold/50 text-ink hover:border-gold hover:bg-gold/10"
       }`}
     >

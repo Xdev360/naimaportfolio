@@ -3,6 +3,7 @@
 import { Chess, type PieceSymbol, type Square } from "chess.js";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { buttonClass } from "@/components/ui";
+import { recordMatch } from "@/lib/champion";
 import Board, { type Target } from "./Board";
 import { Backdrop, GameBar } from "./Chrome";
 import ChooseSide from "./ChooseSide";
@@ -144,6 +145,11 @@ export default function EternalMatch() {
       ghostRef.current = null;
     };
   }, [ghostTurn]);
+
+  /* A finished match goes in the winner log (once; it is keyed by its start time). */
+  useEffect(() => {
+    if (phase === "over") void recordMatch(chessRef.current, side, startedAtRef.current);
+  }, [phase, side]);
 
   /* ---------------------------------------------------------------- */
   /* Derived state                                                     */

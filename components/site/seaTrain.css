@@ -1,0 +1,50 @@
+/* Sea Train page transition. A wall of sea sweeps across with the train on its crest. */
+.st-root { position: fixed; inset: 0; z-index: 105; overflow: hidden; pointer-events: none; contain: strict; }
+.st-sea {
+  position: absolute;
+  inset: 0 -30vw;
+  background: linear-gradient(180deg, #a6dbf8 0 58%, #4fb0d8 58%, #1f6e9c);
+  animation: st-sweep var(--st) cubic-bezier(0.5, 0, 0.5, 1) both;
+}
+html.dark .st-sea { background: linear-gradient(180deg, #211f45 0 58%, #2b2766 58%, #17162f); }
+@keyframes st-sweep {
+  0% { transform: translateX(-165vw); }
+  38%, 60% { transform: translateX(0); }
+  100% { transform: translateX(165vw); }
+}
+.st-train {
+  position: absolute;
+  top: calc(58vh - 21vh);
+  left: 0;
+  height: 25vh;
+  animation: st-train var(--st) linear both;
+}
+@keyframes st-train {
+  0% { transform: translateX(-100%) translateY(0) rotate(0.6deg); }
+  50% { transform: translateX(calc(50vw - 50%)) translateY(-6px) rotate(-0.6deg); }
+  100% { transform: translateX(100vw) translateY(0) rotate(0.6deg); }
+}
+.st-wheel { transform-box: fill-box; transform-origin: center; animation: st-wheel 0.5s linear infinite; }
+@keyframes st-wheel { to { transform: rotate(360deg); } }
+.st-puff {
+  position: absolute;
+  left: 76%;
+  top: -4%;
+  width: 7vh;
+  height: 7vh;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  animation: st-puff 0.7s ease-out infinite;
+}
+@keyframes st-puff {
+  0% { opacity: 0.95; transform: scale(0.4); }
+  100% { opacity: 0; transform: translate(-20vh, -11vh) scale(1.9); }
+}
+.st-foam {
+  position: absolute;
+  inset: calc(58vh + 2vh) -30vw auto;
+  height: 3.2vh;
+  background: radial-gradient(circle at 50% 100%, #fff 0 62%, transparent 64%) 0 0 / 6vh 3.2vh repeat-x;
+  animation: st-sweep var(--st) cubic-bezier(0.5, 0, 0.5, 1) both;
+}

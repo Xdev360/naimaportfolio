@@ -1,47 +1,27 @@
 /* eslint-disable @next/next/no-img-element */
-import { Bebas_Neue, DM_Mono } from "next/font/google";
 import { menuCopy } from "./menuData";
-
-const bebas = Bebas_Neue({ subsets: ["latin"], weight: "400", display: "swap" });
-const dmMono = DM_Mono({ subsets: ["latin"], weight: "400", display: "swap" });
+import "@/components/home/poster.css";
 
 /**
- * Figma "Wanted poster / Naima" · 161:1768, as placed in the menu (161:2468, 95% scale, −3°).
- * Poster art + photo are images; the name and tagline are live text over the covered bounty line.
- * Shadow is a box-shadow, not filter: drop-shadow — Chrome drops the text under a filter inside the
- * menu's clip-path-animated parchment.
+ * The menu's wanted poster, on the same original paper as the hero's.
+ * Shadow is on the wrapper, not the text: Chrome drops text under a filter inside the menu's
+ * clip-path-animated parchment.
  */
 export default function WantedPoster({ className = "" }: { className?: string }) {
   return (
-    <div className={`-rotate-3 ${className}`}>
-      <div className="relative h-[373.35px] w-[247px] overflow-clip rounded-[3.8px] shadow-[0px_22.8px_22.8px_#000d264d]">
+    <div className={`relative w-[247px] -rotate-3 ${className}`}>
+      <div aria-hidden className="absolute inset-[4px] shadow-[0px_18px_24px_#000d2666]" />
+      <div className="wp-paper flex h-[373px] flex-col items-center px-[16px] pb-[14px] pt-[18px] text-center">
+        <p className="wp-wanted text-[44px]">WANTED</p>
         <img
-          src="/figma/menu/poster.jpg"
-          alt=""
-          width={474}
-          height={716}
-          className="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
+          src="/figma/menu/naimat-photo.jpg"
+          alt={menuCopy.poster.photoAlt}
+          width={450}
+          height={600}
+          className="mt-[10px] h-[208px] w-full border-[2.5px] border-[#3a2412] object-cover object-[50%_55%] sepia-[0.35]"
         />
-        <div className="absolute left-0 top-[291.65px] h-[81.7px] w-[247px] bg-[#ddd0b9]" />
-        <p
-          className={`${bebas.className} absolute left-0 top-[300.2px] w-[247px] text-center text-[43.7px] leading-[43.7px] tracking-[0.437px] text-[#3a281a]`}
-        >
-          {menuCopy.poster.name}
-        </p>
-        <p
-          className={`${dmMono.className} absolute left-0 top-[349.6px] w-[247px] whitespace-pre-wrap text-center text-[8.55px] tracking-[0.684px] text-[#3a281a]`}
-        >
-          {menuCopy.poster.tagline}
-        </p>
-        <div className="absolute left-[9.57px] top-[72.01px] flex h-[170.861px] w-[221.853px] items-center justify-center">
-          <img
-            src="/figma/menu/naimat-photo.jpg"
-            alt={menuCopy.poster.photoAlt}
-            width={450}
-            height={600}
-            className="pointer-events-none h-[170.475px] w-[221.555px] max-w-none rotate-[0.1deg] object-fill object-bottom"
-          />
-        </div>
+        <p className="wp-wanted mt-[14px] text-[40px]">{menuCopy.poster.name}</p>
+        <p className="mt-[8px] whitespace-pre-wrap font-mono text-[10px] leading-[1.3] tracking-[0.6px]">{menuCopy.poster.tagline}</p>
       </div>
     </div>
   );

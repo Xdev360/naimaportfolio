@@ -310,6 +310,9 @@ export function OverCard({ outcome, side, onNewMatch }: { outcome: Exclude<Outco
         <ButtonLink href="/playdeck" variant="ghost" className={smallBtn}>
           {copy.playdeck}
         </ButtonLink>
+        <ButtonLink href="/#champion" variant="ghost" className={smallBtn}>
+          See the winner log
+        </ButtonLink>
       </div>
     </section>
   );

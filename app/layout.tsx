@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { EB_Garamond, Special_Elite } from "next/font/google";
 import { ThemeProvider } from "@/components/site/ThemeProvider";
+import SeaTrain from "@/components/site/SeaTrain";
+import Poneglyph from "@/components/site/Poneglyph";
 import "./globals.css";
 
 const garamond = EB_Garamond({
@@ -37,12 +39,13 @@ export const viewport: Viewport = {
   ],
 };
 
-// Runs before paint so there is no flash of the wrong island. Skypiea (light) is the default.
+// Runs before paint so there is no flash of the wrong island: the visitor's own choice, else the system preference.
 const themeScript = `
 (function () {
   try {
     var stored = localStorage.getItem("theme");
-    document.documentElement.classList.toggle("dark", stored === "dark");
+    var dark = stored ? stored === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.classList.toggle("dark", dark);
   } catch (e) {}
 })();
 `;
@@ -54,7 +57,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {children}
+          <SeaTrain />
+          <Poneglyph />
+        </ThemeProvider>
       </body>
     </html>
   );

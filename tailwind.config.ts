@@ -27,6 +27,8 @@ const config: Config = {
         "parchment-ink": "#3b2a14",
         wax: "#a8322a",
       },
+      // Text needs more contrast than lines and fills do, so text-gold / text-link have their own values.
+      textColor: { gold: v("gold-text"), link: v("link-text") },
       fontFamily: {
         serif: ["var(--font-garamond)", "Georgia", "serif"],
         mono: ["var(--font-special-elite)", "Courier New", "monospace"],

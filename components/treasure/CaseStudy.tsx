@@ -3,6 +3,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { buttonClass } from "@/components/ui";
 import { allProjects, caseSections, getNextProject, type Project } from "@/data/treasure";
+import MarkVisited from "./MarkVisited";
 import MockupStage from "./MockupStage";
 import { Chip, Fog, GoldDivider, WaxSeal } from "./parts";
 import "./treasure.css";
@@ -36,6 +37,7 @@ export default function CaseStudy({ project }: { project: Project }) {
 
   return (
     <div className="relative overflow-x-clip">
+      <MarkVisited slug={project.slug} />
       <Fog />
 
       {/* ------------------------------------------------------------ Header */}

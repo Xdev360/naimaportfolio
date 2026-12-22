@@ -1,30 +1,59 @@
+"use client";
 /* eslint-disable @next/next/no-img-element */
-import { buttonClass, GlyphDivider, VoyageRoute } from "@/components/ui";
-import { socials } from "@/lib/site";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import Snail from "@/components/art/Snail";
+import SnailForm from "@/components/site/SnailForm";
+import { GlyphDivider, VoyageRoute } from "@/components/ui";
+import { playSfx } from "@/lib/sfx";
+import { EMAIL, socials } from "@/lib/site";
 
 const A = "/figma/home";
-const dribbble = socials.find((s) => s.key === "dribbble")?.href ?? "https://dribbble.com/naimat-yunusa";
+const RING_MS = 2300;
 
-/** Contact chapter (Figma 154:1580 / 154:2015; mobile 341:33565). */
+/** Contact · the transponder snail. It rings when the section scrolls into view, and again when a message is sent. */
 export default function Contact() {
+  const snailRef = useRef<HTMLDivElement>(null);
+  const [ringing, setRinging] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+
+  const ring = useCallback((volume = 0.5) => {
+    setRinging(true);
+    playSfx("denDen", { volume, minGapMs: RING_MS });
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setRinging(false), RING_MS);
+  }, []);
+
+  useEffect(() => {
+    const el = snailRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => entry.isIntersecting && ring(), { threshold: 0.7 });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      window.clearTimeout(timer.current);
+    };
+  }, [ring]);
+
   return (
-    <section aria-label="Hire me" className="relative h-[560px] md:h-[584px]">
-      {/* Backgrounds: a centred 1440 × 697 plate (1157 × 560 on phones), clipped to the section */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute left-1/2 top-0 h-[560px] w-[1157px] -translate-x-1/2 md:h-[697px] md:w-[max(100%,1440px)]">
+    <section id="contact" tabIndex={-1} aria-labelledby="contact-heading" className="relative scroll-mt-[60px] outline-none md:scroll-mt-[72px]">
+      {/* Backgrounds: one plate that covers the section */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden [mask-image:linear-gradient(transparent,black_160px)]">
+        <div className="absolute inset-0">
           {/* Skypiea */}
           <div className="absolute inset-0 overflow-hidden dark:hidden">
             <img
               src={`${A}/contact-skypiea.webp`}
               alt=""
-              className="absolute left-[-6.77%] top-[-48.8%] block h-[132%] w-[113.52%] max-w-none object-cover"
+              loading="lazy"
+              className="absolute inset-0 block size-full max-w-none object-cover object-[70%_100%]"
             />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-b from-[#8cc6f2] via-[#8cc6f28c] via-[45%] to-[#8cc6f200] dark:hidden" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#bfe0f8] via-[#bfe0f8cc] via-[45%] to-[#bfe0f800] dark:hidden" />
 
           {/* Thriller Bark */}
           <div className="absolute inset-0 hidden dark:block">
-            <img src={`${A}/contact-forest.webp`} alt="" className="absolute inset-0 block size-full max-w-none object-cover" />
+            <img src={`${A}/contact-forest.webp`} alt="" loading="lazy" className="absolute inset-0 block size-full max-w-none object-cover" />
             <div className="absolute inset-0 bg-gradient-to-b from-[#241b52] via-[#241b5299] via-[45%] to-[#241b5200]" />
             <img src={`${A}/contact-forest-fog.svg`} alt="" className="absolute inset-x-0 top-0 block h-[102.9%] w-full max-w-none" />
           </div>
@@ -42,28 +71,49 @@ export default function Contact() {
         <VoyageRoute height={186} />
       </div>
 
-      <div className="relative z-10 mx-auto flex max-w-[350px] flex-col items-center gap-[14px] pt-[90px] text-center md:max-w-none md:gap-[22px] md:px-10 md:pt-[120px]">
-        <p className="font-mono text-[12px] leading-[1.45] tracking-[3px] text-gold md:text-[13px]">ROOM ON THE SHIP · HIRE ME NOW</p>
-        <GlyphDivider className="hidden md:flex" />
-        <h2 className="font-serif text-[52px] italic leading-[1.15] tracking-[-2px] text-ink md:text-[96px] md:leading-none">
-          Got a big idea?
-        </h2>
-        <p className="font-serif text-[20px] italic leading-[1.45] text-muted md:text-[30px] md:leading-normal">
-          Let&apos;s build it without a ceiling.
-        </p>
-        <div className="flex w-[260px] flex-col gap-[14px] md:w-auto md:flex-row md:pt-[14px]">
-          <a href="#contact" className={buttonClass("primary", "w-full md:w-auto")}>
-            Send me a message
-          </a>
-          <a
-            href={dribbble}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={buttonClass("ghost", "w-full md:w-auto")}
-          >
-            See my Dribbble
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
+      <div className="relative z-10 mx-auto max-w-[1160px] px-5 pb-[72px] pt-[70px] md:pb-[110px] md:pt-[120px]">
+        <div className="flex flex-col items-center gap-[12px] text-center md:gap-[18px]">
+          <p className="font-mono text-[12px] leading-[1.45] tracking-[3px] text-gold md:text-[13px]">ROOM ON THE SHIP · HIRE ME NOW</p>
+          <GlyphDivider className="hidden md:flex" />
+          <h2 id="contact-heading" className="font-serif text-[48px] italic leading-[1.1] tracking-[-1.5px] text-ink md:text-[84px] md:leading-none">
+            Got a big idea?
+          </h2>
+          <p className="font-serif text-[20px] italic leading-[1.45] text-ink md:text-[28px]">Let&apos;s build it without a ceiling.</p>
+        </div>
+
+        <div className="mx-auto mt-[28px] grid max-w-[560px] items-center gap-[26px] md:mt-[48px] lg:max-w-none lg:grid-cols-[1fr_520px] lg:gap-[64px]">
+          <div className="flex flex-col items-center gap-[20px] text-center">
+            <div ref={snailRef} data-ringing={ringing} className="text-gold">
+              <Snail className="h-auto w-[230px] md:w-[330px]" />
+            </div>
+            <div className="flex flex-col gap-[6px] rounded-[2px] bg-surface/90 px-[20px] py-[14px]">
+              <p className="font-serif text-[17px] text-muted">No answer from the snail? Write to me:</p>
+              <a href={`mailto:${EMAIL}`} className="select-text break-all font-mono text-[15px] text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink md:text-[17px]">
+                {EMAIL}
+              </a>
+            </div>
+            <ul className="flex flex-wrap justify-center gap-[10px]">
+              {socials
+                .filter((s) => s.href.startsWith("http"))
+                .map((s) => (
+                  <li key={s.key}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block rounded-[2px] border-[1.5px] border-ink/70 bg-surface/90 px-[18px] py-[11px] font-mono text-[14px] leading-none text-ink transition-colors hover:bg-surface"
+                    >
+                      {s.label}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          </div>
+
+          <div className="border-[1.5px] border-ink/40 bg-surface px-[22px] py-[28px] shadow-[0_18px_40px_rgb(var(--ink)/0.16)] md:px-[40px] md:py-[40px]">
+            <SnailForm onRing={() => ring(0.8)} />
+          </div>
         </div>
       </div>
     </section>

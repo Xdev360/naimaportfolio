@@ -15,7 +15,7 @@ export function GoldTop() {
 function StickyTag({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <span
-      className={`inline-block rotate-3 whitespace-nowrap border border-[#b8791a]/70 bg-[#fbf7ef] px-[10px] py-[5px] font-mono text-[12px] leading-none text-[#b8791a] ${className}`}
+      className={`inline-block rotate-3 whitespace-nowrap border border-[#b8791a]/70 bg-[#fbf7ef] px-[10px] py-[5px] font-mono text-[12px] leading-none text-[#814f0c] ${className}`}
     >
       {children}
     </span>

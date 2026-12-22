@@ -1,0 +1,117 @@
+/* Sunset / sunrise. Keyframes are written as the sunset; the sunrise plays the same ones in reverse. */
+.tc-root {
+  --dir: normal;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  animation: tc-veil var(--tc) linear both;
+}
+.tc-root[data-to="light"] { --dir: reverse; }
+@keyframes tc-veil {
+  0% { opacity: 0; }
+  14%, 80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.tc-layer { position: absolute; inset: 0; }
+.tc-day { background: linear-gradient(180deg, #58b6ee 0%, #a6dbf8 40%, #fdf3d8 68%); }
+.tc-dusk { background: linear-gradient(180deg, #3b2f7a 0%, #b4537a 34%, #ff9a4d 66%); animation: tc-dusk var(--tc) linear var(--dir) both; }
+.tc-night { background: linear-gradient(180deg, #0c0b1e 0%, #17162f 45%, #2a2160 70%); animation: tc-night var(--tc) linear var(--dir) both; }
+@keyframes tc-dusk {
+  0%, 12% { opacity: 0; }
+  45% { opacity: 1; }
+  100% { opacity: 1; }
+}
+@keyframes tc-night {
+  0%, 40% { opacity: 0; }
+  72%, 100% { opacity: 1; }
+}
+.tc-star { position: absolute; border-radius: 50%; background: #fff8dc; }
+
+.tc-sun,
+.tc-moon {
+  position: absolute;
+  left: 50%;
+  top: 66vh;
+  width: min(34vh, 52vw);
+  height: min(34vh, 52vw);
+  margin-left: calc(min(34vh, 52vw) / -2);
+}
+.tc-sun { animation: tc-sun var(--tc) cubic-bezier(0.45, 0, 0.7, 0.6) var(--dir) both; }
+@keyframes tc-sun {
+  0%, 8% { transform: translateY(-46vh); }
+  58%, 100% { transform: translateY(4vh); }
+}
+.tc-moon {
+  margin-left: 10vw;
+  width: min(20vh, 34vw);
+  height: min(20vh, 34vw);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 38%, #ddd6bd 0 9%, transparent 10%), radial-gradient(circle at 66% 62%, #ddd6bd 0 12%, transparent 13%), #f5f1da;
+  box-shadow: 0 0 70px 24px rgb(169 155 255 / 0.5);
+  animation: tc-moon var(--tc) linear var(--dir) both;
+}
+@keyframes tc-moon {
+  0%, 46% { transform: translateY(4vh); }
+  92%, 100% { transform: translateY(-52vh); }
+}
+
+.tc-sea { position: absolute; inset: 66vh 0 0; }
+.tc-sea-day { background: linear-gradient(180deg, #7ccbe8, #2f8fc0); }
+.tc-sea-night { background: linear-gradient(180deg, #2b2766, #17162f 70%); animation: tc-night var(--tc) linear var(--dir) both; }
+.tc-wave {
+  position: absolute;
+  left: -10vw;
+  right: -10vw;
+  top: calc(66vh + min(13vh, 90px));
+  bottom: 0;
+  border-top: 3px solid rgb(255 255 255 / 0.4);
+  border-radius: 50% 50% 0 0 / 30px 30px 0 0;
+  background: rgb(23 60 110 / 0.5);
+}
+.tc-ship {
+  position: absolute;
+  left: 24vw;
+  top: calc(66vh + min(13vh, 90px) + 16px);
+  width: min(42vh, 60vw);
+  height: calc(min(42vh, 60vw) * 0.8667);
+  margin-top: calc(min(42vh, 60vw) * -0.8667);
+  transform-origin: 50% 90%;
+  animation: tc-bob var(--tc) ease-in-out both;
+}
+@keyframes tc-bob {
+  0% { transform: translateX(-3vw) rotate(-2deg); }
+  50% { transform: translateX(0) rotate(2deg); }
+  100% { transform: translateX(3vw) rotate(-1deg); }
+}
+.tc-lantern { transform-box: fill-box; transform-origin: center; animation: tc-lantern var(--tc) linear var(--dir) both; }
+@keyframes tc-lantern {
+  0%, 60% { opacity: 0; transform: scale(0.4); }
+  72% { opacity: 1; transform: scale(1.25); }
+  80%, 100% { opacity: 1; transform: scale(1); }
+}
+
+/* The needle always spins forwards and settles, whichever way the sun is going. */
+.tc-pose {
+  position: absolute;
+  left: 50%;
+  bottom: 5vh;
+  width: min(16vh, 110px);
+  height: min(16vh, 110px);
+  margin-left: calc(min(16vh, 110px) / -2);
+}
+.tc-needle { transform-origin: 50px 50px; animation: tc-needle calc(var(--tc) * 0.88) cubic-bezier(0.2, 0.6, 0.25, 1) both; }
+@keyframes tc-needle {
+  0% { transform: rotate(0); }
+  62% { transform: rotate(1100deg); }
+  76% { transform: rotate(1062deg); }
+  88% { transform: rotate(1088deg); }
+  100% { transform: rotate(1080deg); }
+}
+@media (max-width: 640px) {
+  .tc-ship { left: 8vw; }
+  .tc-star:nth-child(2n) { display: none; }
+}

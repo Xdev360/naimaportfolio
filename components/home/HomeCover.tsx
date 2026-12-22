@@ -1,9 +1,11 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
+import Sym from "@/components/ui/Sym";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTheme } from "@/components/site/ThemeProvider";
+import { COVER_LEAVING_EVENT } from "./HeroPoster";
 import { playSfx, say, setSfxEnabled, startOcean } from "@/lib/sfx";
 import "./home.css";
 
@@ -42,6 +44,7 @@ export default function HomeCover() {
       seen = false;
     }
     if (window.location.hash) seen = true;
+    if (seen) delete document.documentElement.dataset.cover;
     setPhase(seen ? "done" : "shown");
   }, []);
 
@@ -60,6 +63,7 @@ export default function HomeCover() {
     const html = document.documentElement;
     const prevOverflow = html.style.overflow;
     html.style.overflow = "hidden";
+    html.dataset.cover = "up"; // the art behind it holds still (home.css)
     window.scrollTo(0, 0);
     const behind = Array.from(document.body.children).filter(
       (el) => el !== rootRef.current && !el.hasAttribute("inert") && el.tagName !== "SCRIPT",
@@ -68,6 +72,7 @@ export default function HomeCover() {
     primaryRef.current?.focus({ preventScroll: true });
     return () => {
       html.style.overflow = prevOverflow;
+      delete html.dataset.cover;
       behind.forEach((el) => el.removeAttribute("inert"));
     };
   }, [phase]);
@@ -111,6 +116,7 @@ export default function HomeCover() {
       }
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       setPhase("leaving");
+      window.dispatchEvent(new Event(COVER_LEAVING_EVENT));
       timer.current = window.setTimeout(
         () => {
           setPhase("done");
@@ -156,7 +162,7 @@ export default function HomeCover() {
             style={{ width: STAGE_W, height: STAGE_H, transform: `translate(-50%, -50%) scale(${scale})` }}
           >
             <div className="absolute inset-0 overflow-hidden">
-              <img src={`${A}/cover-bg.webp`} alt="" className="absolute left-[0.01%] top-[-45.6%] block h-[145.63%] w-full max-w-none" />
+              <img src={`${A}/cover-sky.webp`} alt="" fetchPriority="high" className="absolute left-[0.01%] top-[-45.6%] block h-[145.63%] w-full max-w-none" />
               <div className="absolute inset-0 bg-gradient-to-b from-[#00000033] from-[38.942%] to-[#ffffff33]" />
             </div>
             {/* Dusk tint; stronger at night */}
@@ -176,12 +182,12 @@ export default function HomeCover() {
             />
 
             {/* Log-pose rings (rotate very slowly; the marker rides the middle ring) */}
-            <img src={`${C}/ring-1140.png`} alt="" className="home-spin-360 absolute left-[150px] top-[-71.96px] block size-[1140px] max-w-none" />
+            <img src={`${C}/ring-1140.webp`} alt="" className="home-spin-360 absolute left-[150px] top-[-71.96px] block size-[1140px] max-w-none" />
             <div className="home-spin-240 absolute left-[280px] top-[58.04px] size-[880px]">
-              <img src={`${C}/ring-880.png`} alt="" className="block size-full max-w-none" />
+              <img src={`${C}/ring-880.webp`} alt="" className="block size-full max-w-none" />
               <img src={`${C}/marker.svg`} alt="" className="absolute left-[434px] top-[-6px] block size-[12px] max-w-none" />
             </div>
-            <img src={`${C}/ring-620.png`} alt="" className="home-spin-300r absolute left-[410px] top-[188.04px] block size-[620px] max-w-none" />
+            <img src={`${C}/ring-620.webp`} alt="" className="home-spin-300r absolute left-[410px] top-[188.04px] block size-[620px] max-w-none" />
 
             {/* Bubbles */}
             <img src={`${C}/bubbles.svg`} alt="" className="home-float absolute left-[505px] top-[777px] block size-[81px] max-w-none md:left-[171px] md:top-[806px]" />
@@ -190,7 +196,7 @@ export default function HomeCover() {
 
             {/* Ship */}
             <div className="home-cover-sail absolute left-[calc(50%-9px)] top-[519px] h-[553px] w-[408px] -translate-x-1/2">
-              <img src={`${A}/cover-ship.webp`} alt="" className="home-ship-bob block size-full max-w-none" />
+              <img src={`${A}/cover-ship-820.webp`} srcSet={`${A}/cover-ship-560.webp 560w, ${A}/cover-ship-820.webp 820w`} sizes="(max-width: 767px) 320px, 408px" alt="" fetchPriority="high" className="home-ship-bob block size-full max-w-none" />
             </div>
 
           </div>
@@ -241,7 +247,7 @@ export default function HomeCover() {
               ref={primaryRef}
               type="button"
               onClick={() => leave("sound")}
-              className="home-cover-fade pointer-events-auto absolute left-1/2 top-[849.5px] -translate-x-1/2 whitespace-nowrap rounded-[100px] border-[1.5px] border-white bg-[#ffffff8c] px-[26px] py-[12px] text-[21px] italic leading-none text-[#17334a] shadow-[0_2px_8px_#0d336673] transition-colors hover:bg-white/90 focus-visible:outline-offset-4 md:left-[808.69px] md:top-[782.68px] md:translate-x-0"
+              className="home-cover-fade pointer-events-auto absolute left-1/2 top-[849.5px] -translate-x-1/2 whitespace-nowrap rounded-[100px] border-[1.5px] border-white bg-white/90 px-[26px] py-[12px] text-[21px] italic leading-none text-[#17334a] shadow-[0_2px_8px_#0d336673] transition-colors hover:bg-white focus-visible:outline-offset-4 md:left-[808.69px] md:top-[782.68px] md:translate-x-0"
             >
               Set sail with sound
             </button>
@@ -273,7 +279,7 @@ export default function HomeCover() {
           <button
             type="button"
             onClick={() => leave("silent")}
-            className="home-cover-shadow home-cover-fade absolute bottom-[34px] left-5 font-mono text-[11px] text-white hover:underline md:bottom-[30px] md:left-10 md:text-[13px]"
+            className="home-cover-shadow home-cover-fade absolute bottom-[26px] left-3 rounded-full bg-[#0b2a55]/75 px-[10px] py-[7px] md:bg-transparent md:p-0 font-mono text-[11px] text-white hover:underline md:bottom-[30px] md:left-10 md:text-[13px]"
           >
             Set sail without sound
           </button>
@@ -281,9 +287,9 @@ export default function HomeCover() {
             type="button"
             onClick={() => switchTheme()}
             aria-label={`Switch island to ${nextIsland}`}
-            className="home-cover-shadow home-cover-fade absolute bottom-[34px] right-5 font-mono text-[11px] text-white hover:underline md:bottom-[30px] md:right-10 md:text-[13px]"
+            className="home-cover-shadow home-cover-fade absolute bottom-[26px] right-3 rounded-full bg-[#0b2a55]/75 px-[10px] py-[7px] md:bg-transparent md:p-0 font-mono text-[11px] text-white hover:underline md:bottom-[30px] md:right-10 md:text-[13px]"
           >
-            Skypiea ⟷ Thriller Bark
+            <Sym>Skypiea ⟷ Thriller Bark</Sym>
           </button>
         </div>,
         document.body,

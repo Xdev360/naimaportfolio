@@ -70,7 +70,7 @@ export const roles: Role[] = [
     detail: "brand and social media design.",
   },
   {
-    period: "JUL — PRESENT",
+    period: "JUL 2026 — PRESENT",
     title: "Product Designer",
     company: "Wintech Studio",
     // TODO(owner): add what you shipped at Wintech Studio (the design had placeholder copy here).

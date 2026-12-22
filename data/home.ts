@@ -27,52 +27,78 @@ export type Polaroid = {
 };
 
 export const polaroids: Polaroid[] = [
-  { id: "crochet", caption: "Crochet", alt: "A crochet project in progress", src: `${A}/polaroid-crochet.webp`, rotate: 7, cx: 140.26, cy: 261.72 },
-  { id: "vintage", caption: "Vintage", alt: "Racks of vintage clothes in a thrift shop", src: `${A}/polaroid-vintage.webp`, rotate: -4, cx: 280, cy: 552.85 },
-  { id: "rubix", caption: "Rubix Cube", alt: "A hand holding a Rubik's cube", src: `${A}/polaroid-rubix.webp`, rotate: -4, cx: 1440 - 1160, cy: 517.1, fromRight: true },
-  { id: "tea", caption: "Tea", alt: "An iced fruit tea with a blue straw", src: `${A}/polaroid-tea.webp`, rotate: 3, cx: 154.64, cy: 795.47 },
-  { id: "me", caption: "The designer", alt: "Illustrated portrait of Naimat in a white hijab", src: `${A}/polaroid-me.webp`, rotate: -6, cx: 1440 - 1267.67, cy: 242.24, fromRight: true, large: true },
-  { id: "croissant", caption: "Croissant", alt: "A batch of home-baked croissants", src: `${A}/polaroid-croissant.webp`, rotate: 5, cx: 1440 - 1263.96, cy: 799.69, fromRight: true },
+  { id: "crochet", caption: "Crochet", alt: "A half-finished brown, orange and cream crochet piece on the hook, beside a ball of cream yarn and black scissors", src: `${A}/polaroid-crochet.webp`, rotate: 7, cx: 140.26, cy: 261.72 },
+  { id: "vintage", caption: "Vintage", alt: "A rail of pastel and plaid vintage shirts in a thrift shop", src: `${A}/polaroid-vintage.webp`, rotate: -4, cx: 280, cy: 552.85 },
+  { id: "rubix", caption: "Rubix Cube", alt: "A hand holding up a Rubik's cube with the green, yellow and red sides nearly solved", src: `${A}/polaroid-rubix.webp`, rotate: -4, cx: 1440 - 1160, cy: 517.1, fromRight: true },
+  { id: "tea", caption: "Tea", alt: "A hand holding a cup of iced red fruit tea with a bright blue straw, in a car", src: `${A}/polaroid-tea.webp`, rotate: 3, cx: 154.64, cy: 795.47 },
+  { id: "me", caption: "The designer", alt: "Illustrated portrait of Naimat in a white hijab, taking a selfie in a busy park", src: `${A}/polaroid-me.webp`, rotate: -6, cx: 1440 - 1267.67, cy: 242.24, fromRight: true, large: true },
+  { id: "croissant", caption: "Croissant", alt: "Golden home-baked croissants cooling on baking paper", src: `${A}/polaroid-croissant.webp`, rotate: 5, cx: 1440 - 1263.96, cy: 799.69, fromRight: true },
 ];
 
 export const aboutParagraphs = [
   "I'm blunt, curious, and always questioning how things can be better. I enjoy exploring ideas, challenging limitations, and finding the details that make a design stand out.",
   "I think beyond screens. I'm interested in how brands communicate, how people interact with products, and how thoughtful design brings everything together.",
-  "When I'm not designing, I'm probably watching movie, exploring a new interest, baking, crocheting, or falling into another unnecessary research rabbit hole.",
+  "When I'm not designing, I'm probably watching movies, exploring a new interest, baking, crocheting, or falling into another unnecessary research rabbit hole.",
 ];
 
 /* ------------------------------------------------------------------ */
 /* Treasure chest · showcase stage 1440 × 989 (Figma 269:14239)        */
 /* ------------------------------------------------------------------ */
 
-export type ChestMockup = { id: string; left: number; top: number; width: number; height: number; slug: string };
+export type ChestMockup = { id: string; left: number; top: number; width: number; height: number; slug: string; alt: string };
 
 /** z-order bottom → top; all sit between the chest back and the chest front, except `behind`. */
 export const chestMockupBehind: ChestMockup = {
-  id: "eco-welcome", left: 387.19, top: 237.01, width: 274, height: 427, slug: "eco-garden",
+  id: "eco-welcome", left: 387.19, top: 237.01, width: 274, height: 427, slug: "eco-garden", alt: "Eco Garden welcome screen on a phone: baskets of vegetables and fruit above the line 'Fresh from the farm to your door'",
 };
 
 export const chestMockups: ChestMockup[] = [
-  { id: "haven-listing", left: 179.03, top: 309.22, width: 134, height: 219, slug: "haven-estates" },
-  { id: "haven-website", left: 524.76, top: 54.56, width: 283, height: 201, slug: "haven-estates" },
-  { id: "smartsmb-logo", left: 810.25, top: 305.58, width: 302, height: 221, slug: "smartsmb" },
-  { id: "events-ai", left: 382.18, top: 135.03, width: 224, height: 387, slug: "event" },
-  { id: "chatgrow-reservations", left: 345.64, top: 280.2, width: 234, height: 174, slug: "chatgrow" },
-  { id: "smartsmb-palette", left: 791.93, top: 261.63, width: 207, height: 151, slug: "smartsmb" },
-  { id: "eco-category", left: 683.21, top: 222.84, width: 274, height: 427, slug: "eco-garden" },
-  { id: "eco-home", left: 535.8, top: 166.4, width: 264, height: 478, slug: "eco-garden" },
-  { id: "ideasha-explore", left: 718.87, top: 165.82, width: 283, height: 385, slug: "ideasha" },
-  { id: "chatgrow-dashboard", left: 250.19, top: 259.65, width: 363, height: 260, slug: "chatgrow" },
+  { id: "haven-listing", left: 179.03, top: 309.22, width: 134, height: 219, slug: "haven-estates", alt: 'Haven Estates listing on a phone: a four-bedroom detached house with its price and an enquiry button' },
+  { id: "haven-website", left: 524.76, top: 54.56, width: 283, height: 201, slug: "haven-estates", alt: "Haven Estates website on a laptop: 'Every great move starts with the right property' above a property search" },
+  { id: "smartsmb-logo", left: 810.25, top: 305.58, width: 302, height: 221, slug: "smartsmb", alt: 'SmartSMB Advisory brand guide on a desktop monitor, open at the primary logo' },
+  { id: "events-ai", left: 382.18, top: 135.03, width: 224, height: 387, slug: "event", alt: 'Events app on a phone showing an AI Insight summary for a venue' },
+  { id: "chatgrow-reservations", left: 345.64, top: 280.2, width: 234, height: 174, slug: "chatgrow", alt: 'ChatGrow reservations calendar on a laptop, with bookings laid out by room and date' },
+  { id: "smartsmb-palette", left: 791.93, top: 261.63, width: 207, height: 151, slug: "smartsmb", alt: 'SmartSMB Advisory brand guide on a desktop monitor, open at the navy, gold and green colour palette' },
+  { id: "eco-category", left: 683.21, top: 222.84, width: 274, height: 427, slug: "eco-garden", alt: 'Eco Garden vegetables category on a phone, with leafy greens, peppers and garden baskets to add' },
+  { id: "eco-home", left: 535.8, top: 166.4, width: 264, height: 478, slug: "eco-garden", alt: "Eco Garden home screen on a phone: 'What is fresh today?' with this week's produce" },
+  { id: "ideasha-explore", left: 718.87, top: 165.82, width: 283, height: 385, slug: "ideasha", alt: 'Two phones side by side: a venue explore screen in front of the Ideasha explore feed' },
+  { id: "chatgrow-dashboard", left: 250.19, top: 259.65, width: 363, height: 260, slug: "chatgrow", alt: 'ChatGrow hotel dashboard on a laptop with occupancy, revenue and room charts' },
 ];
 
-export type ChestLabel = { name: string; tag: string; slug: string; left: number; top: number; width: number };
+/* ------------------------------------------------------------------ */
+/* What is inside the chest                                             */
+/* Role, mockups and one-liners come from data/treasure.ts.             */
+/* ------------------------------------------------------------------ */
 
-export const chestLabels: ChestLabel[] = [
-  { name: "ChatGrow", tag: "HOTEL DASHBOARD", slug: "chatgrow", left: 171, top: 266, width: 259.2 },
-  { name: "Events", tag: "MOBILE APP", slug: "event", left: 402.6, top: 119.6, width: 181.2 },
-  { name: "Ideasha", tag: "SOCIAL APP", slug: "ideasha", left: 778.2, top: 167.6, width: 190.8 },
-  { name: "SmartSMB", tag: "BRAND IDENTITY", slug: "smartsmb", left: 1009.8, top: 308, width: 259.2 },
-  { name: "Haven Estates", tag: "REAL ESTATE", slug: "haven-estates", left: 520, top: 14, width: 254 },
+export type Flagship = {
+  slug: string;
+  /** TODO(owner): one sentence each. While null, the card shows a visible [TODO] placeholder. */
+  problem: string | null;
+  outcome: string | null;
+};
+
+export const flagships: Flagship[] = [
+  { slug: "chatgrow", problem: null, outcome: null },
+  { slug: "ideasha", problem: null, outcome: null },
+  { slug: "smartsmb", problem: null, outcome: null },
+];
+
+export const sideIslands: { slug: string; name: string }[] = [
+  { slug: "event", name: "Events" },
+  { slug: "haven-estates", name: "Haven Estates" },
+  { slug: "eco-garden", name: "Eco Garden" },
+];
+
+/** The Grand Line map: island positions on a 1700 × 700 sea, in sailing order. */
+export type Island = { slug: string; name: string; x: number; y: number; art: "bell" | "bulb" | "flag" | "tent" | "house" | "palm"; big?: boolean };
+
+export const islands: Island[] = [
+  { slug: "chatgrow", name: "ChatGrow", x: 230, y: 430, art: "bell", big: true },
+  { slug: "ideasha", name: "Ideasha", x: 520, y: 210, art: "bulb", big: true },
+  { slug: "smartsmb", name: "SmartSMB", x: 800, y: 470, art: "flag", big: true },
+  { slug: "event", name: "Events", x: 1040, y: 190, art: "tent" },
+  { slug: "haven-estates", name: "Haven Estates", x: 1270, y: 450, art: "house" },
+  { slug: "eco-garden", name: "Eco Garden", x: 1500, y: 230, art: "palm" },
 ];
 
 /** Coins, gems and sparks. size = wrapper box, inner = svg box (rotated inside). */
@@ -109,14 +135,16 @@ export type Testimonial = {
   name: string;
   /** e.g. "Founder · ChatGrow" */
   role: string;
-  /** Two letters for the avatar circle; defaults to the name's initials. */
+  /** Two letters for the portrait; defaults to the name's initials. */
   initials?: string;
+  /** Optional photo, e.g. "/images/crew/name.webp". Initials are drawn without one. */
+  photo?: string;
 };
 
 /**
- * Real quotes only. The section renders one Vivre card per entry, plus the
- * "This scroll is still blank" invite card, which is always shown.
- * Up to three entries fit on one row on desktop.
+ * Real quotes only. Each entry becomes one mini wanted poster, with the quote as the "crime".
+ * TODO(owner): add 2 to 3 real testimonials. While the list is empty the section shows one
+ * clearly marked placeholder poster. The empty Vivre Card always comes last.
  *
  * Example (do not uncomment until you have a real, approved quote):
  *
@@ -208,7 +236,7 @@ export const codeScrolls: CodeScroll[] = [
 export const featuredGame = {
   eyebrow: "GAME 001 · HIDDEN ABOARD",
   title: "Colour Clash",
-  body: "A Stroop test with a pirate's attitude. Find the tile whose background matches the colour name, while the words lie to you. Five seconds a round. Your best streak stays on this device.",
+  body: "A Stroop-style test I built in Figma and Claude Code, because I like designing things you can play.",
   meta: "Figma · Claude Code",
   href: "/playdeck/colour-clash",
   cta: "Play it ▸",
@@ -222,18 +250,19 @@ export const clashTiles = [
   { word: "YELLOW", bg: "#e7c331", fg: "#4ad2e0" },
 ];
 
-export const experiments = [
+export const experiments: { eyebrow: string; title: string; body: string; href: string | null }[] = [
   {
     eyebrow: "GAME 002 · CHESS",
     title: "The Eternal Match",
-    body: "A quiet game of chess against a ghost. Choose your side, then try not to lose to the dead.",
+    body: "I built this chess game so people have a reason to come back to my portfolio and check who the winner is.",
     href: "/playdeck/eternal-match",
   },
   {
     eyebrow: "GAME 003 · NAVIGATION",
     title: "The Log Pose menu",
-    body: "A hanging-scroll menu that always points at the next chapter.",
-    href: "/playdeck",
+    body: "A navigation demo where the menu points you somewhere instead of just listing pages. It's also where the night switch lives.",
+    /** null opens the Log Pose menu itself. */
+    href: null,
   },
 ];
 
@@ -241,8 +270,40 @@ export const experiments = [
 /* Voyages                                                              */
 /* ------------------------------------------------------------------ */
 
+export const availability = "Open to full-time roles.";
+
 export const voyages = [
-  { dates: "MAR 2026 — PRESENT", role: "Product Designer / Creative Associate", company: "STAX Software Company" },
+  { dates: "MAR 2026 — PRESENT", role: "Product Designer / Creative Associate", company: "STAX Software" },
   { dates: "AUG 2025 — PRESENT", role: "Graphics Designer", company: "TENJO Designs" },
-  { dates: "JUL — PRESENT", role: "Product Designer", company: "Wintech Studio" },
+  { dates: "JUL 2026 — PRESENT", role: "Product Designer", company: "Wintech Studio" },
+];
+
+/* ------------------------------------------------------------------ */
+/* Hero poster + ship's ledger                                          */
+/* ------------------------------------------------------------------ */
+
+export const wanted = {
+  name: "NAIMAT",
+  crime: "For designing products without ceilings",
+  bounty: 6,
+  bountyUnit: "projects shipped",
+  subline: "3 years designing product strategy, UI/UX and brand identity for startups and businesses.",
+};
+
+export const ledger: { label: string; value: string | number; unit?: string }[] = [
+  { label: "Projects in the chest", value: 6 },
+  { label: "Disciplines", value: "Product / UI/UX / Brand" },
+  { label: "Currently shipping at", value: 3, unit: "companies" },
+  { label: "Years designing", value: 3 },
+];
+
+/* ------------------------------------------------------------------ */
+/* Crew roles (Log 04)                                                  */
+/* ------------------------------------------------------------------ */
+
+export const crewRoles: { role: string; icon: "navigator" | "shipwright" | "cook" | "sniper"; line: string }[] = [
+  { role: "Navigator", icon: "navigator", line: "Product strategy and research." },
+  { role: "Shipwright", icon: "shipwright", line: "UI/UX and prototyping." },
+  { role: "Cook", icon: "cook", line: "Brand identity." },
+  { role: "Sniper", icon: "sniper", line: "Detail and polish. Spacing, states, edge cases. The stuff people only notice when it's wrong." },
 ];

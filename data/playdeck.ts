@@ -8,7 +8,7 @@ export type PlaydeckAction =
   | { kind: "link"; href: string }
   /** Opens the site's Log Pose menu (the menu listens for `open-log-pose`). */
   | { kind: "open-menu" }
-  /** Flips Skypiea ⇄ Thriller Bark with the octopus transition. */
+  /** Flips Skypiea ⇄ Thriller Bark with the sunset / sunrise transition. */
   | { kind: "switch-theme" }
   /** Clears the "cover seen" flag and sails back to the cover. */
   | { kind: "replay-intro" };
@@ -49,7 +49,7 @@ export const featuredGame = {
   badge: "FEATURED GAME",
   title: "Colour Clash",
   description:
-    "A Stroop test with a pirate’s attitude. Find the tile whose background matches the colour in the prompt.",
+    "A Stroop-style test I built in Figma and Claude Code, because I like designing things you can play.",
   riggedIn: "Figma · Claude Code",
   cta: "Play it ▸",
   href: "/playdeck/colour-clash",
@@ -67,7 +67,7 @@ export const experiments: Experiment[] = [
     no: "001",
     chip: "Colour Clash",
     title: "Colour Clash",
-    description: "A Stroop test with a pirate’s attitude.",
+    description: "A Stroop-style test I built in Figma and Claude Code, because I like designing things you can play.",
     madeWith: "Figma · Claude Code",
     tag: "beat my score?",
     cta: "Play it ▸",
@@ -78,7 +78,7 @@ export const experiments: Experiment[] = [
     no: "002",
     chip: "Eternal Match",
     title: "The Eternal Match",
-    description: "A quiet game of chess against a ghost. Choose your side, then try not to lose to the dead.",
+    description: "I built this chess game so people have a reason to come back to my portfolio and check who the winner is.",
     madeWith: "Figma",
     tag: "try not to lose",
     cta: "Take a look ▸",
@@ -94,7 +94,7 @@ export const experiments: Experiment[] = [
     no: "003",
     chip: "Log Pose menu",
     title: "The Log Pose menu",
-    description: "A hanging-scroll menu that always points at the next chapter.",
+    description: "A navigation demo where the menu points you somewhere instead of just listing pages. It’s also where the night switch lives.",
     madeWith: "Figma",
     tag: "one scroll, three stops",
     cta: "Unroll it ▸",
@@ -110,7 +110,7 @@ export const experiments: Experiment[] = [
     no: "004",
     chip: "Island switch",
     title: "The Island switch",
-    description: "An octopus flies you between Skypiea and Thriller Bark.",
+    description: "The sun sinks, the stars come out and the ship’s lanterns light up.",
     madeWith: "Figma",
     tag: "tap the icon",
     cta: "Switch it ▸",
