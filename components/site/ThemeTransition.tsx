@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect } from "react";
 import { preloadClips } from "@/lib/sfx";
+import { whenSettled } from "@/lib/whenSettled";
 import { ARRIVE_MS, LEAVE_MS, useTheme } from "./ThemeProvider";
 import {
   flightStreaks,
@@ -23,37 +24,20 @@ import "./transition/transition.css";
 export default function ThemeTransition() {
   const { transition } = useTheme();
 
-  // Warm the cache once the page is idle so the first switch doesn't flash.
-  useEffect(() => {
-    let cancelled = false;
-    let idleId: number | undefined;
-    const warm = () => {
-      if (cancelled) return;
-      preloadClips("yohoho");
-      for (const src of transitionImages) {
-        const img = new Image();
-        img.decoding = "async";
-        img.src = src;
-        img.decode?.().catch(() => {});
-      }
-    };
-    const schedule = () => {
-      const w = window as Window;
-      if (typeof w.requestIdleCallback === "function") idleId = w.requestIdleCallback(warm, { timeout: 4000 });
-      else idleId = w.setTimeout(warm, 1500);
-    };
-    if (document.readyState === "complete") schedule();
-    else window.addEventListener("load", schedule, { once: true });
-    return () => {
-      cancelled = true;
-      window.removeEventListener("load", schedule);
-      if (idleId !== undefined) {
-        const w = window as Window;
-        if (typeof w.cancelIdleCallback === "function") w.cancelIdleCallback(idleId);
-        else w.clearTimeout(idleId);
-      }
-    };
-  }, []);
+  // Warm the cache once the page has settled so the first switch doesn't flash.
+  useEffect(
+    () =>
+      whenSettled(() => {
+        preloadClips("yohoho");
+        for (const src of transitionImages) {
+          const img = new Image();
+          img.decoding = "async";
+          img.src = src;
+          img.decode?.().catch(() => {});
+        }
+      }),
+    [],
+  );
 
   const status = transition ? (transition.to === "dark" ? transitionCopy.toDark.status : transitionCopy.toLight.status) : "";
 

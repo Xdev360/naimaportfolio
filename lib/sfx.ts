@@ -581,8 +581,8 @@ export function playClip(name: ClipName, { volume = 1, delayMs = 0 }: { volume?:
     ready
       .then((buffer) => {
         clipBuffers[name] = buffer;
-        // A line that would land long after its moment is dropped.
-        if (stopped || !bus || performance.now() - due > 1500) return;
+        // Still loading when its moment passed? It plays as soon as it can, unless it has been stopped since.
+        if (stopped || !bus) return;
         gain = c.createGain();
         gain.gain.value = volume;
         const src = c.createBufferSource();

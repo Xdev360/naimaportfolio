@@ -7,6 +7,7 @@ import { createPortal } from "react-dom";
 import { useTheme } from "@/components/site/ThemeProvider";
 import { COVER_LEAVING_EVENT } from "./HeroPoster";
 import { playClip, preloadClips, setSfxEnabled, startOcean } from "@/lib/sfx";
+import { whenSettled } from "@/lib/whenSettled";
 import "./home.css";
 
 const A = "/figma/home";
@@ -60,7 +61,7 @@ export default function HomeCover() {
   // While the cover is up: lock page scroll and make the page behind it inert.
   useEffect(() => {
     if (phase !== "shown") return;
-    preloadClips("ikuzo", "moshi");
+    const cancelClips = whenSettled(() => preloadClips("ikuzo", "moshi"), 1500);
     const html = document.documentElement;
     const prevOverflow = html.style.overflow;
     html.style.overflow = "hidden";
@@ -72,6 +73,7 @@ export default function HomeCover() {
     behind.forEach((el) => el.setAttribute("inert", ""));
     primaryRef.current?.focus({ preventScroll: true });
     return () => {
+      cancelClips();
       html.style.overflow = prevOverflow;
       delete html.dataset.cover;
       behind.forEach((el) => el.removeAttribute("inert"));

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { playSfx } from "@/lib/sfx";
+import { whenSettled } from "@/lib/whenSettled";
 import { navItems, type NavItem } from "@/lib/site";
 import { useTheme } from "./ThemeProvider";
 import WantedPoster from "./menu/WantedPoster";
@@ -182,7 +183,7 @@ export default function BottleMenu({ open, onClose }: { open: boolean; onClose: 
 
   // Have the scroll's art ready before the bottle is tapped, so it never unrolls half-drawn.
   useEffect(() => {
-    const warm = () => {
+    return whenSettled(() => {
       const world = document.documentElement.classList.contains("dark") ? "bg-dark.jpg" : "bg-light.jpg";
       for (const f of ["scroll-rod.svg", "scroll-rod-rolled.svg", "wax-crest.svg", "naimat-photo.jpg", world]) {
         const img = new Image();
@@ -190,14 +191,7 @@ export default function BottleMenu({ open, onClose }: { open: boolean; onClose: 
         warmed.current.push(img);
       }
       for (const s of stains) new Image().src = s.src;
-    };
-    const w = window as Window;
-    if (typeof w.requestIdleCallback === "function") {
-      const id = w.requestIdleCallback(warm, { timeout: 2500 });
-      return () => w.cancelIdleCallback(id);
-    }
-    const id = w.setTimeout(warm, 1200);
-    return () => w.clearTimeout(id);
+    });
   }, []);
 
   if (phase === "closed") return null;
