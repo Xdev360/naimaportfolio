@@ -2,7 +2,7 @@
 
 A portfolio site for product designer Naimat Yunusa, designed and built by [Wintech Studio](https://wintechstudio.com).
 
-**Live:** [naimaportfolio.vercel.app](https://naimaportfolio.vercel.app)
+**Live:** [naimatyunusa.xyz](https://naimatyunusa.xyz)
 
 The art direction is *a product designer's voyage*: a vintage nautical world where projects are treasure and pages are islands. The two themes are two places, **Skypiea** (light, calm skies) and **Thriller Bark** (dark, after dark), and switching between them plays a short cinematic: the octopus balloon at night, Brook by day.
 
