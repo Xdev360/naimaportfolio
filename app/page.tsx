@@ -21,16 +21,11 @@ try {
     var root = document.documentElement;
     root.dataset.cover = "up";
     setTimeout(function () { if (!document.querySelector(".home-cover")) delete root.dataset.cover; }, 8000);
-    ["cover/ring-620", "home/cover-sky", "cover/ring-880"].forEach(function (f) {
+    ["home/cover-ship.svg", "cover/ring-620.webp", "home/cover-sky.webp", "cover/ring-880.webp"].forEach(function (f) {
       var l = document.createElement("link");
-      l.rel = "preload"; l.as = "image"; l.fetchPriority = "high"; l.href = "/figma/" + f + ".webp";
+      l.rel = "preload"; l.as = "image"; l.fetchPriority = "high"; l.href = "/figma/" + f;
       document.head.appendChild(l);
     });
-    var ship = document.createElement("link");
-    ship.rel = "preload"; ship.as = "image"; ship.fetchPriority = "high";
-    ship.imageSrcset = "/figma/home/cover-ship-560.webp 560w, /figma/home/cover-ship-820.webp 820w";
-    ship.imageSizes = "(max-width: 767px) 320px, 408px";
-    document.head.appendChild(ship);
   }
 } catch (e) {}
 `;

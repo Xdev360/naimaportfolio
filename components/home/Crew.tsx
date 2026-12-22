@@ -1,6 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
 import type { ReactNode } from "react";
-import Todo from "@/components/ui/Todo";
 import { testimonials, type Testimonial } from "@/data/home";
 import { EMAIL } from "@/lib/site";
 import CardFire from "./CardFire";
@@ -61,45 +60,31 @@ function CrewPoster({ rotate, portrait, name, role, crime }: { rotate: number; p
 }
 
 /**
- * Chapter 03 · Word from the crew. Real entries in data/home.ts → testimonials become wanted posters; while
- * there are none, one marked placeholder shows. The empty Vivre card (still burning) is always last.
+ * Chapter 03 · Word from the crew. Real entries in data/home.ts → testimonials become wanted posters.
+ * The empty Vivre card (still burning) is always last, and stands alone until there are some.
  */
 export default function Crew() {
   return (
-    <Chapter id="crew" label="Word from the crew" log="LOG 03" title="Word from the crew" subtitle="What the crews I've sailed with say.">
+    <Chapter id="crew" label="Word from the crew" log="LOG 03" title="Word from the crew" subtitle={testimonials.length ? "What the crews I've sailed with say." : undefined}>
       <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-center gap-x-[44px] gap-y-[30px] px-5 md:gap-y-[40px]">
-        {testimonials.length ? (
-          testimonials.map((t, i) => (
-            <CrewPoster
-              key={t.name + i}
-              rotate={ROTATIONS[i % 3]}
-              portrait={
-                t.photo ? (
-                  <img src={t.photo} alt={`Portrait of ${t.name}`} loading="lazy" className="size-full object-cover sepia-[0.3]" />
-                ) : (
-                  <span aria-hidden className="font-serif text-[64px] italic leading-none">
-                    {initialsOf(t)}
-                  </span>
-                )
-              }
-              name={t.name}
-              role={t.role}
-              crime={<p>“{t.quote}”</p>}
-            />
-          ))
-        ) : (
+        {testimonials.map((t, i) => (
           <CrewPoster
-            rotate={-2}
+            key={t.name + i}
+            rotate={ROTATIONS[i % 3]}
             portrait={
-              <span aria-hidden className="font-serif text-[84px] italic leading-none text-[#3a2412]/55">
-                ?
-              </span>
+              t.photo ? (
+                <img src={t.photo} alt={`Portrait of ${t.name}`} loading="lazy" className="size-full object-cover sepia-[0.3]" />
+              ) : (
+                <span aria-hidden className="font-serif text-[64px] italic leading-none">
+                  {initialsOf(t)}
+                </span>
+              )
             }
-            name={<Todo>Name</Todo>}
-            role={<Todo>Role · company</Todo>}
-            crime={<Todo>A real quote from someone I worked with</Todo>}
+            name={t.name}
+            role={t.role}
+            crime={<p>“{t.quote}”</p>}
           />
-        )}
+        ))}
 
         <VivreCard rotate={1} label="VIVRE CARD · BLANK">
           <p className="font-serif text-[24px] italic leading-[30px] text-[#2b1c0f]">Worked with me? Add your name to the crew.</p>

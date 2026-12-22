@@ -49,6 +49,37 @@
   height: var(--lp-h);
 }
 
+/* ---------- The sheet: sized so the whole map fits the open scroll ---------- */
+/* --f runs 0 (short window) → 1 (tall window) and loosens the type and spacing between the two. */
+.lp-sheet {
+  --f: clamp(0px, (100vh - 640px) / 220, 1px);
+  padding-top: calc(20px + 6 * var(--f));
+  padding-bottom: 40px;
+}
+.lp-title { font-size: calc(34px + 8 * var(--f)); }
+.lp-label { font-size: calc(22px + 4 * var(--f)); line-height: 1.22; }
+.lp-row { padding-block: calc(4px + 4 * var(--f)); }
+.lp-poster { top: calc(34px + 74 * var(--f)); }
+@media (min-width: 768px) {
+  .lp-sheet { padding-top: calc(14px + 10 * var(--f)); }
+  .lp-title { font-size: calc(38px + 18 * var(--f)); }
+  .lp-label { font-size: calc(25px + 9 * var(--f)); }
+  .lp-row { padding-block: calc(1px + 4 * var(--f)); }
+}
+@media (min-width: 1280px) {
+  .lp-row { padding-block: calc(1px + 7 * var(--f)); }
+}
+
+/* The poster is pinned by its top edge and stirs a little, like paper in a sea breeze. */
+.lp-sway {
+  transform-origin: 50% 0;
+  animation: lp-sway 5s ease-in-out infinite;
+}
+@keyframes lp-sway {
+  0%, 100% { transform: rotate(-3.6deg); }
+  50% { transform: rotate(-1.2deg); }
+}
+
 /* ---------- Backdrop ---------- */
 .lp-root[data-phase="open"] .lp-backdrop {
   animation: lp-fade-in 260ms ease-out both;

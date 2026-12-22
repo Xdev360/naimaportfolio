@@ -31,7 +31,7 @@ export const polaroids: Polaroid[] = [
   { id: "vintage", caption: "Vintage", alt: "A rail of pastel and plaid vintage shirts in a thrift shop", src: `${A}/polaroid-vintage.webp`, rotate: -4, cx: 280, cy: 552.85 },
   { id: "rubix", caption: "Rubix Cube", alt: "A hand holding up a Rubik's cube with the green, yellow and red sides nearly solved", src: `${A}/polaroid-rubix.webp`, rotate: -4, cx: 1440 - 1160, cy: 517.1, fromRight: true },
   { id: "tea", caption: "Tea", alt: "A hand holding a cup of iced red fruit tea with a bright blue straw, in a car", src: `${A}/polaroid-tea.webp`, rotate: 3, cx: 154.64, cy: 795.47 },
-  { id: "me", caption: "The designer", alt: "Illustrated portrait of Naimat in a white hijab, taking a selfie in a busy park", src: `${A}/polaroid-me.webp`, rotate: -6, cx: 1440 - 1267.67, cy: 242.24, fromRight: true, large: true },
+  { id: "me", caption: "The designer", alt: "Black-and-white portrait of Naimat in a headscarf and hoop earrings", src: "/figma/menu/naimat-photo.jpg", rotate: -6, cx: 1440 - 1267.67, cy: 242.24, fromRight: true, large: true },
   { id: "croissant", caption: "Croissant", alt: "Golden home-baked croissants cooling on baking paper", src: `${A}/polaroid-croissant.webp`, rotate: 5, cx: 1440 - 1263.96, cy: 799.69, fromRight: true },
 ];
 
@@ -269,8 +269,6 @@ export const experiments: { eyebrow: string; title: string; body: string; href: 
 /* ------------------------------------------------------------------ */
 /* Voyages                                                              */
 /* ------------------------------------------------------------------ */
-
-export const availability = "Open to full-time roles.";
 
 export const voyages = [
   { dates: "MAR 2026 — PRESENT", role: "Product Designer / Creative Associate", company: "STAX Software" },

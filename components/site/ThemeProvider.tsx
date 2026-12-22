@@ -1,17 +1,21 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { playSfx, themeCueEnabled } from "@/lib/sfx";
+import { playClip, playSfx } from "@/lib/sfx";
 
 export type Theme = "light" | "dark";
 
-/** While set, ThemeTransition plays the sunset (to dark) or sunrise (to light) over the page. */
-export type TransitionState = { to: Theme } | null;
+/**
+ * A theme switch is a short cinematic (see ThemeTransition):
+ *   "leaving"  – the current island is still shown, the traveller appears
+ *   "arriving" – the theme class has flipped, the new island fades in
+ */
+export type TransitionState = { to: Theme; phase: "leaving" | "arriving" } | null;
 
 type ThemeContextValue = {
   theme: Theme;
   transition: TransitionState;
-  /** Switch with the sunset / sunrise (a quick crossfade under reduced motion). Without `to`, toggles. */
+  /** Switch with the octopus / Brook cinematic (a quick crossfade under reduced motion). Without `to`, toggles. */
   switchTheme: (to?: Theme) => void;
   /** Switch instantly and silently, no cinematic. */
   setThemeNow: (to: Theme) => void;
@@ -22,9 +26,9 @@ type ThemeContextValue = {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export const THEME_STORAGE_KEY = "theme";
-/** Length of the sunset / sunrise. The theme class flips at FLIP_MS, while the sky covers the page. */
-export const TRANSITION_MS = 1900;
-const FLIP_MS = 900;
+/** Cinematic length is the two together; the theme class flips at LEAVE_MS. */
+export const LEAVE_MS = 1400;
+export const ARRIVE_MS = 1400;
 const THEME_COLOR: Record<Theme, string> = { light: "#f8fcfe", dark: "#17162f" };
 
 function applyTheme(theme: Theme) {
@@ -68,16 +72,20 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
-      const stopCue = themeCueEnabled() ? playSfx(next === "dark" ? "toDark" : "toLight") : null;
+      // The sound belongs to the scene: it is faded out the moment the switch finishes.
+      const stopSound = next === "dark" ? playSfx("toDark") : playClip("yohoho", { delayMs: 350 });
       busy.current = true;
-      setTransition({ to: next });
+      setTransition({ to: next, phase: "leaving" });
       timers.current.push(
-        window.setTimeout(() => setThemeNow(next), FLIP_MS),
+        window.setTimeout(() => {
+          setThemeNow(next);
+          setTransition({ to: next, phase: "arriving" });
+        }, LEAVE_MS),
         window.setTimeout(() => {
           setTransition(null);
           busy.current = false;
-          stopCue?.();
-        }, TRANSITION_MS),
+          stopSound();
+        }, LEAVE_MS + ARRIVE_MS),
       );
     },
     [theme, setThemeNow],

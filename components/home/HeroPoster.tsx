@@ -38,12 +38,12 @@ export default function HeroPoster() {
           <p className="wp-wanted text-[56px] lg:text-[68px]">WANTED</p>
           <div className="mt-[14px] w-full border-[3px] border-[#3a2412] bg-[#d9c492] p-[3px]">
             <img
-              src="/figma/home/poster-me.webp"
-              alt="Illustrated portrait of Naimat in a white hijab"
-              width={461}
-              height={690}
+              src="/figma/menu/naimat-photo.jpg"
+              alt="Black-and-white portrait of Naimat in a headscarf and hoop earrings"
+              width={450}
+              height={600}
               fetchPriority="high"
-              className="block aspect-[4/3] w-full object-cover object-[50%_42%] sepia-[0.28]"
+              className="block aspect-square w-full object-cover object-[50%_46%] sepia-[0.28]"
             />
           </div>
           <h1 id="home-hero-title" className="wp-wanted mt-[16px] text-[52px] lg:text-[62px]">

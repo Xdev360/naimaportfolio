@@ -40,8 +40,8 @@ export const cvHeader = {
 };
 
 export const portrait = {
-  src: "/figma/cv/portrait-naimat.jpg",
-  alt: "Illustrated portrait of Naimat in a white hijab, smiling at a busy outdoor market.",
+  src: "/figma/menu/naimat-photo.jpg",
+  alt: "Black-and-white portrait of Naimat in a headscarf and hoop earrings",
   caption: "Naimat · Abuja",
 };
 

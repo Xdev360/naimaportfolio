@@ -8,13 +8,10 @@ export const menuCopy = {
   title: "The Log Pose",
   subtitle: "Tap a name and the compass swings you there.",
   hint: "tap the bottle again to roll it back up",
-  themeGroupLabel: "Choose your island",
-  skypiea: "Skypiea  ☀",
-  thrillerBark: "Thriller Bark  ☾",
   poster: {
     name: "NAIMAT",
     tagline: "PRODUCT DESIGNER  ·  OPEN TO WORK",
-    photoAlt: "Black-and-white portrait of Naimat in a headscarf",
+    photoAlt: "Black-and-white portrait of Naimat in a headscarf and hoop earrings",
   },
 };
 

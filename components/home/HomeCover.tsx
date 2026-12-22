@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTheme } from "@/components/site/ThemeProvider";
 import { COVER_LEAVING_EVENT } from "./HeroPoster";
-import { playSfx, say, setSfxEnabled, startOcean } from "@/lib/sfx";
+import { playClip, preloadClips, setSfxEnabled, startOcean } from "@/lib/sfx";
 import "./home.css";
 
 const A = "/figma/home";
@@ -60,6 +60,7 @@ export default function HomeCover() {
   // While the cover is up: lock page scroll and make the page behind it inert.
   useEffect(() => {
     if (phase !== "shown") return;
+    preloadClips("ikuzo", "moshi");
     const html = document.documentElement;
     const prevOverflow = html.style.overflow;
     html.style.overflow = "hidden";
@@ -89,16 +90,14 @@ export default function HomeCover() {
   const ringTimer = useRef<number | undefined>(undefined);
   const sayYo = useCallback(() => {
     setYoKey((k) => k + 1);
-    playSfx("pop");
-    say("よし、行くぞ！", { lang: "ja-JP", pitch: 1.5, rate: 1.15, delayMs: 60, fallback: "Yosh, ikuzo!" });
+    playClip("ikuzo");
   }, []);
   const ringSnail = useCallback(() => {
-    if (ringing) return;
     setRinging(true);
-    playSfx("denDen");
-    say("もしもし？", { lang: "ja-JP", pitch: 1.1, rate: 1, delayMs: 2500, fallback: "Moshi moshi?" });
+    playClip("moshi");
+    window.clearTimeout(ringTimer.current);
     ringTimer.current = window.setTimeout(() => setRinging(false), 2300);
-  }, [ringing]);
+  }, []);
 
   const leave = useCallback(
     (choice: Choice) => {
@@ -196,7 +195,7 @@ export default function HomeCover() {
 
             {/* Ship */}
             <div className="home-cover-sail absolute left-[calc(50%-9px)] top-[519px] h-[553px] w-[408px] -translate-x-1/2">
-              <img src={`${A}/cover-ship-820.webp`} srcSet={`${A}/cover-ship-560.webp 560w, ${A}/cover-ship-820.webp 820w`} sizes="(max-width: 767px) 320px, 408px" alt="" fetchPriority="high" className="home-ship-bob block size-full max-w-none" />
+              <img src={`${A}/cover-ship.svg`} alt="" width={408} height={553} fetchPriority="high" className="home-ship-bob block size-full max-w-none" />
             </div>
 
           </div>
@@ -206,7 +205,7 @@ export default function HomeCover() {
             className="pointer-events-none absolute left-1/2 top-1/2"
             style={{ width: STAGE_W, height: STAGE_H, transform: `translate(-50%, -50%) scale(${scale})` }}
           >
-            {/* Speech bubbles: tap "Yo!" for Luffy's hello, tap "Moshi Moshi" and the snail phone rings */}
+            {/* Speech bubbles: each plays its own voice clip */}
             <button
               type="button"
               onClick={sayYo}

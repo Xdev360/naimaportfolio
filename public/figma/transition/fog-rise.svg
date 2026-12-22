@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1700" height="300" viewBox="0 0 1700 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="fog (Brook rises through it)" filter="url(#filter0_f_0_6)">
+<ellipse cx="850" cy="150" rx="800" ry="100" fill="#B79BFF" fill-opacity="0.35"/>
+</g>
+<defs>
+<filter id="filter0_f_0_6" x="0" y="0" width="1700" height="300" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="25" result="effect1_foregroundBlur_0_6"/>
+</filter>
+</defs>
+</svg>

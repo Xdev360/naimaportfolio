@@ -1,8 +1,7 @@
 "use client";
 
 /**
- * Sound effects, synthesised with Web Audio (no audio files to download) plus a few short
- * spoken lines through the browser's own speech voice.
+ * Sound effects, synthesised with Web Audio, plus three short recorded voice lines (public/sfx).
  *
  * Everything runs through one shared AudioContext: sounds → bus (+ a small room reverb)
  * → compressor → master. The compressor lets every effect be loud and punchy without
@@ -23,32 +22,10 @@ export type SfxName =
   | "pop" // a bubble / speech bubble tap
   | "train" // Sea Train: steam chuffs and a two-note whistle
   | "stone" // the Poneglyph waking up
-  | "toLight" // soft sunrise cue: a wave and a rising chord
-  | "toDark"; // soft sunset cue: a wave and a falling chord
+  | "toDark"; // whoosh + spooky organ and ghost wail (octopus to Thriller Bark)
 
 const STORAGE_KEY = "sfx";
 const VOLUME = 0.95;
-
-/**
- * The theme switch has its own soft cue. It is muted until the visitor turns it on in the Log Pose menu,
- * and turning it on also lifts the site-wide mute.
- */
-const THEME_CUE_KEY = "theme-sfx";
-
-export function themeCueEnabled(): boolean {
-  try {
-    return localStorage.getItem(THEME_CUE_KEY) === "on" && sfxEnabled();
-  } catch {
-    return false;
-  }
-}
-
-export function setThemeCueEnabled(on: boolean) {
-  try {
-    localStorage.setItem(THEME_CUE_KEY, on ? "on" : "off");
-  } catch {}
-  if (on && !sfxEnabled()) setSfxEnabled(true);
-}
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
@@ -80,7 +57,7 @@ export function setSfxEnabled(on: boolean) {
     master.gain.setValueAtTime(master.gain.value, t);
     master.gain.linearRampToValueAtTime(on ? VOLUME : 0, t + 0.25);
   }
-  if (!on && typeof window !== "undefined") window.speechSynthesis?.cancel();
+  if (!on) stopClip?.();
   if (on) void getCtx();
   syncFire();
   listeners.forEach((fn) => fn(on));
@@ -466,18 +443,37 @@ const SOUNDS: Record<SfxName, (c: AudioContext, out: AudioNode, t: number) => nu
   },
 
   toDark(c, out, t) {
-    whoosh(c, out, t, 1.7, 220, 620, 160, 0.22);
-    [659.25, 523.25, 440, 329.63].forEach((fr, i) => tone(c, out, t + 0.15 + i * 0.26, fr, 0.13, 0.9, "sine"));
-    // Lanterns catch
-    tone(c, out, t + 1.25, 1318.5, 0.07, 0.6, "triangle");
-    tone(c, out, t + 1.4, 1760, 0.05, 0.5, "triangle");
-    return 1.9;
-  },
-
-  toLight(c, out, t) {
-    whoosh(c, out, t, 1.7, 180, 900, 320, 0.22);
-    [329.63, 440, 523.25, 659.25, 880].forEach((fr, i) => tone(c, out, t + 0.15 + i * 0.22, fr, 0.13, 0.9, "sine"));
-    return 1.9;
+    // The octopus balloon lifts off: big whoosh.
+    whoosh(c, out, t, 1.3, 200, 1800, 250, 0.8);
+    whoosh(c, out, t + 0.5, 1.2, 300, 2600, 400, 0.4);
+    // Haunted organ, A minor with a creepy flat note on top.
+    const o = t + 1.0;
+    for (const fr of [110, 164.81, 220, 261.63, 311.13])
+      note(c, out, o, fr, 0.9, 0.13, { type: "square", cutoff: 1400, attack: 0.2, release: 0.5, vibrato: 2 });
+    // Ghost wail "ooOOooo"
+    for (const detune of [0, 9]) {
+      const w = c.createOscillator();
+      w.type = "sine";
+      w.detune.value = detune * 10;
+      w.frequency.setValueAtTime(330, o);
+      w.frequency.linearRampToValueAtTime(660, o + 0.5);
+      w.frequency.linearRampToValueAtTime(290, o + 1.4);
+      const vib = c.createOscillator();
+      vib.frequency.value = 6.5;
+      const vd = c.createGain();
+      vd.gain.value = 22;
+      vib.connect(vd).connect(w.frequency);
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.0001, o);
+      g.gain.linearRampToValueAtTime(0.3, o + 0.35);
+      g.gain.linearRampToValueAtTime(0.0001, o + 1.45);
+      w.connect(g).connect(out);
+      w.start(o);
+      vib.start(o);
+      w.stop(o + 1.5);
+      vib.stop(o + 1.5);
+    }
+    return 2.6;
   },
 };
 
@@ -535,58 +531,69 @@ function fire(c: AudioContext, name: SfxName, volume: number): GainNode | null {
 }
 
 /* ------------------------------------------------------------------ */
-/* Voices · the browser's speech synthesiser                            */
+/* Voice clips · short recordings in public/sfx                          */
 /* ------------------------------------------------------------------ */
 
-let voices: SpeechSynthesisVoice[] = [];
-if (typeof window !== "undefined" && "speechSynthesis" in window) {
-  const load = () => (voices = window.speechSynthesis.getVoices());
-  load();
-  window.speechSynthesis.addEventListener?.("voiceschanged", load);
+const CLIPS = {
+  yohoho: "/sfx/brook-yohoho.mp3", // Brook, sweeping the dark away
+  ikuzo: "/sfx/yosh-ikuzo.mp3", // cover: "Yo! Ready to sail?"
+  moshi: "/sfx/moshi-moshi.mp3", // cover: "Moshi Moshi"
+} as const;
+export type ClipName = keyof typeof CLIPS;
+
+const clipFiles: Partial<Record<ClipName, Promise<ArrayBuffer>>> = {};
+const clipBuffers: Partial<Record<ClipName, AudioBuffer>> = {};
+let stopClip: (() => void) | null = null;
+
+/** Fetch clips ahead of time so they play the moment they are asked for. */
+export function preloadClips(...names: ClipName[]) {
+  for (const name of names) {
+    clipFiles[name] ??= fetch(CLIPS[name]).then((r) => {
+      if (!r.ok) throw new Error(`${CLIPS[name]}: ${r.status}`);
+      return r.arrayBuffer();
+    });
+    clipFiles[name].catch(() => delete clipFiles[name]);
+  }
 }
 
-/**
- * Say a short line. Picks a voice for `lang` (e.g. "ja-JP") if the device has one;
- * otherwise speaks `fallback` (if given) with an English voice. Follows the sound switch.
- */
-export function say(
-  text: string,
-  {
-    lang = "en-US",
-    pitch = 1,
-    rate = 1,
-    delayMs = 0,
-    fallback,
-    maxStartMs,
-  }: { lang?: string; pitch?: number; rate?: number; delayMs?: number; fallback?: string; maxStartMs?: number } = {},
-) {
-  if (!sfxEnabled() || typeof window === "undefined" || !("speechSynthesis" in window)) return;
-  const speak = () => {
-    if (!sfxEnabled()) return;
-    const synth = window.speechSynthesis;
-    if (!voices.length) voices = synth.getVoices();
-    const base = lang.split("-")[0];
-    const voice = voices.find((v) => v.lang === lang) ?? voices.find((v) => v.lang.startsWith(base));
-    const useFallback = !voice && !!fallback;
-    const u = new SpeechSynthesisUtterance(useFallback ? fallback! : text);
-    if (voice) u.voice = voice;
-    u.lang = voice ? voice.lang : useFallback ? "en-US" : lang;
-    u.pitch = pitch;
-    u.rate = rate;
-    u.volume = 1;
-    synth.cancel();
-    // Some devices take seconds to warm the voice up; a line that would land late is dropped.
-    if (maxStartMs) {
-      let started = false;
-      u.onstart = () => (started = true);
-      window.setTimeout(() => {
-        if (!started) synth.cancel();
-      }, maxStartMs);
-    }
-    synth.speak(u);
+/** Play a recorded line. A new line cuts off the last one. Returns a function that fades it out. */
+export function playClip(name: ClipName, { volume = 1, delayMs = 0 }: { volume?: number; delayMs?: number } = {}): () => void {
+  stopClip?.();
+  if (!sfxEnabled()) return noop;
+  const due = performance.now() + delayMs;
+  let gain: GainNode | null = null;
+  let stopped = false;
+  const stop = () => {
+    stopped = true;
+    if (stopClip === stop) stopClip = null;
+    if (!gain || !ctx) return;
+    const t = ctx.currentTime;
+    gain.gain.cancelScheduledValues(t);
+    gain.gain.setValueAtTime(gain.gain.value, t);
+    gain.gain.linearRampToValueAtTime(0, t + 0.12);
   };
-  if (delayMs) window.setTimeout(speak, delayMs);
-  else speak();
+  stopClip = stop;
+  withCtx((c) => {
+    preloadClips(name);
+    const ready = clipBuffers[name]
+      ? Promise.resolve(clipBuffers[name])
+      : clipFiles[name]!.then((data) => c.decodeAudioData(data.slice(0)));
+    ready
+      .then((buffer) => {
+        clipBuffers[name] = buffer;
+        // A line that would land long after its moment is dropped.
+        if (stopped || !bus || performance.now() - due > 1500) return;
+        gain = c.createGain();
+        gain.gain.value = volume;
+        const src = c.createBufferSource();
+        src.buffer = buffer;
+        src.connect(gain).connect(bus);
+        src.start(c.currentTime + Math.max(0, due - performance.now()) / 1000);
+        src.onended = () => gain?.disconnect();
+      })
+      .catch(() => {});
+  });
+  return stop;
 }
 
 /* ------------------------------------------------------------------ */
@@ -750,9 +757,4 @@ export function startOcean(): () => void {
     level.gain.linearRampToValueAtTime(0, t + 0.8);
     for (const n of [src, drift, swellLfo]) n.stop(t + 0.9);
   };
-}
-
-/** Stop any line being spoken (or waiting to be spoken). */
-export function hush() {
-  if (typeof window !== "undefined") window.speechSynthesis?.cancel();
 }

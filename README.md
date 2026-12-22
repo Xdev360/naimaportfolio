@@ -4,7 +4,7 @@ A portfolio site for product designer Naimat Yunusa, designed and built by [Wint
 
 **Live:** [naimaportfolio.vercel.app](https://naimaportfolio.vercel.app)
 
-The art direction is *a product designer's voyage*: a vintage nautical world where projects are treasure and pages are islands. The two themes are two places, **Skypiea** (light, calm skies) and **Thriller Bark** (dark, after dark), and switching between them plays a two-second sunset or sunrise.
+The art direction is *a product designer's voyage*: a vintage nautical world where projects are treasure and pages are islands. The two themes are two places, **Skypiea** (light, calm skies) and **Thriller Bark** (dark, after dark), and switching between them plays a short cinematic: the octopus balloon at night, Brook by day.
 
 ## What's in it
 
@@ -18,7 +18,7 @@ The art direction is *a product designer's voyage*: a vintage nautical world whe
 | `/playdeck/eternal-match` | The Eternal Match, chess against the ghost (saved on the visitor's device) |
 | `/cv` | CV. "Download CV" prints a clean A4 page until `CV_PDF_URL` points at a PDF |
 
-- **Log Pose menu.** The treasure bottle in the header unrolls a parchment scroll with the site map, the day/night switch and its sound toggle (off by default). A first visit follows the system theme; after that the visitor's choice is remembered.
+- **Log Pose menu.** The treasure bottle in the header unrolls a parchment scroll with the site map (day/night is the sun and moon in the header). A first visit follows the system theme; after that the visitor's choice is remembered.
 - **Grand Line map.** Inside the open chest: a draggable sea where every case study is an island. The needle points at the next one the visitor has not opened.
 - **Champion log.** The latest winner of The Eternal Match. Shared by all visitors once a store is connected (see below); until then it shows "Your record" from the visitor's own device.
 - **Sea Train and Poneglyph.** A page transition on the way to `/treasure`, and something hidden for the curious.

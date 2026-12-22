@@ -324,6 +324,7 @@ html.dark .gl-sea { background: linear-gradient(180deg, #211f4a, #1a2a5c 55%, #1
   100% { transform: scale(1, 1); }
 }
 .home-yo-burst {
+  white-space: nowrap;
   position: absolute;
   left: 50%;
   top: -8px;

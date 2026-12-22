@@ -15,7 +15,18 @@ const RING_MS = 2300;
 export default function Contact() {
   const snailRef = useRef<HTMLDivElement>(null);
   const [ringing, setRinging] = useState(false);
+  const [copied, setCopied] = useState(false);
   const timer = useRef<number | undefined>(undefined);
+
+  const copyEmail = () => {
+    navigator.clipboard?.writeText(EMAIL).then(
+      () => {
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 2000);
+      },
+      () => {},
+    );
+  };
 
   const ring = useCallback((volume = 0.5) => {
     setRinging(true);
@@ -86,29 +97,45 @@ export default function Contact() {
             <div ref={snailRef} data-ringing={ringing} className="text-gold">
               <Snail className="h-auto w-[230px] md:w-[330px]" />
             </div>
-            <div className="flex flex-col gap-[6px] rounded-[2px] bg-surface/90 px-[20px] py-[14px]">
-              <p className="font-serif text-[17px] text-muted">No answer from the snail? Write to me:</p>
-              <a href={`mailto:${EMAIL}`} className="select-text break-all font-mono text-[15px] text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink md:text-[17px]">
-                {EMAIL}
-              </a>
+            {/* One card for every other way to reach me: email on top, socials along the bottom */}
+            <div className="w-full max-w-[440px] border-[1.5px] border-ink/40 bg-surface">
+              <div className="flex items-center justify-between gap-[14px] px-[18px] py-[16px] text-left md:px-[22px]">
+                <div className="min-w-0">
+                  <p className="font-mono text-[12px] uppercase tracking-[2px] text-gold">Prefer email?</p>
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    className="mt-[4px] block select-text break-words font-serif text-[18px] leading-[1.3] text-ink underline-offset-4 hover:underline md:text-[21px]"
+                  >
+                    {EMAIL}
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="min-w-[78px] shrink-0 border-[1.5px] border-ink/70 px-[12px] py-[10px] font-mono text-[13px] leading-none text-ink transition-colors hover:bg-ink hover:text-surface"
+                >
+                  {copied ? "Copied" : "Copy"}
+                  <span className="sr-only"> email address</span>
+                </button>
+              </div>
+              <ul className="flex divide-x divide-ink/25 border-t border-ink/25">
+                {socials
+                  .filter((s) => s.href.startsWith("http"))
+                  .map((s) => (
+                    <li key={s.key} className="flex-1">
+                      <a
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block px-[8px] py-[14px] text-center font-mono text-[14px] leading-none text-ink transition-colors hover:bg-ink hover:text-surface"
+                      >
+                        {s.label}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </li>
+                  ))}
+              </ul>
             </div>
-            <ul className="flex flex-wrap justify-center gap-[10px]">
-              {socials
-                .filter((s) => s.href.startsWith("http"))
-                .map((s) => (
-                  <li key={s.key}>
-                    <a
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block rounded-[2px] border-[1.5px] border-ink/70 bg-surface/90 px-[18px] py-[11px] font-mono text-[14px] leading-none text-ink transition-colors hover:bg-surface"
-                    >
-                      {s.label}
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  </li>
-                ))}
-            </ul>
           </div>
 
           <div className="border-[1.5px] border-ink/40 bg-surface px-[22px] py-[28px] shadow-[0_18px_40px_rgb(var(--ink)/0.16)] md:px-[40px] md:py-[40px]">
