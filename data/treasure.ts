@@ -3,8 +3,8 @@
  *
  * Figma sources (file qFLfKnlTEQ5m84StQCvBrA):
  *   All treasure      230:4670 (light) · 242:5121 (dark) · 345:33042 / 345:36408 (mobile)
- *   Case studies      01 276:7760 · 02 276:10380 · 03 276:11128 · 04 276:13210 · 05 276:12270 · 06 276:11800
- *                     (dark 277:9694 · 277:12884 · 277:13910 · 277:17228 · 277:15956 · 277:14860)
+ *   Case studies      ChatGrow 276:7760 · SmartSMB 276:10380 · Haven 276:11128 · Ideasha 276:13210 · Event 276:12270
+ *                     (dark 277:9694 · 277:12884 · 277:13910 · 277:17228 · 277:15956). Mylo has no frame here; it follows the same template.
  *
  * All copy is taken word for word from the frames. Edit it here, not in components.
  *
@@ -27,10 +27,9 @@ export type MockupId =
   | "event-home"
   | "event-ai-insight"
   | "event-chat"
-  | "eco-website"
-  | "eco-welcome"
-  | "eco-home"
-  | "eco-category";
+  | "mylo-today"
+  | "mylo-chat"
+  | "mylo-rewards";
 
 export type MockupAsset = {
   src: string;
@@ -64,10 +63,10 @@ export const mockups: Record<MockupId, MockupAsset> = {
   "event-home": m("event-home", 567, 1025, [89, 42, 478, 889], "Events home screen on a phone, with popular venues and what is open this weekend"),
   "event-ai-insight": m("event-ai-insight", 671, 1120, [89, 25, 582, 1095], "Events app on a phone showing an AI Insight summary for a venue"),
   "event-chat": m("event-chat", 567, 1025, [89, 42, 478, 889], "Events chat with a venue on a phone, starting from a booking request"),
-  "eco-website": m("eco-website", 920, 628, [24, 28, 896, 560], "Eco Garden website on a laptop: 'Fresh food, brought together' above a crate of vegetables"),
-  "eco-welcome": m("eco-welcome", 510, 900, [89, 42, 421, 764], "Eco Garden welcome screen on a phone: 'Fresh from the farm to your door' with log in and create account"),
-  "eco-home": m("eco-home", 616, 1067, [96, 45, 520, 968], "Eco Garden home screen on a phone: 'What is fresh today?' with this week's produce"),
-  "eco-category": m("eco-category", 488, 900, [89, 42, 421, 764], "Eco Garden vegetables category on a phone, with greens, peppers and baskets to add"),
+  // Mylo screens come from the Mylo Figma file (Today C2, Room chat CT1, Rewards U1), set in the same phone frame.
+  "mylo-today": m("mylo-today", 672, 1160, [89, 26, 583, 1048], "Mylo Today screen on a phone: four tasks left, the week, and how friends are doing today"),
+  "mylo-chat": m("mylo-chat", 672, 1160, [89, 26, 583, 1048], "Mylo room chat on a phone, where friends share a finished workout, a voice note and a cheer card"),
+  "mylo-rewards": m("mylo-rewards", 672, 1160, [89, 26, 583, 1048], "Mylo rewards on a phone: one more day for a key, above the wood, silver and gold Sunday chests"),
 };
 
 /** A mockup placed on a stage. x / y / w are in the stage's design units (Figma px). */
@@ -123,8 +122,54 @@ const CARD = { width: 480, height: 270 };
 
 export const allProjects: Project[] = [
   {
-    slug: "chatgrow",
+    slug: "mylo",
     number: "01",
+    title: "Mylo",
+    short: "Mylo",
+    tagline: "The goal app for people who do better together.",
+    category: "MOBILE APP · GOALS + FRIENDS",
+    kind: "client",
+    description:
+      "A goal app made at Wintech Studio: plan your day, share a private room with friends, and earn a key to the Sunday chest for showing up.",
+    cover: mockups["mylo-today"].src,
+    eyebrow: "CASE STUDY 01 · MOBILE APP · GOALS + FRIENDS",
+    meta: { role: "Product designer", platform: "Mobile app + web", deliverables: "Today · Rooms · Rewards", tools: "Figma" },
+    hero: {
+      ...HERO,
+      items: [
+        { id: "mylo-chat", x: 217.5, y: 78.3, w: 195 },
+        { id: "mylo-today", x: 436.5, y: 24.5, w: 247 },
+        { id: "mylo-rewards", x: 707.5, y: 78.3, w: 195 },
+      ],
+    },
+    heroCaption: "FIG. 01 · MYLO — THE VOYAGE IN FULL",
+    card: {
+      ...CARD,
+      items: [
+        { id: "mylo-chat", x: 100, y: 84, w: 75 },
+        { id: "mylo-today", x: 190, y: 30, w: 98.8 },
+        { id: "mylo-rewards", x: 306, y: 84, w: 75 },
+      ],
+    },
+    problem: "Plans start strong, then life gets busy. Nobody checks in, and the plan goes quiet.",
+    goal: "An app where half of it helps you get things done, and the other half gives you a reason to come back: your friends, and a reward for showing up.",
+    steps: [
+      { title: "Listen", text: "Start from why good plans go quiet: people are left to do them alone." },
+      { title: "Map", text: "Join tasks, routines, rooms and the weekly chest into one daily loop." },
+      { title: "Design", text: "Today, goals, room chat and rewards, each in light and dark." },
+      { title: "Hand off", text: "Every screen, empty state and error ready for the developers." },
+    ],
+    screenWidth: 357.33,
+    screens: [
+      { caption: "FIG. 1 · TODAY", item: { id: "mylo-today", x: 86.8, y: 40, w: 183.7 } },
+      { caption: "FIG. 2 · ROOM CHAT", item: { id: "mylo-chat", x: 86.8, y: 40, w: 183.7 } },
+      { caption: "FIG. 3 · REWARDS", item: { id: "mylo-rewards", x: 86.8, y: 40, w: 183.7 } },
+    ],
+    treasure: "One app where your day, your friends and your rewards work together. Keys come from showing up, never from paying.",
+  },
+  {
+    slug: "chatgrow",
+    number: "02",
     title: "ChatGrow",
     short: "ChatGrow",
     tagline: "Hotel operations in one calm dashboard.",
@@ -132,7 +177,7 @@ export const allProjects: Project[] = [
     kind: "client",
     description: "A hotel management system covering the dashboard, reservations and point-of-sale orders.",
     cover: mockups["chatgrow-dashboard"].src,
-    eyebrow: "CASE STUDY 01 · HOTEL MANAGEMENT",
+    eyebrow: "CASE STUDY 02 · HOTEL MANAGEMENT",
     meta: { role: "Product designer", platform: "Web app", deliverables: "Dashboard · Reservations · POS", tools: "Figma" },
     hero: {
       ...HERO,
@@ -141,7 +186,7 @@ export const allProjects: Project[] = [
         { id: "chatgrow-reservations", x: 652.4, y: 164.5, w: 378 },
       ],
     },
-    heroCaption: "FIG. 01 · CHATGROW — THE VOYAGE IN FULL",
+    heroCaption: "FIG. 02 · CHATGROW — THE VOYAGE IN FULL",
     card: {
       ...CARD,
       items: [
@@ -167,7 +212,7 @@ export const allProjects: Project[] = [
   },
   {
     slug: "smartsmb",
-    number: "02",
+    number: "03",
     title: "SmartSMB Advisory",
     short: "SmartSMB",
     tagline: "A full identity for an advisory firm.",
@@ -175,7 +220,7 @@ export const allProjects: Project[] = [
     kind: "client",
     description: "The whole brand identity and the website design: logo, colour and type, carried through to the web.",
     cover: mockups["smartsmb-logo-page"].src,
-    eyebrow: "CASE STUDY 02 · BRAND IDENTITY · WEBSITE",
+    eyebrow: "CASE STUDY 03 · BRAND IDENTITY · WEBSITE",
     meta: {
       role: "Brand and web designer",
       platform: "Identity + website",
@@ -189,7 +234,7 @@ export const allProjects: Project[] = [
         { id: "smartsmb-colour-palette", x: 634.7, y: 155.7, w: 332.2 },
       ],
     },
-    heroCaption: "FIG. 02 · SMARTSMB ADVISORY — THE VOYAGE IN FULL",
+    heroCaption: "FIG. 03 · SMARTSMB ADVISORY — THE VOYAGE IN FULL",
     card: {
       ...CARD,
       items: [
@@ -215,7 +260,7 @@ export const allProjects: Project[] = [
   },
   {
     slug: "haven-estates",
-    number: "03",
+    number: "04",
     title: "Haven Estates",
     short: "Haven",
     tagline: "A property platform for buyers and agents.",
@@ -224,7 +269,7 @@ export const allProjects: Project[] = [
     description:
       "A public property site and an admin dashboard for listings, enquiries and viewings, with a phone view for listing details.",
     cover: mockups["haven-website"].src,
-    eyebrow: "CASE STUDY 03 · REAL ESTATE · WEB + ADMIN",
+    eyebrow: "CASE STUDY 04 · REAL ESTATE · WEB + ADMIN",
     meta: {
       role: "Product designer",
       platform: "Website + admin",
@@ -239,7 +284,7 @@ export const allProjects: Project[] = [
         { id: "haven-listing", x: 903.55, y: 85.4, w: 179.2 },
       ],
     },
-    heroCaption: "FIG. 03 · HAVEN ESTATES — THE VOYAGE IN FULL",
+    heroCaption: "FIG. 04 · HAVEN ESTATES — THE VOYAGE IN FULL",
     card: {
       ...CARD,
       items: [
@@ -268,7 +313,7 @@ export const allProjects: Project[] = [
   },
   {
     slug: "ideasha",
-    number: "04",
+    number: "05",
     title: "Ideasha",
     short: "Ideasha",
     tagline: "A place to share what you are thinking.",
@@ -276,7 +321,7 @@ export const allProjects: Project[] = [
     kind: "side",
     description: "A social app for sharing ideas.",
     cover: mockups["ideasha-explore"].src,
-    eyebrow: "CASE STUDY 04 · MOBILE APP · COMMUNITY",
+    eyebrow: "CASE STUDY 05 · MOBILE APP · COMMUNITY",
     meta: { role: "Product designer", platform: "Mobile app", deliverables: "Feed · Explore · Remix", tools: "Figma" },
     hero: {
       ...HERO,
@@ -286,7 +331,7 @@ export const allProjects: Project[] = [
         { id: "ideasha-remix", x: 707.5, y: 68.1, w: 195 },
       ],
     },
-    heroCaption: "FIG. 04 · IDEASHA — THE VOYAGE IN FULL",
+    heroCaption: "FIG. 05 · IDEASHA — THE VOYAGE IN FULL",
     card: {
       ...CARD,
       items: [
@@ -313,7 +358,7 @@ export const allProjects: Project[] = [
   },
   {
     slug: "event",
-    number: "05",
+    number: "06",
     title: "Event",
     short: "Event",
     tagline: "Find what is happening around you, or host your own.",
@@ -322,7 +367,7 @@ export const allProjects: Project[] = [
     description:
       "An app for discovering events happening near you on a live map, and for placing your own so the people nearby can find them.",
     cover: mockups["event-ai-insight"].src,
-    eyebrow: "CASE STUDY 05 · MOBILE APP · MAP SEARCH",
+    eyebrow: "CASE STUDY 06 · MOBILE APP · MAP SEARCH",
     meta: { role: "Product designer", platform: "Mobile app", deliverables: "Discovery · Map search · Chat", tools: "Figma" },
     hero: {
       ...HERO,
@@ -332,7 +377,7 @@ export const allProjects: Project[] = [
         { id: "event-chat", x: 707.5, y: 68.1, w: 195 },
       ],
     },
-    heroCaption: "FIG. 05 · EVENT — THE VOYAGE IN FULL",
+    heroCaption: "FIG. 06 · EVENT — THE VOYAGE IN FULL",
     card: {
       ...CARD,
       items: [
@@ -356,61 +401,6 @@ export const allProjects: Project[] = [
       { caption: "FIG. 3 · CHAT", item: { id: "event-chat", x: 91.24, y: 40, w: 174.85 } },
     ],
     treasure: "A mobile app that connects people with events near them, and hosts with their audience.",
-  },
-  {
-    slug: "eco-garden",
-    number: "06",
-    title: "Eco Garden",
-    short: "Eco Garden",
-    tagline: "Fresh from the farm, sent to the people you love.",
-    category: "MOBILE APP · WEBSITE · DESIGNS ONLY",
-    kind: "side",
-    description:
-      "An eco-friendly app and website for ordering fresh vegetables and fruit straight from the farm, with a chatbot to help you decide.",
-    cover: mockups["eco-website"].src,
-    eyebrow: "CASE STUDY 06 · MOBILE APP · WEBSITE",
-    meta: {
-      role: "Product designer",
-      platform: "Mobile app + website",
-      deliverables: "App screens · Website · Chatbot",
-      tools: "Figma",
-    },
-    hero: {
-      ...HERO,
-      items: [
-        { id: "eco-website", x: 33.2, y: 147, w: 436 },
-        { id: "eco-welcome", x: 493.2, y: 99.3, w: 166.4 },
-        { id: "eco-home", x: 683.6, y: 49, w: 212.8 },
-        { id: "eco-category", x: 920.4, y: 99.3, w: 166.4 },
-      ],
-    },
-    heroCaption: "FIG. 06 · ECO GARDEN — THE VOYAGE IN FULL",
-    card: {
-      ...CARD,
-      items: [
-        { id: "eco-website", x: 18, y: 42, w: 244.16 },
-        { id: "eco-welcome", x: 262, y: 100, w: 70.4 },
-        { id: "eco-home", x: 330, y: 30, w: 94.24 },
-        { id: "eco-category", x: 412, y: 104, w: 70.4 },
-      ],
-    },
-    problem:
-      "Ordering fresh produce online is slow and impersonal, and shoppers struggle to decide what to buy.",
-    goal: "A friendly app and website for ordering farm-fresh vegetables and fruit, with a chatbot to help decide.",
-    steps: [
-      { title: "Listen", text: "Understand how people shop for fresh food." },
-      { title: "Map", text: "Browse, basket and checkout flows." },
-      { title: "Design", text: "App, website and a helpful chatbot." },
-      { title: "Hand off", text: "Designs only: ready for a developer." },
-    ],
-    screenWidth: 262,
-    screens: [
-      { caption: "FIG. 1 · WEBSITE", item: { id: "eco-website", x: 30, y: 168.38, w: 202 } },
-      { caption: "FIG. 2 · WELCOME", item: { id: "eco-welcome", x: 43.52, y: 40, w: 174.96 } },
-      { caption: "FIG. 3 · HOME", item: { id: "eco-home", x: 43.48, y: 40, w: 175.03 } },
-      { caption: "FIG. 4 · CATEGORY", item: { id: "eco-category", x: 43.52, y: 40, w: 174.96 } },
-    ],
-    treasure: "A complete set of designs for the app and the website, ready to be built.",
   },
 ];
 

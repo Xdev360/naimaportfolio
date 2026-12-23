@@ -49,7 +49,7 @@ export type ChestMockup = { id: string; left: number; top: number; width: number
 
 /** z-order bottom → top; all sit between the chest back and the chest front, except `behind`. */
 export const chestMockupBehind: ChestMockup = {
-  id: "eco-welcome", left: 387.19, top: 237.01, width: 274, height: 427, slug: "eco-garden", alt: "Eco Garden welcome screen on a phone: baskets of vegetables and fruit above the line 'Fresh from the farm to your door'",
+  id: "mylo-rewards", left: 387.19, top: 237.01, width: 274, height: 427, slug: "mylo", alt: "Mylo rewards on a phone: one more day for a key, above the wood, silver and gold Sunday chests",
 };
 
 export const chestMockups: ChestMockup[] = [
@@ -59,46 +59,31 @@ export const chestMockups: ChestMockup[] = [
   { id: "events-ai", left: 382.18, top: 135.03, width: 224, height: 387, slug: "event", alt: 'Events app on a phone showing an AI Insight summary for a venue' },
   { id: "chatgrow-reservations", left: 345.64, top: 280.2, width: 234, height: 174, slug: "chatgrow", alt: 'ChatGrow reservations calendar on a laptop, with bookings laid out by room and date' },
   { id: "smartsmb-palette", left: 791.93, top: 261.63, width: 207, height: 151, slug: "smartsmb", alt: 'SmartSMB Advisory brand guide on a desktop monitor, open at the navy, gold and green colour palette' },
-  { id: "eco-category", left: 683.21, top: 222.84, width: 274, height: 427, slug: "eco-garden", alt: 'Eco Garden vegetables category on a phone, with leafy greens, peppers and garden baskets to add' },
-  { id: "eco-home", left: 535.8, top: 166.4, width: 264, height: 478, slug: "eco-garden", alt: "Eco Garden home screen on a phone: 'What is fresh today?' with this week's produce" },
+  { id: "mylo-chat", left: 683.21, top: 222.84, width: 274, height: 427, slug: "mylo", alt: "Mylo room chat on a phone, with a voice note, messages and a cheer card between friends" },
+  { id: "mylo-today", left: 535.8, top: 166.4, width: 264, height: 478, slug: "mylo", alt: "Mylo Today screen on a phone: four tasks left, and how friends are doing today" },
   { id: "ideasha-explore", left: 718.87, top: 165.82, width: 283, height: 385, slug: "ideasha", alt: 'Two phones side by side: a venue explore screen in front of the Ideasha explore feed' },
   { id: "chatgrow-dashboard", left: 250.19, top: 259.65, width: 363, height: 260, slug: "chatgrow", alt: 'ChatGrow hotel dashboard on a laptop with occupancy, revenue and room charts' },
 ];
 
 /* ------------------------------------------------------------------ */
 /* What is inside the chest                                             */
-/* Role, mockups and one-liners come from data/treasure.ts.             */
+/* Role, mockups, problem and outcome come from data/treasure.ts.       */
 /* ------------------------------------------------------------------ */
 
-export type Flagship = {
-  slug: string;
-  /** TODO(owner): one sentence each. While null, the card shows a visible [TODO] placeholder. */
-  problem: string | null;
-  outcome: string | null;
-};
-
-export const flagships: Flagship[] = [
-  { slug: "chatgrow", problem: null, outcome: null },
-  { slug: "ideasha", problem: null, outcome: null },
-  { slug: "smartsmb", problem: null, outcome: null },
-];
-
-export const sideIslands: { slug: string; name: string }[] = [
-  { slug: "event", name: "Events" },
-  { slug: "haven-estates", name: "Haven Estates" },
-  { slug: "eco-garden", name: "Eco Garden" },
-];
+/** The three big cards, then the three smaller ones. Problem and outcome come from each case study. */
+export const flagships = ["mylo", "ideasha", "smartsmb"];
+export const sideIslands = ["chatgrow", "event", "haven-estates"];
 
 /** The Grand Line map: island positions on a 1700 × 700 sea, in sailing order. */
-export type Island = { slug: string; name: string; x: number; y: number; art: "bell" | "bulb" | "flag" | "tent" | "house" | "palm"; big?: boolean };
+export type Island = { slug: string; name: string; x: number; y: number; art: "bell" | "bulb" | "flag" | "tent" | "house" | "mylo"; big?: boolean };
 
 export const islands: Island[] = [
-  { slug: "chatgrow", name: "ChatGrow", x: 230, y: 430, art: "bell", big: true },
+  { slug: "mylo", name: "Mylo", x: 230, y: 430, art: "mylo", big: true },
   { slug: "ideasha", name: "Ideasha", x: 520, y: 210, art: "bulb", big: true },
   { slug: "smartsmb", name: "SmartSMB", x: 800, y: 470, art: "flag", big: true },
-  { slug: "event", name: "Events", x: 1040, y: 190, art: "tent" },
-  { slug: "haven-estates", name: "Haven Estates", x: 1270, y: 450, art: "house" },
-  { slug: "eco-garden", name: "Eco Garden", x: 1500, y: 230, art: "palm" },
+  { slug: "chatgrow", name: "ChatGrow", x: 1040, y: 190, art: "bell" },
+  { slug: "event", name: "Event", x: 1270, y: 450, art: "tent" },
+  { slug: "haven-estates", name: "Haven Estates", x: 1500, y: 230, art: "house" },
 ];
 
 /** Coins, gems and sparks. size = wrapper box, inner = svg box (rotated inside). */
@@ -181,7 +166,7 @@ export const codeScrolls: CodeScroll[] = [
     body: "Before I draw anything I ask who it is for, what could go wrong, and what already exists.",
     chips: [
       { label: "Events app", href: "/treasure/event" },
-      { label: "Eco Garden", href: "/treasure/eco-garden" },
+      { label: "Mylo", href: "/treasure/mylo" },
     ],
     logHref: "/treasure/event",
     stains: [
@@ -197,8 +182,7 @@ export const codeScrolls: CodeScroll[] = [
     kicker: "二 · WAY 02",
     title: "I design the whole brand",
     body: "I think in brands, not screens: voice, type and colour first, then the pixels.",
-    // Tenjo has no case study on the site yet, so its chip is not a link.
-    chips: [{ label: "Tenjo" }],
+    chips: [{ label: "SmartSMB", href: "/treasure/smartsmb" }],
     logHref: "/treasure/smartsmb",
     stains: [
       s(6, 129.42, 259.92, 101.912, 53.66, 37.27, 19.62),

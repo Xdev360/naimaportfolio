@@ -12,7 +12,7 @@ The art direction is *a product designer's voyage*: a vintage nautical world whe
 | --- | --- |
 | `/` | Cover intro (first visit per session, optional ocean sound) and the Home chapters: wanted poster, ledger, about, treasure chest with the Grand Line map, word from the crew, sailing code and crew roles, playdeck with the champion log, voyages, contact |
 | `/treasure` | All treasure: client voyages and side voyages |
-| `/treasure/[slug]` | Case studies: `chatgrow`, `smartsmb`, `haven-estates`, `ideasha`, `event`, `eco-garden` |
+| `/treasure/[slug]` | Case studies: `mylo`, `chatgrow`, `smartsmb`, `haven-estates`, `ideasha`, `event` |
 | `/playdeck` | Games and experiments |
 | `/playdeck/colour-clash` | Colour Clash, a Stroop test with a pirate's attitude |
 | `/playdeck/eternal-match` | The Eternal Match, chess against the ghost (saved on the visitor's device) |
@@ -39,7 +39,7 @@ The art direction is *a product designer's voyage*: a vintage nautical world whe
 ## Where to edit content
 
 - `lib/site.ts`: name, tagline, social links (add the LinkedIn URL to show its icon), menu and footer links
-- `data/home.ts`: Home copy, `flagships` (problem and outcome are `null` until written, and show a `[TODO]` tag), `testimonials` (empty until real quotes are added), crew roles, ledger, map islands, voyages
+- `data/home.ts`: Home copy, `flagships` and `sideIslands` (which project cards come first; their problem and outcome come from `data/treasure.ts`), `testimonials` (empty until real quotes are added), crew roles, ledger, map islands, voyages
 - `data/treasure.ts`: every case study
 - `data/playdeck.ts`, `data/cv.ts`: the Playdeck shelf, CV roles, education, skills and `CV_PDF_URL`
 

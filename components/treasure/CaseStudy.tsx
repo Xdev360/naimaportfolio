@@ -10,8 +10,8 @@ import "./treasure.css";
 
 /**
  * Case-study template shared by all six treasures.
- * Figma (light / dark): 01 276:7760 / 277:9694 · 02 276:10380 / 277:12884 · 03 276:11128 / 277:13910 ·
- * 04 276:13210 / 277:17228 · 05 276:12270 / 277:15956 · 06 276:11800 / 277:14860.
+ * Figma (light / dark): ChatGrow 276:7760 / 277:9694 · SmartSMB 276:10380 / 277:12884 · Haven 276:11128 / 277:13910 ·
+ * Ideasha 276:13210 / 277:17228 · Event 276:12270 / 277:15956.
  * Mobile: 343:29114 … 343:43508. Everything that differs between studies lives in data/treasure.ts.
  */
 

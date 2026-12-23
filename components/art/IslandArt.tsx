@@ -58,14 +58,16 @@ export default function IslandArt({ art, className = "" }: { art: Island["art"];
             <path d="M60 62 H69 V71 H60 Z M91 62 H100 V71 H91 Z" fill="#ffd65a" />
           </>
         )}
-        {art === "palm" && (
+        {art === "mylo" && (
           <>
-            {/* Palm and a vegetable patch */}
-            <path d="M70 86 Q74 56 90 40 L96 43 Q82 60 80 86 Z" fill="#a8743f" />
-            <path d="M92 41 Q76 24 56 34 Q72 34 92 41 Q84 18 98 8 Q100 24 92 41 Q108 20 126 28 Q110 32 92 41 Q114 38 122 54 Q106 44 92 41 Z" fill="#3f9b5a" />
-            <circle cx="104" cy="80" r="6" fill="#e8842c" />
-            <circle cx="116" cy="82" r="5" fill="#c4452f" />
-            <circle cx="50" cy="82" r="6" fill="#a6d65a" />
+            {/* Mylo with headphones, beside a little chest */}
+            <path d="M52 84 Q46 48 60 34 Q72 22 88 12 Q86 24 95 34 Q110 50 104 84 Q100 90 95 84 Q90 78 85 84 Q79 91 73 84 Q67 78 62 85 Q56 91 52 84 Z" fill="#ffffff" />
+            <path d="M50 58 Q48 20 78 20 Q108 20 106 58" fill="none" strokeWidth="5" stroke="#2c3563" />
+            <rect x="44" y="52" width="10" height="18" rx="4" fill="#ef6aa0" />
+            <rect x="102" y="52" width="10" height="18" rx="4" fill="#ef6aa0" />
+            <path d="M65 54 q4 -4 8 0 M83 54 q4 -4 8 0 M73 62 q5 6 10 0" fill="none" />
+            <path d="M114 88 V76 Q114 68 124 68 Q134 68 134 76 V88 Z" fill="#f2b84b" />
+            <path d="M114 77 H134" fill="none" />
           </>
         )}
       </g>
